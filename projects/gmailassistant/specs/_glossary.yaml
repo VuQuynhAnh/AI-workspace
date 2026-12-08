@@ -1,0 +1,45 @@
+# Từ điển thuật ngữ nghiệp vụ — code, UI và spec dùng chung một cách gọi.
+# term: cách gọi trong spec · meaning: nghĩa · code_name: tên trong code · ui_label: chữ trên giao diện
+# code_name ghi khi có code (chưa có repo).
+
+- term: tài khoản theo dõi
+  meaning: Một tài khoản Google (Gmail cá nhân hoặc Workspace công ty) đã thêm vào app để kiểm thư/tin.
+  ui_label: Tài khoản
+
+- term: lần kiểm
+  meaning: Một lần app hỏi Google xem mọi tài khoản theo dõi có thư/tin mới không (gộp mọi tài khoản trong cùng một lần thức dậy).
+  ui_label: Lần kiểm
+
+- term: chu kỳ mục tiêu
+  meaning: Khoảng cách mong muốn giữa hai lần kiểm theo khung giờ (06:30–22:00 là 1–2 phút, còn lại 30 phút). Không phải cam kết.
+  ui_label: Chu kỳ mục tiêu
+
+- term: chu kỳ thực tế
+  meaning: Khoảng cách đo được giữa hai lần kiểm liền nhau, do Android/ColorOS quyết định.
+  ui_label: Chu kỳ thực tế
+
+- term: khung giờ ngày / đêm
+  meaning: Ngày là 06:30–22:00 (kiểm dày), đêm là 22:00–06:30 (kiểm thưa).
+  ui_label: Ban ngày, Ban đêm
+
+- term: mốc đồng bộ
+  meaning: Điểm đánh dấu lần kiểm trước của từng tài khoản (Gmail historyId; Chat thời điểm tin cuối đã xét). Hết hạn thì đồng bộ lại, không báo dồn tin cũ.
+
+- term: độ trễ báo
+  meaning: Thời gian từ lúc thư/tin tới Google (internalDate / createTime) đến lúc app phát thông báo.
+  ui_label: Độ trễ
+
+- term: Doze
+  meaning: Chế độ tiết kiệm pin của Android khi màn hình tắt và máy nằm yên; chặn mạng, dồn báo thức và job, báo thức while-idle chỉ khoảng 7 lần/giờ.
+
+- term: chế độ báo thức (PoC chế độ A)
+  meaning: Mỗi lần kiểm do một báo thức chính xác đánh thức, kiểm xong đặt báo thức kế tiếp; không có dịch vụ thường trực.
+  ui_label: Báo thức
+
+- term: chế độ dịch vụ ban ngày (PoC chế độ B)
+  meaning: Trong khung giờ ngày chạy dịch vụ nền có thông báo thường trực, giữ CPU thức và tự lặp lần kiểm; ban đêm quay về chế độ báo thức.
+  ui_label: Dịch vụ ban ngày
+
+- term: phòng Chat
+  meaning: Space trong Google Chat — phòng nhóm, nhóm chat hoặc tin nhắn riêng.
+  ui_label: Phòng

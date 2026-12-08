@@ -10,3 +10,7 @@
 	path = projects/mylunarcalendar/repos/mylunarcalendar
 	url = https://github.com/VuQuynhAnh/MyLunarCalendar.git
 	branch = main
+[submodule "gmailassistant"]
+	path = projects/gmailassistant/repos/gmailassistant
+	url = https://github.com/VuQuynhAnh/GmailAssistant.git
+	branch = main
