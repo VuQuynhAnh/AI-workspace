@@ -19,6 +19,8 @@ Máy dev không có JDK/Android SDK và không gọi được GitHub API: test v
 | Unit test | `gradle --no-daemon testReleaseUnitTest` |
 | Build APK | `gradle --no-daemon assembleRelease` (cần Secret `ANDROID_KEYSTORE_PASSWORD`) |
 
+CI/CD: push lên `main` (trừ chỉ sửa `.md`) → test → build → bản phát hành `poc-v<n>` → CI tự ghi mục "Bản mới nhất" vào README (commit `[skip ci]`). Sau khi CI chạy phải `git pull` repo con trước khi sửa tiếp.
+
 ## Domain spec
 
 | Thư mục | Prefix | Phạm vi |
