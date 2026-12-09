@@ -45,7 +45,7 @@ Chủ máy liếc nhanh biết app còn đang theo dõi không, đang trong hay 
   - dưới danh sách một dòng chú thích ba màu;
   - bấm dòng tài khoản → popup: dòng Gmail và dòng Chat bằng lời như BR-1, lý do và cách xử lý (nội dung dấu * của NTF-UC01/BR-10), nút **Cấp lại quyền Gmail**, nút Chat **Cấp quyền Chat** (chưa cấp hoặc thiếu quyền) hay **Cấp lại quyền Chat** (lần kiểm gần nhất đã đọc được Chat hoặc lỗi khác thiếu quyền), **Xoá tài khoản** (vẫn hỏi lại), **Đóng**.
   - Tài khoản công ty không dùng Chat sẽ luôn vàng (chấp nhận; cần thì thêm tuỳ chọn "Không dùng Chat").
-- BR-10: Cách chạy nền (mục "Cách kiểm thư") có tên theo điều được ưu tiên, mỗi tên có dấu **!** bấm vào hiện giải thích cụ thể (user chốt 2026-12-09); tab Tổng quan dùng cùng tên:
+- BR-10: Cách chạy nền (mục "Cách kiểm thư") có tên theo điều được ưu tiên, mỗi tên có icon tròn dấu hỏi bấm vào hiện giải thích cụ thể (user chốt 2026-12-09); tab Tổng quan dùng cùng tên:
   - **Ưu tiên tối ưu pin** (PoC chế độ A): mỗi lần kiểm hẹn Android đánh thức máy, không thông báo thường trực, ít tốn pin; máy nằm yên lâu thì Android giới hạn số lần đánh thức nên kiểm thưa hơn chu kỳ; cần quyền Báo thức chính xác.
   - **Ưu tiên thông báo chính xác** (PoC chế độ B): trong giờ thông báo chạy liên tục, kiểm đều hơn, có thông báo thường trực, tốn pin hơn; hết giờ tự dừng.
   - Dòng quyền "Báo thức chính xác" giữ tên vì đó là tên quyền trong Cài đặt Android.
@@ -90,7 +90,7 @@ Scenario: NTF-UC02-SC6 Nút Chat thống nhất với Gmail
   Then popup có nút "Cấp lại quyền Gmail" và "Cấp lại quyền Chat"
 
 Scenario: NTF-UC02-SC7 Giải thích cách chạy nền
-  When bấm dấu ! cạnh "Ưu tiên thông báo chính xác"
+  When bấm icon dấu hỏi cạnh "Ưu tiên thông báo chính xác"
   Then hiện giải thích: chạy liên tục trong giờ thông báo, có thông báo thường trực, tốn pin hơn
 ```
 
@@ -108,7 +108,7 @@ Chưa build được ở máy dev: test và build chạy ở CI khi push.
 | BR-6 nhật ký đo, giữ 7 ngày | ghi nguồn kích hoạt `plugins/gmail/src/main/java/com/personalextension/gmail/CheckRunner.kt:130`; dọn `plugins/gmail/src/main/java/com/personalextension/gmail/RunLog.kt:65`, `plugins/gmail/src/main/java/com/personalextension/gmail/RunLog.kt:77`; nút ở `plugins/gmail/src/main/java/com/personalextension/gmail/ui/AccountsTab.kt:127` | `RunLogTest.kt` (SC4) |
 | BR-7 thông báo thử | `plugins/gmail/src/main/java/com/personalextension/gmail/Notifier.kt:137` | — |
 | BR-9 tab Tài khoản gọn | chọn màu `plugins/gmail/src/main/java/com/personalextension/gmail/RunSummary.kt:152`, `plugins/gmail/src/main/java/com/personalextension/gmail/RunSummary.kt:24`; nhãn nút Chat `plugins/gmail/src/main/java/com/personalextension/gmail/RunSummary.kt:170`; danh sách `plugins/gmail/src/main/java/com/personalextension/gmail/ui/AccountsTab.kt:71`, chú thích `plugins/gmail/src/main/java/com/personalextension/gmail/ui/Components.kt:86`, màu `plugins/gmail/src/main/java/com/personalextension/gmail/ui/Components.kt:75`; popup `plugins/gmail/src/main/java/com/personalextension/gmail/ui/AccountsTab.kt:182` | `RunSummaryTest.kt` (SC5, SC6) |
-| BR-10 tên cách chạy nền, dấu ! | `plugins/gmail/src/main/java/com/personalextension/gmail/ui/Components.kt:61`, `plugins/gmail/src/main/java/com/personalextension/gmail/ui/Components.kt:64`, `plugins/gmail/src/main/java/com/personalextension/gmail/ui/Components.kt:52`, `plugins/gmail/src/main/java/com/personalextension/gmail/ui/AccountsTab.kt:95`, `plugins/gmail/src/main/java/com/personalextension/gmail/ui/OverviewTab.kt:58` | (thử trên máy, SC7) |
+| BR-10 tên cách chạy nền, icon dấu hỏi | `plugins/gmail/src/main/java/com/personalextension/gmail/ui/Components.kt:61`, `plugins/gmail/src/main/java/com/personalextension/gmail/ui/Components.kt:64`, `plugins/gmail/src/main/java/com/personalextension/gmail/ui/Components.kt:52`, `plugins/gmail/src/main/java/com/personalextension/gmail/ui/AccountsTab.kt:95`, `plugins/gmail/src/main/java/com/personalextension/gmail/ui/OverviewTab.kt:58` | (thử trên máy, SC7) |
 | BR-8 hướng dẫn | `plugins/gmail/src/main/java/com/personalextension/gmail/ui/GuideTab.kt:36`, mở tab đầu `plugins/gmail/src/main/java/com/personalextension/gmail/ui/AppScreen.kt:36` | — |
 
 ## Câu hỏi mở
