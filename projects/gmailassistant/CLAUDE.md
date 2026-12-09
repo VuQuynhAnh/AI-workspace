@@ -1,8 +1,8 @@
 # Personal Extension (PEX)
 
-App Android cá nhân, một APK `com.personalextension.app`, gom các **tiện ích**: Gmail Assistant (tự kiểm Gmail/Chat, phát thông báo), Lịch âm (chuyển từ MyLunarCalendar, 2026-12-09). Máy đích OPPO Find X8 ColorOS 15 CN, thử trước trên Find X5 Pro quốc tế. Không máy chủ, không phí, không root. Tài liệu, comment, giao diện viết **tiếng Việt**. Thư mục dự án vẫn tên `gmailassistant` (tên cũ).
+App Android cá nhân, một APK `com.personalextension.app`, gom các **tiện ích**: Gmail Assistant (tự kiểm Gmail/Chat, phát thông báo), Lịch âm (chuyển từ MyLunarCalendar, 2026-12-09), Khoanh tìm (thay Circle to Search). Máy đích OPPO Find X8 ColorOS 15 CN, thử trước trên Find X5 Pro quốc tế. Không máy chủ, không phí, không root. Tài liệu, comment, giao diện viết **tiếng Việt**. Thư mục vẫn tên `gmailassistant` (cũ).
 
-**Giai đoạn:** siêu app đã chạy CI (2026-12-09), chưa thử trên máy. Gmail vẫn là PoC chạy nền. Kế tiếp: Circle to Search (phân tích ở `work/2026-12-09-personal-assistant-kien-truc/notes.md`).
+**Giai đoạn:** siêu app đã chạy CI (2026-12-09), chưa thử trên máy. Gmail vẫn là PoC chạy nền. Khoanh tìm phương án A đã qua CI, chờ thử máy (B, C: `work/2026-12-09-personal-assistant-kien-truc/notes.md`).
 
 ## Repo
 
@@ -29,6 +29,7 @@ Push `main` (trừ chỉ `.md`) → test → build → bản `pex-v<n>` → CI g
 | `specs/app/` | `APP` | Cập nhật app ngay trong app |
 | `specs/notify/` | `NTF` | Gmail Assistant: tài khoản, lịch kiểm, lọc, thông báo, widget trạng thái |
 | `specs/calendar/` | `CAL` | Lịch âm, đổi ngày, widget tháng, ô ngày 1x1, sáng/tối |
+| `specs/search/` | `CTS` | Khoanh tìm: chụp, khoanh, gửi Lens/Gemini; vùng kích hoạt |
 
 ## Quy ước riêng
 
@@ -36,4 +37,5 @@ Push `main` (trừ chỉ `.md`) → test → build → bản `pex-v<n>` → CI g
 - Gmail: chỉ scope đọc, chỉ metadata; đoạn trích chỉ trên thông báo. Không ghi token, email, tiêu đề, nội dung vào log. Chu kỳ kiểm là mục tiêu, không phải cam kết.
 - Không dùng API sai mục đích để né giới hạn hệ điều hành (`setAlarmClock`, NotificationListener giữ app sống, hạ targetSdk).
 - Lịch âm: múi giờ +7, chỉ SDK chuẩn, logic thuần có test (R-LUNAR-01, R-SDK-01, R-LOGIC-01).
+- Khoanh tìm: chụp một khung hình rồi dừng; ảnh chỉ ở `cache/capture/`, chỉ gửi tới app người dùng chọn.
 - Cập nhật app từ repo công khai `PersonalExtension-releases`; token chỉ ở Secret CI `RELEASES_TOKEN`.

@@ -1,6 +1,6 @@
 # PersonalExtension — ARCHITECTURE
 
-> Đường dẫn tính từ gốc repo `repos/gmailassistant/` (remote `VuQuynhAnh/PersonalExtension`). Kiểm ở commit `ae92802` (nhánh `main`, 2026-12-09).
+> Đường dẫn tính từ gốc repo `repos/gmailassistant/` (remote `VuQuynhAnh/PersonalExtension`). Kiểm ở commit `4576dda` (nhánh `main`, 2026-12-09).
 > Chỉ ghi điều KHÔNG suy ra được nhanh từ code. Mỗi khẳng định có `file:line` thật.
 
 ## 1. Tổng quan
@@ -14,8 +14,9 @@ Một APK Android (`com.personalextension.app`, Kotlin, minSdk 26, targetSdk 35)
 | `:core:ui` | Theme Material 3 và thành phần Compose dùng chung | Compose |
 | `:plugins:gmail` | Gmail Assistant (NTF-UC01, NTF-UC02): Compose, OkHttp, Google Identity, WorkManager | `core` |
 | `:plugins:lunarcalendar` | Lịch âm (CAL-UC01..03): **chỉ SDK chuẩn**, View dựng trong code | `:core:api` |
+| `:plugins:circlesearch` | Khoanh tìm (CTS-UC01, CTS-UC02): vùng kích hoạt nổi, chụp MediaProjection, khoanh, gửi Lens/Gemini. Màn cài đặt Compose, màn khoanh và vùng nổi là View tự vẽ | `core` |
 
-Danh sách tiện ích khai ở một chỗ: `app/src/main/java/com/personalextension/app/PluginRegistry.kt:12`. Build, test, phát hành chỉ ở GitHub Actions (`.github/workflows/android.yml`); máy dev không có JDK/SDK.
+Danh sách tiện ích khai ở một chỗ: `app/src/main/java/com/personalextension/app/PluginRegistry.kt:13`. Build, test, phát hành chỉ ở GitHub Actions (`.github/workflows/android.yml`); máy dev không có JDK/SDK.
 
 | Kho (SharedPreferences) | Của ai |
 |---|---|
@@ -23,21 +24,30 @@ Danh sách tiện ích khai ở một chỗ: `app/src/main/java/com/personalexte
 | `pex_app` | app chủ: lần kiểm bản mới gần nhất (`app/src/main/java/com/personalextension/app/MainActivity.kt:165`) |
 | `gmail` | Gmail Assistant (`plugins/gmail/src/main/java/com/personalextension/gmail/Prefs.kt:11`) |
 | `lunar`, `lunar_widget` | Lịch âm: sáng/tối; tháng đang xem của từng widget |
+| `circlesearch` | Khoanh tìm: bật vùng kích hoạt, cài vùng (`plugins/circlesearch/src/main/java/com/personalextension/circlesearch/CircleSettings.kt:7`) |
 
 ## 2. Luồng tiêu biểu: tắt một tiện ích
 
-1. Gạt công tắc ở thẻ tiện ích → hỏi lại (PLG-UC01/BR-3) → `PluginRegistry.setEnabled` (`app/src/main/java/com/personalextension/app/PluginRegistry.kt:20`).
+1. Gạt công tắc ở thẻ tiện ích → hỏi lại (PLG-UC01/BR-3) → `PluginRegistry.setEnabled` (`app/src/main/java/com/personalextension/app/PluginRegistry.kt:21`).
 2. Gọi `onDisable` của tiện ích **trước** (Gmail huỷ báo thức, dừng dịch vụ, huỷ watchdog: `plugins/gmail/src/main/java/com/personalextension/gmail/GmailPlugin.kt:48`).
-3. Tắt mọi thành phần trong `Plugin.components` bằng `PackageManager` (`app/src/main/java/com/personalextension/app/PluginRegistry.kt:32`): widget biến khỏi màn hình chính, receiver không nhận gì nữa. Rồi mới ghi `PluginSwitch`.
+3. Tắt mọi thành phần trong `Plugin.components` bằng `PackageManager` (`app/src/main/java/com/personalextension/app/PluginRegistry.kt:33`): widget biến khỏi màn hình chính, receiver không nhận gì nữa. Rồi mới ghi `PluginSwitch`.
 4. Process khởi động lại: `PexApp` chỉ gọi `onProcessStart` của tiện ích đang bật (`app/src/main/java/com/personalextension/app/PexApp.kt:7`).
+
+## 2a. Luồng chụp của Khoanh tìm (CTS-UC01)
+
+1. Giữ vùng kích hoạt đủ thời gian (`plugins/circlesearch/src/main/java/com/personalextension/circlesearch/TriggerZoneService.kt:263`) hoặc bấm ô Cài đặt nhanh (`plugins/circlesearch/src/main/java/com/personalextension/circlesearch/CaptureTileService.kt:12`) → mở `ConsentActivity` trong suốt (`plugins/circlesearch/src/main/java/com/personalextension/circlesearch/TriggerZoneService.kt:145`).
+2. `ConsentActivity` ẩn vùng rồi xin quyền chụp; Android 14+ ép chụp toàn màn hình (`plugins/circlesearch/src/main/java/com/personalextension/circlesearch/ConsentActivity.kt:30`).
+3. Đồng ý → `CaptureService` (FGS `mediaProjection`): `startForeground` → `getMediaProjection` → `registerCallback` → `createVirtualDisplay` (`plugins/circlesearch/src/main/java/com/personalextension/circlesearch/CaptureService.kt:37`, `plugins/circlesearch/src/main/java/com/personalextension/circlesearch/CaptureService.kt:83`).
+4. Chờ 350ms cho hộp thoại tắt, lấy một khung hình, bỏ đệm `rowStride`, loại ảnh đen, dừng chụp ngay, mở `SelectActivity` (`plugins/circlesearch/src/main/java/com/personalextension/circlesearch/CaptureService.kt:113`).
+5. Ảnh nằm trong bộ nhớ (`CaptureStore`), chỉ ghi PNG vào `cache/capture/` lúc gửi; gửi qua `FileProvider` (`plugins/circlesearch/src/main/java/com/personalextension/circlesearch/ShareTargets.kt:40`, `plugins/circlesearch/src/main/AndroidManifest.xml:85`). Đóng màn khoanh thì hiện lại vùng (`plugins/circlesearch/src/main/java/com/personalextension/circlesearch/SelectActivity.kt:66`).
 
 ## 3. Luật bắt buộc
 
 | ID | Luật |
 |---|---|
 | R-MOD-01 | Tiện ích chỉ phụ thuộc `core`, không phụ thuộc tiện ích khác hay `:app`. Thứ cần chung (theme, thành phần UI, hợp đồng) đưa lên `core`. Thêm tiện ích: module mới + một dòng trong `PluginRegistry` + spec domain riêng. |
-| R-RES-01 | Tài nguyên của module thư viện **phải có tiền tố** id tiện ích (`resourcePrefix`, `plugins/gmail/build.gradle.kts:11`, `plugins/lunarcalendar/build.gradle.kts:10`): Android gộp tài nguyên mọi module vào một namespace, trùng tên (`app_name`, `ic_launcher`, `widget_bg`) là đè nhau âm thầm. |
-| R-PREF-01 | Tên SharedPreferences của tiện ích bắt đầu bằng id tiện ích (`GmailPlugin.ID`, `LunarPlugin.ID`); app chủ dùng `pex_*`. |
+| R-RES-01 | Tài nguyên của module thư viện **phải có tiền tố** id tiện ích (`resourcePrefix`, `plugins/gmail/build.gradle.kts:11`, `plugins/lunarcalendar/build.gradle.kts:10`; Khoanh tìm dùng tiền tố ngắn `circle_`, `plugins/circlesearch/build.gradle.kts:11`): Android gộp tài nguyên mọi module vào một namespace, trùng tên (`app_name`, `ic_launcher`, `widget_bg`) là đè nhau âm thầm. |
+| R-PREF-01 | Tên SharedPreferences của tiện ích bắt đầu bằng id tiện ích (`GmailPlugin.ID`, `LunarPlugin.ID`, `CirclePlugin.ID`); app chủ dùng `pex_*`. |
 | R-COMP-01 | Mọi receiver/widget/service của tiện ích phải nằm trong `Plugin.components` (`core/api/src/main/java/com/personalextension/core/Plugin.kt:29`), nếu không thì tắt tiện ích vẫn còn chạy. Widget phải có `android:label` riêng: không có thì mọi widget hiện cùng tên app. |
 | R-LUNAR-01 | Lịch âm tính theo múi giờ +7 (`plugins/lunarcalendar/src/main/java/com/personalextension/lunarcalendar/LunarCalendar.kt:130`). Kiểm bằng số liệu ngày thật `plugins/lunarcalendar/src/test/resources/lunar-cases.json` (đọc qua classpath: `plugins/lunarcalendar/src/test/java/com/personalextension/lunarcalendar/LunarCalendarTest.kt:25`); không sinh số liệu từ chính thuật toán. |
 | R-LOGIC-01 | Logic lịch và chữ hiển thị ở `LunarCalendar`, `Holidays`, `MonthGrid`, `DayText` (không đụng Android API) để JUnit chạy được; màn lịch và widget chỉ lấy dữ liệu từ đó rồi vẽ. Logic mới của tiện ích nào cũng tách khỏi UI và có test. |
@@ -57,10 +67,15 @@ Danh sách tiện ích khai ở một chỗ: `app/src/main/java/com/personalexte
 7. **Compose (Gmail, app chủ):** mỗi tab đọc `a.tick` rồi tính mọi giá trị từ Prefs thành biến cục bộ trước các lambda nội dung; lambda chỉ bắt `MainActivity` bị bỏ qua khi vẽ lại nên đọc Prefs bên trong sẽ ra dữ liệu cũ.
 8. **Máy dev không biên dịch được:** lỗi Kotlin/manifest/tài nguyên chỉ lộ ở CI. Kotlin `/` trên `Int` cắt về 0: thuật toán lịch dùng `floor`, `floorDiv`/`mod`.
 9. **Màn lịch có task riêng** (`plugins/lunarcalendar/src/main/AndroidManifest.xml:17`): mở từ widget không nhảy vào màn Personal Extension đang mở.
+10. **Thứ tự FGS mediaProjection** (Android 14+): chỉ được `startForeground` loại `mediaProjection` **sau** khi người dùng đồng ý, và phải gọi nó **trước** `getMediaProjection`; `registerCallback` phải trước `createVirtualDisplay`, sai là `SecurityException`/`IllegalStateException` (`plugins/circlesearch/src/main/java/com/personalextension/circlesearch/CaptureService.kt:37`, `plugins/circlesearch/src/main/java/com/personalextension/circlesearch/CaptureService.kt:68`). Token đồng ý dùng một lần: mỗi lần chụp phải hỏi lại.
+11. **`startForeground` trước mọi lối ra** của dịch vụ đã khởi động bằng `startForegroundService`, kể cả khi quyết định dừng ngay: dừng trước là Android đóng app (`plugins/circlesearch/src/main/java/com/personalextension/circlesearch/TriggerZoneService.kt:41`).
+12. **`ImageReader` có đệm cuối dòng:** `rowStride` lớn hơn `pixelStride * width` trên nhiều máy; tạo bitmap rộng theo `rowStride` rồi cắt, không thì ảnh xiên (`plugins/circlesearch/src/main/java/com/personalextension/circlesearch/CaptureService.kt:129`).
+13. **Mở activity từ dịch vụ nền** (vùng kích hoạt) chỉ được nhờ miễn trừ của quyền "Hiển thị trên ứng dụng khác"; ColorOS có thể chặn thêm (cần bật "Hiện cửa sổ bật lên khi chạy nền"). Ô Cài đặt nhanh trên Android 14+ phải mở bằng `PendingIntent` (`plugins/circlesearch/src/main/java/com/personalextension/circlesearch/CaptureTileService.kt:12`).
+14. **Cửa sổ nổi ăn mọi chạm** trong vùng của nó (không chuyển xuống app bên dưới): giữ vùng hẹp, đặt ở mép (CTS-UC02/BR-4). Lúc chụp phải gỡ vùng khỏi màn hình, có hẹn tự hiện lại sau 60 giây phòng khi luồng chụp không quay lại (`plugins/circlesearch/src/main/java/com/personalextension/circlesearch/TriggerZoneService.kt:162`).
 
 ## 5. Test
 
-- JUnit 4 ở `src/test/` của từng module, CI chạy `gradle testReleaseUnitTest`: `UpdateVersionTest` (app chủ); `AuthErrorTest`, `MailFilterTest`, `NotifyScheduleTest`… (Gmail); `LunarCalendarTest`, `DayTextTest` (Lịch âm, `org.json` thật chỉ ở test).
+- JUnit 4 ở `src/test/` của từng module, CI chạy `gradle testReleaseUnitTest`: `UpdateVersionTest` (app chủ); `AuthErrorTest`, `MailFilterTest`, `NotifyScheduleTest`… (Gmail); `LunarCalendarTest`, `DayTextTest` (Lịch âm, `org.json` thật chỉ ở test); `ZoneGeometryTest`, `CropMathTest` (Khoanh tìm).
 - Giao diện, widget, bật/tắt tiện ích, chạy nền: thử trên máy thật.
 
 ## 6. Checklist thêm tiện ích

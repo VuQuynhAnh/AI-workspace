@@ -104,3 +104,17 @@
   meaning: Widget 1x1 dạng tờ lịch: thứ, ngày dương, ngày âm hôm nay; thay cho icon Lịch âm đổi theo ngày.
   code_name: DayWidgetProvider, DayTile
   ui_label: Lịch âm hôm nay, Thêm ô ngày 1x1
+
+- term: khoanh tìm
+  meaning: Tiện ích chụp màn hình đang xem, cho khoanh một vùng rồi gửi ảnh vùng đó sang Google Lens hoặc Gemini để tìm (thay Circle to Search của Google, máy đích không có).
+  code_name: CirclePlugin, SelectActivity, CropMath
+  ui_label: Khoanh tìm
+
+- term: vùng kích hoạt
+  meaning: Dải nhỏ nổi trên mọi app ở mép màn hình; giữ ngón tay trên đó vài giây (mặc định 4) để bắt đầu khoanh tìm.
+  code_name: TriggerZoneService, ZoneConfig, ZoneGeometry
+  ui_label: Vùng kích hoạt
+
+- term: vùng khoanh
+  meaning: Khung chữ nhật bao nét khoanh, nới lề 16 điểm ảnh, giới hạn trong ảnh; là phần ảnh gửi đi tìm.
+  code_name: CropBox, CropMath.bounds
