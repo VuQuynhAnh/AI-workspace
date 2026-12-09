@@ -1,6 +1,6 @@
 # PersonalExtension — ARCHITECTURE
 
-> Đường dẫn tính từ gốc repo `repos/gmailassistant/` (remote `VuQuynhAnh/PersonalExtension`). Kiểm ở commit `f4b9bbe` (nhánh `main`, 2026-12-09).
+> Đường dẫn tính từ gốc repo `repos/gmailassistant/` (remote `VuQuynhAnh/PersonalExtension`). Kiểm ở commit `11d1f3a` (nhánh `main`, 2026-12-09).
 > Chỉ ghi điều KHÔNG suy ra được nhanh từ code. Mỗi khẳng định có `file:line` thật.
 
 ## 1. Tổng quan
@@ -37,7 +37,7 @@ Ngoài SharedPreferences: app bị đóng vì lỗi thì stack trace nằm ở `
 
 ## 2a. Luồng chụp của Khoanh tìm (CTS-UC01)
 
-1. Giữ thanh kích hoạt đủ thời gian (`plugins/circlesearch/src/main/java/com/personalextension/circlesearch/TriggerZoneService.kt:270`) hoặc bấm ô Cài đặt nhanh (`plugins/circlesearch/src/main/java/com/personalextension/circlesearch/CaptureTileService.kt:12`) → mở `ConsentActivity` trong suốt (`plugins/circlesearch/src/main/java/com/personalextension/circlesearch/TriggerZoneService.kt:138`).
+1. Giữ thanh kích hoạt đủ thời gian (`plugins/circlesearch/src/main/java/com/personalextension/circlesearch/TriggerZoneService.kt:310`) hoặc bấm ô Cài đặt nhanh (`plugins/circlesearch/src/main/java/com/personalextension/circlesearch/CaptureTileService.kt:12`) → mở `ConsentActivity` trong suốt (`plugins/circlesearch/src/main/java/com/personalextension/circlesearch/TriggerZoneService.kt:138`).
 2. `ConsentActivity` ẩn thanh rồi xin quyền chụp; Android 14+ ép chụp toàn màn hình (`plugins/circlesearch/src/main/java/com/personalextension/circlesearch/ConsentActivity.kt:36`).
 3. Đồng ý → `startService(CaptureService)`, `ConsentActivity` đợi tới khi dịch vụ chạy nổi xong (`plugins/circlesearch/src/main/java/com/personalextension/circlesearch/ConsentActivity.kt:23`) → `startForeground` loại `mediaProjection` (bị từ chối thì dừng, báo lý do) → `getMediaProjection` → `registerCallback` → `createVirtualDisplay` (`plugins/circlesearch/src/main/java/com/personalextension/circlesearch/CaptureService.kt:37`, `plugins/circlesearch/src/main/java/com/personalextension/circlesearch/CaptureService.kt:88`).
 4. Chờ 350ms cho hộp thoại tắt, lấy một khung hình, loại ảnh đen, dừng chụp, mở `SelectActivity` (`plugins/circlesearch/src/main/java/com/personalextension/circlesearch/CaptureService.kt:118`).

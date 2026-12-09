@@ -1,6 +1,6 @@
 # CTS-UC02 — Thanh kích hoạt: giữ một thanh trên màn hình vài giây để khoanh tìm
 
-> Trạng thái: implemented (CI xanh, đã thử trên Find X5 Pro: giữ thanh → chụp → khoanh → tìm chạy được) · Việc: 2026-12-09-circle-to-search, 2026-12-09-khoanh-tim-vung-tuy-chinh · Cập nhật: 2026-12-09 · Kiểm ở commit `f4b9bbe` (repo PersonalExtension, nhánh `main`, 2026-12-09)
+> Trạng thái: implemented (CI xanh, đã thử trên Find X5 Pro: giữ thanh → chụp → khoanh → tìm chạy được) · Việc: 2026-12-09-circle-to-search, 2026-12-09-khoanh-tim-vung-tuy-chinh · Cập nhật: 2026-12-09 · Kiểm ở commit `11d1f3a` (repo PersonalExtension, nhánh `main`, 2026-12-09)
 
 ## Mục tiêu
 Kích hoạt Khoanh tìm (CTS-UC01) ở bất kỳ màn hình nào mà không cần nút nổi chiếm chỗ: giữ ngón tay trên một thanh nhỏ đã cài sẵn vài giây (user chốt 2026-12-09). Thanh đặt ở đâu cũng được bằng toạ độ cách trái, cách trên.
@@ -19,7 +19,7 @@ Kích hoạt Khoanh tìm (CTS-UC01) ở bất kỳ màn hình nào mà không c�
   - **Độ hiện** 0–100% (mặc định 15%: một thanh mờ để biết chỗ).
   - Mặc định: thanh dài sát mép phải, tâm ở 35% chiều cao. Cài đặt bản đầu (mép trái/phải + vị trí dọc theo %) tự chuyển sang dạng mới, thanh vẫn ở đúng chỗ cũ.
 - BR-3: **Giữ để kích hoạt:** giữ 1–6 giây (mặc định 4). Trong lúc giữ thanh sáng dần theo tiến trình; đủ thời gian thì rung nhẹ và kích hoạt Khoanh tìm. Nhấc tay hay kéo ngón ra xa (quá 24dp) trước khi đủ thời gian thì huỷ.
-- BR-4: **Chạm thường** vào thanh không tới app bên dưới (giới hạn của cửa sổ nổi). Thanh sát mép trên (chồng lên thanh trạng thái) có thể không nhận chạm, trừ khi app đang mở toàn màn hình. App không hiện cảnh báo về việc này (user bỏ 2026-12-09).
+- BR-4: **Chạm thường** (nhả hay kéo đi trước khi đủ thời gian giữ): thanh tạm trong suốt và cho chạm xuyên xuống app bên dưới trong 3 giây, rồi hiện lại. Cú chạm đầu bị thanh nhận (Android không cho cửa sổ nổi chuyển cú chạm sang app khác, và không cho vừa nhận cú giữ vừa cho chạm xuyên); chạm tiếp mới tới app. User muốn thanh xuyên hẳn, đây là cách gần nhất làm được (2026-12-09). Thanh sát mép trên (chồng lên thanh trạng thái) có thể không nhận chạm, trừ khi app đang mở toàn màn hình. App không hiện cảnh báo về việc này (user bỏ 2026-12-09).
 - BR-5: Tắt tiện ích Khoanh tìm trong Personal Extension thì thanh biến mất, dịch vụ và ô Cài đặt nhanh bị tắt (PLG-UC01/BR-4); bật lại thì thanh hiện lại nếu trước đó đang bật.
 
 ## Scenario
@@ -62,6 +62,14 @@ Scenario: CTS-UC02-SC7 Xoay
 Scenario: CTS-UC02-SC8 Giữ 1 giây
   When tôi kéo Giữ trong về 1 giây
   Then giữ thanh 1 giây là kích hoạt
+
+Scenario: CTS-UC02-SC9 Chạm xuyên qua thanh
+  Given thanh che một nút của app đang mở
+  When tôi chạm nhanh vào thanh
+  Then thanh biến mất 3 giây
+  When tôi chạm lại chỗ đó trong 3 giây
+  Then nút của app nhận cú chạm
+  And sau 3 giây thanh hiện lại, giữ lâu vẫn kích hoạt
 ```
 
 ## Cài đặt
@@ -69,12 +77,12 @@ Scenario: CTS-UC02-SC8 Giữ 1 giây
 | Quy tắc | Code | Test |
 |---|---|---|
 | BR-1 bật/tắt, thông báo, khởi động lại | `plugins/circlesearch/src/main/java/com/personalextension/circlesearch/MainActivity.kt:87`, `plugins/circlesearch/src/main/java/com/personalextension/circlesearch/TriggerZoneService.kt:42`, `plugins/circlesearch/src/main/java/com/personalextension/circlesearch/CircleNotify.kt:27`, `plugins/circlesearch/src/main/java/com/personalextension/circlesearch/BootReceiver.kt:12`, `plugins/circlesearch/src/main/java/com/personalextension/circlesearch/CircleSettings.kt:10` | — |
-| BR-2 hình | `plugins/circlesearch/src/main/java/com/personalextension/circlesearch/ZoneGeometry.kt:6`, `plugins/circlesearch/src/main/java/com/personalextension/circlesearch/MainActivity.kt:206`, đọc hình cũ `plugins/circlesearch/src/main/java/com/personalextension/circlesearch/CircleSettings.kt:31`, vẽ `plugins/circlesearch/src/main/java/com/personalextension/circlesearch/TriggerZoneService.kt:244` | — |
+| BR-2 hình | `plugins/circlesearch/src/main/java/com/personalextension/circlesearch/ZoneGeometry.kt:6`, `plugins/circlesearch/src/main/java/com/personalextension/circlesearch/MainActivity.kt:206`, đọc hình cũ `plugins/circlesearch/src/main/java/com/personalextension/circlesearch/CircleSettings.kt:31`, vẽ `plugins/circlesearch/src/main/java/com/personalextension/circlesearch/TriggerZoneService.kt:284` | — |
 | BR-2 toạ độ, cỡ, xoay | `plugins/circlesearch/src/main/java/com/personalextension/circlesearch/MainActivity.kt:198`, `plugins/circlesearch/src/main/java/com/personalextension/circlesearch/MainActivity.kt:212`, `plugins/circlesearch/src/main/java/com/personalextension/circlesearch/MainActivity.kt:216`, `plugins/circlesearch/src/main/java/com/personalextension/circlesearch/MainActivity.kt:257`, `plugins/circlesearch/src/main/java/com/personalextension/circlesearch/ZoneGeometry.kt:95`, `plugins/circlesearch/src/main/java/com/personalextension/circlesearch/ZoneGeometry.kt:81`, `plugins/circlesearch/src/main/java/com/personalextension/circlesearch/ZoneGeometry.kt:71`, `plugins/circlesearch/src/main/java/com/personalextension/circlesearch/ZoneGeometry.kt:41`, `plugins/circlesearch/src/main/java/com/personalextension/circlesearch/ZoneGeometry.kt:28`, `plugins/circlesearch/src/main/java/com/personalextension/circlesearch/MainActivity.kt:99`, `plugins/circlesearch/src/main/java/com/personalextension/circlesearch/TriggerZoneService.kt:80` | `ZoneGeometryTest.kt` (SC4, SC5, SC6, SC7, kẹp khoảng) |
-| BR-2 kéo thả | `plugins/circlesearch/src/main/java/com/personalextension/circlesearch/MainActivity.kt:105`, `plugins/circlesearch/src/main/java/com/personalextension/circlesearch/EditZoneActivity.kt:38`, `plugins/circlesearch/src/main/java/com/personalextension/circlesearch/EditZoneActivity.kt:240`, `plugins/circlesearch/src/main/java/com/personalextension/circlesearch/EditZoneActivity.kt:213`, `plugins/circlesearch/src/main/java/com/personalextension/circlesearch/EditZoneActivity.kt:128`, `plugins/circlesearch/src/main/java/com/personalextension/circlesearch/EditZoneActivity.kt:135`, `plugins/circlesearch/src/main/java/com/personalextension/circlesearch/ZoneGeometry.kt:109`, `plugins/circlesearch/src/main/java/com/personalextension/circlesearch/TriggerZoneService.kt:198` | `ZoneGeometryTest.kt` (lưu rồi đặt lại đúng chỗ) |
+| BR-2 kéo thả | `plugins/circlesearch/src/main/java/com/personalextension/circlesearch/MainActivity.kt:105`, `plugins/circlesearch/src/main/java/com/personalextension/circlesearch/EditZoneActivity.kt:38`, `plugins/circlesearch/src/main/java/com/personalextension/circlesearch/EditZoneActivity.kt:240`, `plugins/circlesearch/src/main/java/com/personalextension/circlesearch/EditZoneActivity.kt:213`, `plugins/circlesearch/src/main/java/com/personalextension/circlesearch/EditZoneActivity.kt:128`, `plugins/circlesearch/src/main/java/com/personalextension/circlesearch/EditZoneActivity.kt:135`, `plugins/circlesearch/src/main/java/com/personalextension/circlesearch/ZoneGeometry.kt:109`, `plugins/circlesearch/src/main/java/com/personalextension/circlesearch/TriggerZoneService.kt:232` | `ZoneGeometryTest.kt` (lưu rồi đặt lại đúng chỗ) |
 | BR-2 chuyển cài đặt bản đầu | `plugins/circlesearch/src/main/java/com/personalextension/circlesearch/ZoneGeometry.kt:58`, `plugins/circlesearch/src/main/java/com/personalextension/circlesearch/CircleSettings.kt:15` | `ZoneGeometryTest.kt` (SC3) |
-| BR-3 giữ để kích hoạt | `plugins/circlesearch/src/main/java/com/personalextension/circlesearch/TriggerZoneService.kt:270`, `plugins/circlesearch/src/main/java/com/personalextension/circlesearch/TriggerZoneService.kt:138`, `plugins/circlesearch/src/main/java/com/personalextension/circlesearch/MainActivity.kt:227`, `plugins/circlesearch/src/main/java/com/personalextension/circlesearch/ZoneGeometry.kt:51` | `ZoneGeometryTest.kt` (SC8); SC1, SC2 thử trên máy thật |
-| BR-4 chạm thường bị chặn, thanh trạng thái | `plugins/circlesearch/src/main/java/com/personalextension/circlesearch/TriggerZoneService.kt:80`, `plugins/circlesearch/src/main/java/com/personalextension/circlesearch/TriggerZoneService.kt:122` | — |
+| BR-3 giữ để kích hoạt | `plugins/circlesearch/src/main/java/com/personalextension/circlesearch/TriggerZoneService.kt:310`, `plugins/circlesearch/src/main/java/com/personalextension/circlesearch/TriggerZoneService.kt:138`, `plugins/circlesearch/src/main/java/com/personalextension/circlesearch/MainActivity.kt:227`, `plugins/circlesearch/src/main/java/com/personalextension/circlesearch/ZoneGeometry.kt:51` | `ZoneGeometryTest.kt` (SC8); SC1, SC2 thử trên máy thật |
+| BR-4 chạm xuyên qua, thanh trạng thái | `plugins/circlesearch/src/main/java/com/personalextension/circlesearch/TriggerZoneService.kt:310`, `plugins/circlesearch/src/main/java/com/personalextension/circlesearch/TriggerZoneService.kt:174`, `plugins/circlesearch/src/main/java/com/personalextension/circlesearch/TriggerZoneService.kt:122` | (thử trên máy thật, SC9) |
 | BR-5 tắt/bật tiện ích | `plugins/circlesearch/src/main/java/com/personalextension/circlesearch/CirclePlugin.kt:28`, `plugins/circlesearch/src/main/java/com/personalextension/circlesearch/CirclePlugin.kt:33`, `plugins/circlesearch/src/main/java/com/personalextension/circlesearch/CirclePlugin.kt:38` | — |
 | Ô Cài đặt nhanh (kích hoạt thay thanh) | `plugins/circlesearch/src/main/java/com/personalextension/circlesearch/CaptureTileService.kt:12`, `plugins/circlesearch/src/main/java/com/personalextension/circlesearch/MainActivity.kt:130` | — |
 

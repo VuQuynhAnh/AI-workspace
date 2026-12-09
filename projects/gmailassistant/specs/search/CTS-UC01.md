@@ -1,6 +1,6 @@
 # CTS-UC01 — Khoanh vùng trên ảnh màn hình rồi tìm bằng Google Lens hoặc Gemini
 
-> Trạng thái: implemented (CI xanh, đã thử trên Find X5 Pro: chụp, khoanh, tìm chạy được) · Việc: 2026-12-09-circle-to-search, 2026-12-09-khoanh-tim-vung-tuy-chinh (sửa app bị đóng sau Bắt đầu) · Cập nhật: 2026-12-09 · Kiểm ở commit `f4b9bbe` (repo PersonalExtension, nhánh `main`, 2026-12-09)
+> Trạng thái: implemented (CI xanh, đã thử trên Find X5 Pro: chụp, khoanh, tìm chạy được) · Việc: 2026-12-09-circle-to-search, 2026-12-09-khoanh-tim-vung-tuy-chinh (sửa app bị đóng sau Bắt đầu) · Cập nhật: 2026-12-09 · Kiểm ở commit `11d1f3a` (repo PersonalExtension, nhánh `main`, 2026-12-09)
 
 ## Mục tiêu
 Máy đích (Find X8, ColorOS 15 bản Trung Quốc) không có Circle to Search của Google; tính năng khoanh tìm của OPPO/小布 dùng dịch vụ Trung Quốc. Tiện ích **Khoanh tìm** cho phép: kích hoạt → ảnh màn hình hiện lên → khoanh vùng cần tìm → gửi vùng đó sang Google Lens hoặc Gemini (user chốt 2026-12-09).
