@@ -1,6 +1,6 @@
 # CTS-UC01 — Khoanh vùng trên ảnh màn hình rồi tìm bằng Google Lens hoặc Gemini
 
-> Trạng thái: implemented (CI xanh, đã thử trên Find X5 Pro: chụp, khoanh, tìm chạy được) · Việc: 2026-12-09-circle-to-search, 2026-12-09-khoanh-tim-vung-tuy-chinh (sửa app bị đóng sau Bắt đầu) · Cập nhật: 2026-12-09 · Kiểm ở commit `11d1f3a` (repo PersonalExtension, nhánh `main`, 2026-12-09)
+> Trạng thái: implemented (CI xanh, đã thử trên Find X5 Pro: chụp, khoanh, tìm chạy được) · Việc: 2026-12-09-circle-to-search, 2026-12-09-khoanh-tim-vung-tuy-chinh (sửa app bị đóng sau Bắt đầu) · Cập nhật: 2026-12-09 · Kiểm ở commit `b9f1098` (repo PersonalExtension, nhánh `main`, 2026-12-09)
 
 ## Mục tiêu
 Máy đích (Find X8, ColorOS 15 bản Trung Quốc) không có Circle to Search của Google; tính năng khoanh tìm của OPPO/小布 dùng dịch vụ Trung Quốc. Tiện ích **Khoanh tìm** cho phép: kích hoạt → ảnh màn hình hiện lên → khoanh vùng cần tìm → gửi vùng đó sang Google Lens hoặc Gemini (user chốt 2026-12-09).
@@ -13,7 +13,7 @@ Máy đích (Find X8, ColorOS 15 bản Trung Quốc) không có Circle to Search
 ## Quy tắc nghiệp vụ
 - BR-1: **Chụp:** hộp thoại đồng ý của Android (chọn toàn màn hình nếu máy hỏi). Đồng ý xong app lấy **một** khung hình đúng kích thước điểm ảnh của màn hình rồi dừng chụp ngay; biểu tượng chia sẻ màn hình chỉ hiện trong lúc đó. Vùng kích hoạt được ẩn trước khi chụp để không lọt vào ảnh. Từ chối thì không làm gì thêm.
 - BR-2: **Khoanh:** ảnh hiện toàn màn hình, khớp 1:1 với màn hình vừa chụp. Vẽ một nét tự do quanh vùng cần tìm; nhấc tay thì lấy khung chữ nhật bao nét vẽ, nới thêm lề 16 điểm ảnh, giới hạn trong ảnh. Nét quá nhỏ (khung dưới 48 điểm ảnh một chiều) thì báo "Khoanh rộng hơn". Vẽ nét mới là xoá nét cũ (không có nút Khoanh lại, user bỏ 2026-12-09).
-- BR-3: **Tìm:** sau khi khoanh, thanh dưới có **Google Lens**, **Gemini**, **Chia sẻ…**. Lens: gửi ảnh vùng khoanh cho app Google; Gemini: gửi cho app Gemini. App không có trên máy hoặc không nhận ảnh thì nút đó mờ kèm lý do, vẫn còn "Chia sẻ…" (bảng chia sẻ của hệ thống). Không khoanh mà bấm thì gửi cả màn hình.
+- BR-3: **Tìm:** sau khi khoanh, thanh dưới có **Google Lens**, **Gemini**, **Chia sẻ…**. Lens: gửi ảnh vùng khoanh tới màn "Lens" của app Google. Gemini: gửi tới màn nhận ảnh của app Gemini; không có thì tới màn nhận ảnh mang tên Gemini trong app Google (Gemini thường nằm ở đó); không nơi nào nhận ảnh mà app Gemini có trên máy thì **chép ảnh vào bộ nhớ tạm rồi mở Gemini**, báo "giữ ô nhập rồi chọn Dán". Không có app nào nhận thì nút đó mờ kèm lý do, vẫn còn "Chia sẻ…" (bảng chia sẻ của hệ thống). Không khoanh mà bấm thì gửi cả màn hình.
 - BR-4: **Ảnh tạm:** ảnh chụp và vùng cắt chỉ lưu trong bộ nhớ tạm riêng của app, chia sẻ qua đường dẫn cấp quyền đọc tạm (không cần quyền bộ nhớ); lần chụp sau xoá ảnh cũ. Không gửi ảnh đi đâu ngoài app người dùng chọn.
 - BR-5: **Không chụp được** màn hình có bảo vệ (ngân hàng, video có bản quyền: ảnh ra đen) hay máy dừng chụp giữa chừng: báo lỗi ngắn, không mở màn khoanh. Android từ chối chụp (sau khi đã bấm Bắt đầu) thì báo kèm **lý do thật** (tên lỗi và câu của Android) và **không đóng app**; lỗi làm app bị đóng thì có ở thẻ "Lỗi gần nhất" (APP-UC02).
 
@@ -40,6 +40,16 @@ Scenario: CTS-UC01-SC3 Nét quá nhỏ
 Scenario: CTS-UC01-SC4 Chưa có app Gemini
   Given máy không cài Gemini
   Then nút Gemini mờ kèm "Chưa cài Gemini", Chia sẻ… vẫn dùng được
+
+Scenario: CTS-UC01-SC5 Gemini nằm trong app Google
+  Given app Gemini không nhận ảnh, app Google có màn nhận ảnh tên "Gemini"
+  When tôi khoanh rồi bấm Gemini
+  Then ảnh được gửi tới màn Gemini của app Google
+
+Scenario: CTS-UC01-SC6 Gemini không nhận ảnh chia sẻ
+  Given app Gemini có trên máy nhưng không app nào nhận ảnh cho Gemini
+  When tôi khoanh rồi bấm Gemini
+  Then ảnh được chép vào bộ nhớ tạm, app Gemini mở và app báo "giữ ô nhập rồi chọn Dán"
 ```
 
 ## Cài đặt
@@ -47,12 +57,12 @@ Scenario: CTS-UC01-SC4 Chưa có app Gemini
 | Quy tắc | Code | Test |
 |---|---|---|
 | BR-1 chụp một khung hình | `plugins/circlesearch/src/main/java/com/personalextension/circlesearch/ConsentActivity.kt:36`, `plugins/circlesearch/src/main/java/com/personalextension/circlesearch/CaptureService.kt:37`, `plugins/circlesearch/src/main/java/com/personalextension/circlesearch/CaptureService.kt:88`, `plugins/circlesearch/src/main/java/com/personalextension/circlesearch/CaptureService.kt:118`, `plugins/circlesearch/src/main/java/com/personalextension/circlesearch/TriggerZoneService.kt:155`; màn khoanh ẩn thanh hệ thống sau khi dựng cửa sổ `plugins/circlesearch/src/main/java/com/personalextension/circlesearch/SelectActivity.kt:64` | (thử trên máy thật, SC1) |
-| BR-2 khoanh, khung bao | `plugins/circlesearch/src/main/java/com/personalextension/circlesearch/CropMath.kt:27`, `plugins/circlesearch/src/main/java/com/personalextension/circlesearch/CropMath.kt:38`, `plugins/circlesearch/src/main/java/com/personalextension/circlesearch/SelectActivity.kt:238` | `CropMathTest.kt` (SC2, SC3) |
-| BR-3 gửi Lens, Gemini, Chia sẻ | `plugins/circlesearch/src/main/java/com/personalextension/circlesearch/SelectActivity.kt:107`, `plugins/circlesearch/src/main/java/com/personalextension/circlesearch/SelectActivity.kt:123`, `plugins/circlesearch/src/main/java/com/personalextension/circlesearch/ShareTargets.kt:25`, `plugins/circlesearch/src/main/java/com/personalextension/circlesearch/ShareTargets.kt:56`, `plugins/circlesearch/src/main/AndroidManifest.xml:16` | (thử trên máy thật, SC1, SC4) |
-| BR-4 ảnh tạm | `plugins/circlesearch/src/main/java/com/personalextension/circlesearch/ShareTargets.kt:40`, `plugins/circlesearch/src/main/java/com/personalextension/circlesearch/ShareTargets.kt:50`, `plugins/circlesearch/src/main/AndroidManifest.xml:93` | — |
+| BR-2 khoanh, khung bao | `plugins/circlesearch/src/main/java/com/personalextension/circlesearch/CropMath.kt:27`, `plugins/circlesearch/src/main/java/com/personalextension/circlesearch/CropMath.kt:38`, `plugins/circlesearch/src/main/java/com/personalextension/circlesearch/SelectActivity.kt:271` | `CropMathTest.kt` (SC2, SC3) |
+| BR-3 gửi Lens, Gemini, Chia sẻ | chọn nơi nhận `plugins/circlesearch/src/main/java/com/personalextension/circlesearch/ShareRoute.kt:27`, `plugins/circlesearch/src/main/java/com/personalextension/circlesearch/ShareRoute.kt:35`; tìm màn nhận ảnh trên máy `plugins/circlesearch/src/main/java/com/personalextension/circlesearch/ShareTargets.kt:28`; nút theo nơi nhận `plugins/circlesearch/src/main/java/com/personalextension/circlesearch/SelectActivity.kt:107`; gửi `plugins/circlesearch/src/main/java/com/personalextension/circlesearch/SelectActivity.kt:140`, `plugins/circlesearch/src/main/java/com/personalextension/circlesearch/ShareTargets.kt:78`; chép rồi mở app `plugins/circlesearch/src/main/java/com/personalextension/circlesearch/SelectActivity.kt:116`, `plugins/circlesearch/src/main/java/com/personalextension/circlesearch/ShareTargets.kt:49`; `plugins/circlesearch/src/main/AndroidManifest.xml:16` | `ShareRouteTest.kt` (SC4, SC5, SC6); thử trên máy thật (SC1) |
+| BR-4 ảnh tạm | `plugins/circlesearch/src/main/java/com/personalextension/circlesearch/ShareTargets.kt:62`, `plugins/circlesearch/src/main/java/com/personalextension/circlesearch/ShareTargets.kt:73`, `plugins/circlesearch/src/main/AndroidManifest.xml:93` | — |
 | BR-5 không chụp được | khởi động dịch vụ chụp không hứa chạy nổi, bị từ chối thì dừng êm và báo lý do `plugins/circlesearch/src/main/java/com/personalextension/circlesearch/CaptureService.kt:221`, `plugins/circlesearch/src/main/java/com/personalextension/circlesearch/CaptureService.kt:37`, `plugins/circlesearch/src/main/java/com/personalextension/circlesearch/CaptureService.kt:172`, `plugins/circlesearch/src/main/java/com/personalextension/circlesearch/ConsentActivity.kt:23`, `plugins/circlesearch/src/main/java/com/personalextension/circlesearch/ConsentActivity.kt:91`; ảnh đen, máy dừng chụp `plugins/circlesearch/src/main/java/com/personalextension/circlesearch/CaptureService.kt:163`, `plugins/circlesearch/src/main/java/com/personalextension/circlesearch/CaptureService.kt:175`, `plugins/circlesearch/src/main/java/com/personalextension/circlesearch/CropMath.kt:44` | `CropMathTest.kt` (ảnh đen) |
 
 ## Câu hỏi mở
 - [x] Bản 0.2.22–0.2.24 trên Find X5 Pro: bấm Bắt đầu thì app bị đóng. Thẻ Lỗi gần nhất (APP-UC02) chỉ ra màn khoanh gọi `window.insetsController` trước `setContentView` (ColorOS ném NullPointerException); đã sửa ở 0.2.25. Dịch vụ chụp cũng chuyển sang `startService` để Android từ chối chạy nổi không kéo cả app (ARCHITECTURE bẫy 16). Từ 0.2.25 khoanh tìm chạy được trên máy.
-- [ ] Lens và Gemini trên máy có nhận ảnh qua chia sẻ trực tiếp không (notes §4 mục 1, 4b): thử trên Find X5 Pro.
+- [x] Lens chạy được trên Find X5 Pro (0.2.25). Gemini ở 0.2.30 bị mờ vì chỉ tìm app Gemini; từ bản sau tìm cả app Google, không có thì chép ảnh rồi mở Gemini (SC5, SC6). Chờ thử lại trên máy.
 - [ ] Hộp thoại chụp của ColorOS có lựa chọn "Một ứng dụng" không; ép toàn màn hình chỉ có từ Android 14.

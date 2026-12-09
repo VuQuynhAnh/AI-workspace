@@ -1,6 +1,6 @@
 # PersonalExtension — ARCHITECTURE
 
-> Đường dẫn tính từ gốc repo `repos/gmailassistant/` (remote `VuQuynhAnh/PersonalExtension`). Kiểm ở commit `11d1f3a` (nhánh `main`, 2026-12-09).
+> Đường dẫn tính từ gốc repo `repos/gmailassistant/` (remote `VuQuynhAnh/PersonalExtension`). Kiểm ở commit `b9f1098` (nhánh `main`, 2026-12-09).
 > Chỉ ghi điều KHÔNG suy ra được nhanh từ code. Mỗi khẳng định có `file:line` thật.
 
 ## 1. Tổng quan
@@ -41,7 +41,7 @@ Ngoài SharedPreferences: app bị đóng vì lỗi thì stack trace nằm ở `
 2. `ConsentActivity` ẩn thanh rồi xin quyền chụp; Android 14+ ép chụp toàn màn hình (`plugins/circlesearch/src/main/java/com/personalextension/circlesearch/ConsentActivity.kt:36`).
 3. Đồng ý → `startService(CaptureService)`, `ConsentActivity` đợi tới khi dịch vụ chạy nổi xong (`plugins/circlesearch/src/main/java/com/personalextension/circlesearch/ConsentActivity.kt:23`) → `startForeground` loại `mediaProjection` (bị từ chối thì dừng, báo lý do) → `getMediaProjection` → `registerCallback` → `createVirtualDisplay` (`plugins/circlesearch/src/main/java/com/personalextension/circlesearch/CaptureService.kt:37`, `plugins/circlesearch/src/main/java/com/personalextension/circlesearch/CaptureService.kt:88`).
 4. Chờ 350ms cho hộp thoại tắt, lấy một khung hình, loại ảnh đen, dừng chụp, mở `SelectActivity` (`plugins/circlesearch/src/main/java/com/personalextension/circlesearch/CaptureService.kt:118`).
-5. Ảnh giữ trong bộ nhớ (`CaptureStore`), chỉ ghi PNG vào `cache/capture/` lúc gửi qua `FileProvider` (`plugins/circlesearch/src/main/java/com/personalextension/circlesearch/ShareTargets.kt:40`, `plugins/circlesearch/src/main/AndroidManifest.xml:93`). Đóng màn khoanh thì hiện lại thanh (`plugins/circlesearch/src/main/java/com/personalextension/circlesearch/SelectActivity.kt:67`).
+5. Ảnh giữ trong bộ nhớ (`CaptureStore`), chỉ ghi PNG vào `cache/capture/` lúc gửi qua `FileProvider` (`plugins/circlesearch/src/main/java/com/personalextension/circlesearch/ShareTargets.kt:62`, `plugins/circlesearch/src/main/AndroidManifest.xml:93`). Đóng màn khoanh thì hiện lại thanh (`plugins/circlesearch/src/main/java/com/personalextension/circlesearch/SelectActivity.kt:67`).
 
 ## 3. Luật bắt buộc
 
@@ -80,7 +80,7 @@ Ngoài SharedPreferences: app bị đóng vì lỗi thì stack trace nằm ở `
 
 ## 5. Test
 
-- JUnit 4 ở `src/test/` của từng module, CI chạy `gradle testReleaseUnitTest`: `UpdateVersionTest`, `CrashLogTest` (app chủ); `AuthErrorTest`, `MailFilterTest`, `NotifyScheduleTest`… (Gmail); `LunarCalendarTest`, `DayTextTest` (Lịch âm, `org.json` thật chỉ ở test); `ZoneGeometryTest`, `CropMathTest` (Khoanh tìm).
+- JUnit 4 ở `src/test/` của từng module, CI chạy `gradle testReleaseUnitTest`: `UpdateVersionTest`, `CrashLogTest` (app chủ); `AuthErrorTest`, `MailFilterTest`, `NotifyScheduleTest`… (Gmail); `LunarCalendarTest`, `DayTextTest` (Lịch âm, `org.json` thật chỉ ở test); `ZoneGeometryTest`, `CropMathTest`, `ShareRouteTest` (Khoanh tìm).
 - Giao diện, widget, bật/tắt tiện ích, chạy nền: thử trên máy thật.
 
 ## 6. Checklist thêm tiện ích

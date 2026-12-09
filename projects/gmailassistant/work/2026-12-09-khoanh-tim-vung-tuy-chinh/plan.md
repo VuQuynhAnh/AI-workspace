@@ -49,3 +49,11 @@ Cũng vì là cửa sổ chữ nhật: góc ngoài hình tròn/bầu dục vẫn
 - [x] Chỉ còn hình Thanh dài, Chữ nhật; gỡ tròn, bầu dục, Quanh camera, toạ độ tính từ mép phải, cảnh báo thanh trạng thái.
 - [x] Giữ trong 1–6 giây (CTS-UC02/BR-3, SC8). Màn khoanh bỏ nút Khoanh lại (CTS-UC01/BR-2, BR-3).
 - [x] Spec CTS-UC01, CTS-UC02, ARCHITECTURE (bẫy 11, 16, 17), glossary, README; `check-docs` sạch.
+
+## 6. Căn giữa, tiến trình, Gemini (user chốt 2026-12-09)
+- [x] Nút Căn giữa: cách trái bằng cách phải, giữ cách trên (CTS-UC02/BR-2, SC10).
+- [x] Tiến trình giữ chạy từ trái sang phải (CTS-UC02/BR-3).
+- [x] Gemini: tìm màn nhận ảnh ở app Gemini rồi app Google; không có thì chép ảnh và mở Gemini để dán. Logic ở `ShareRoute` có test (CTS-UC01/BR-3, SC4–SC6).
+- [x] Hộp thoại "chia sẻ màn hình" của Android giữ nguyên (user chọn).
+- [x] Push → CI xanh (bản 0.2.31, commit `b9f1098`). Spec CTS-UC01, CTS-UC02, ARCHITECTURE, README; `check-docs` sạch.
+- [ ] User thử trên máy: Căn giữa, hướng tiến trình, nút Gemini.
