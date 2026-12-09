@@ -86,4 +86,5 @@ Checklist:
 - [x] `Prefs` cờ bị chặn theo tài khoản; `Notifier.adminBlocked` báo một lần trên kênh trạng thái; kiểm thành công thì xoá cờ và gỡ thông báo.
 - [x] Tổng quan: cảnh báo "<tài khoản> bị IT công ty chặn"; dấu * + tooltip ở Tổng quan và Tài khoản.
 - [x] `AuthError`: tài khoản không phải @gmail.com thì thêm câu nhắc `admin_policy_enforced` + test.
+- [x] Bị chặn thì ngừng tự kiểm tài khoản đó (tránh gọi thất bại liên tục trong nhật ký IT); bấm Kiểm ngay / Cấp lại quyền thì thử lại, vẫn bị chặn thì báo lại + test (SC9).
 - [ ] Google Chat (khi làm): 403 của Chat API cũng đi qua cùng đường này.

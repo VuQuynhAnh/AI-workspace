@@ -31,10 +31,11 @@ Chủ máy (một người, OPPO Find X8 ColorOS 15 bản Trung Quốc) không n
 - BR-8: Lần kiểm đầu tiên của một tài khoản, và lần đồng bộ lại khi mốc đồng bộ hết hạn, không báo dồn thư/tin cũ.
 - BR-9: Một tài khoản lỗi (mất quyền, hết hạn, bị quản trị viên chặn) không làm dừng các tài khoản khác; tài khoản lỗi được báo cho người dùng kèm cách xử lý.
 - BR-10: Bị quản trị viên (IT) công ty chặn thì báo rõ là do IT, không báo chung chung "lỗi quyền":
-  - Google trả lỗi chặn theo chính sách tên miền (Gmail: 403 lý do `domainPolicy`): phát một thông báo hệ thống "IT công ty đã chặn …" (chỉ một lần cho tới khi hết bị chặn), tab Tổng quan có cảnh báo, tab Tài khoản và tiện ích hiện tài khoản lỗi;
+  - Google trả lỗi chặn theo chính sách tên miền (Gmail: 403 lý do `domainPolicy`): phát thông báo hệ thống "IT công ty đã chặn …", tab Tổng quan có cảnh báo, tab Tài khoản và tiện ích hiện tài khoản lỗi;
+  - bị chặn thì **ngừng tự kiểm** tài khoản đó (không gọi Google), để không để lại hàng trăm lần gọi thất bại trong nhật ký của IT. Chỉ khi người dùng bấm Kiểm ngay (trong app hay trên tiện ích) hoặc Cấp lại quyền thì thử lại; vẫn bị chặn thì báo lại;
   - thêm hoặc cấp lại quyền cho tài khoản không phải @gmail.com mà thất bại: câu lỗi nhắc trường hợp màn Google ghi "bị quản trị viên chặn" (`admin_policy_enforced`), chỉ IT mở được;
   - mỗi tài khoản có vấn đề cần người dùng biết (bị IT chặn, cần cấp lại quyền, Google từ chối) có dấu * cạnh địa chỉ; bấm vào hiện chú thích lý do và cách xử lý. Lỗi thoáng qua (mạng, Google lỗi tạm) không có dấu *;
-  - hết bị chặn (lần kiểm sau thành công) thì tự bỏ cảnh báo, dấu * và thông báo.
+  - lần thử lại thành công thì hết bị chặn: bỏ cảnh báo, dấu * và thông báo, tự kiểm lại như thường.
 
 ## Scenario
 ```gherkin
@@ -77,8 +78,14 @@ Scenario: NTF-UC01-SC8 IT công ty chặn đọc Gmail
   Given tài khoản công ty đang được theo dõi
   When Gmail API trả 403 lý do domainPolicy
   Then app phát một thông báo "IT công ty đã chặn quyền đọc thư" cho tài khoản đó
-  And lần kiểm sau vẫn bị chặn thì không báo lại
   And các tài khoản khác vẫn được kiểm bình thường
+
+Scenario: NTF-UC01-SC9 Ngừng tự kiểm tài khoản bị chặn, bấm tay thì thử lại
+  Given tài khoản công ty đã bị IT chặn
+  When tới lần tự kiểm kế tiếp
+  Then app không gọi Google cho tài khoản đó và không báo lại
+  When người dùng bấm Kiểm ngay mà vẫn bị chặn
+  Then app báo lại "IT công ty đã chặn quyền đọc thư"
 ```
 
 ## Cài đặt
@@ -87,7 +94,7 @@ Code PoC, chưa đủ mọi BR (Chat chưa làm). Bổ sung 2026-12-09 cho BR-1,
 | Quy tắc | Code | Test |
 |---|---|---|
 | BR-1 giờ thông báo theo thứ | lịch, mặc định, lần kiểm kế tiếp `app/src/main/java/app/gmailassistant/NotifySchedule.kt:72`, `app/src/main/java/app/gmailassistant/NotifySchedule.kt:128`; lên lịch `app/src/main/java/app/gmailassistant/AlarmScheduler.kt:28`; ngoài giờ không kiểm `app/src/main/java/app/gmailassistant/CheckReceiver.kt:42`; báo gộp kêu một lần `app/src/main/java/app/gmailassistant/Notifier.kt:73`; bộ chỉnh giờ `app/src/main/java/app/gmailassistant/ui/AccountsTab.kt` (`ScheduleCard`) | `NotifyScheduleTest.kt` (SC5, SC6); SC7 kiểm trên máy thật |
-| BR-10 báo IT chặn | mã lý do lỗi `app/src/main/java/app/gmailassistant/GmailApi.kt:21`, `app/src/main/java/app/gmailassistant/GmailApi.kt:113`; mã kết quả, chú thích dấu * `app/src/main/java/app/gmailassistant/RunSummary.kt:52`, `app/src/main/java/app/gmailassistant/RunSummary.kt:59`; báo một lần, tự gỡ `app/src/main/java/app/gmailassistant/CheckRunner.kt:126`, `app/src/main/java/app/gmailassistant/Notifier.kt:226`; câu lỗi khi thêm tài khoản `app/src/main/java/app/gmailassistant/AuthError.kt:21`; dấu * `app/src/main/java/app/gmailassistant/ui/Components.kt:119`, cảnh báo `app/src/main/java/app/gmailassistant/ui/OverviewTab.kt:58` | `AdminBlockTest.kt` (SC8) |
+| BR-10 báo IT chặn | mã lý do lỗi `app/src/main/java/app/gmailassistant/GmailApi.kt:21`, `app/src/main/java/app/gmailassistant/GmailApi.kt:113`; mã kết quả, ngừng tự kiểm, chú thích dấu * `app/src/main/java/app/gmailassistant/RunSummary.kt:52`, `app/src/main/java/app/gmailassistant/RunSummary.kt:62`, `app/src/main/java/app/gmailassistant/RunSummary.kt:71`; bỏ qua khi tự kiểm, báo, tự gỡ `app/src/main/java/app/gmailassistant/CheckRunner.kt:68`, `app/src/main/java/app/gmailassistant/CheckRunner.kt:131`, `app/src/main/java/app/gmailassistant/Notifier.kt:226`; cấp lại quyền `app/src/main/java/app/gmailassistant/MainActivity.kt:236`, `app/src/main/java/app/gmailassistant/MainActivity.kt:244`; câu lỗi khi thêm tài khoản `app/src/main/java/app/gmailassistant/AuthError.kt:21`; dấu * `app/src/main/java/app/gmailassistant/ui/Components.kt:119`, cảnh báo `app/src/main/java/app/gmailassistant/ui/OverviewTab.kt:58` | `AdminBlockTest.kt` (SC8, SC9) |
 | BR-5 nội dung thông báo | tên người gửi, đoạn trích `app/src/main/java/app/gmailassistant/MailText.kt:9`, `app/src/main/java/app/gmailassistant/MailText.kt:28`; đoạn trích lấy kèm request metadata `app/src/main/java/app/gmailassistant/GmailApi.kt:74`; dựng thông báo, gom theo tài khoản `app/src/main/java/app/gmailassistant/Notifier.kt:93`, `app/src/main/java/app/gmailassistant/Notifier.kt:141` | `MailTextTest.kt` |
 
 ## Câu hỏi mở
