@@ -128,3 +128,8 @@ Link "Tải APK" trỏ sang repo công khai trong khi chưa đặt Secret `RELEA
 
 - [x] CI chỉ ghi link repo công khai khi bước phát hành công khai đã chạy; chưa có thì trỏ về bản trong repo private.
 - [x] Sửa tay link đang 404 trong README một lần.
+
+## Phần 8: trạng thái tài khoản là Đã kết nối / Chưa kết nối (2026-12-09)
+User: "không để trạng thái là ổn. mà là đã kết nối/ chưa kết nối". NTF-UC02 BR-1, SC1.
+
+- [x] Dòng Gmail và Chat của từng tài khoản (tab Tổng quan, tab Tài khoản): "Đã kết nối" / "Chưa kết nối", lỗi kèm lý do sau "·"; chưa kiểm lần nào là "Chưa kết nối". Test cập nhật.

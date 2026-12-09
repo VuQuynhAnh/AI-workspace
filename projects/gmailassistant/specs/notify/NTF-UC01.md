@@ -25,7 +25,7 @@ Chủ máy (một người, OPPO Find X8 ColorOS 15 bản Trung Quốc) không n
   - phòng nhóm: «Tất cả» báo mọi tin, «Chỉ khi nhắc tới bạn» chỉ báo tin @nhắc mình, «Tắt» không báo;
   - phòng đã tắt tiếng: không báo, bất kể cài đặt trên;
   - tin do chính mình gửi: không báo.
-  - Cách đọc (2026-12-09): chỉ tài khoản Workspace; quyền Chat xin riêng với quyền Gmail (chưa cấp thì Gmail vẫn chạy, tài khoản hiện "Chưa cấp quyền đọc Chat"). Mỗi lần kiểm lấy danh sách phòng, chỉ đọc tin ở phòng có hoạt động sau mốc (tối đa 15 phòng, 30 tin mỗi phòng). Cài đặt «Cuộc trò chuyện chính» chỉ báo tin mở chủ đề, trả lời trong chủ đề thì khi được nhắc. Không đọc được cài đặt của phòng thì vẫn báo. Tin đã đọc lấy theo mốc đã đọc của phòng (BR-3).
+  - Cách đọc (2026-12-09): chỉ tài khoản Workspace; quyền Chat xin riêng với quyền Gmail (chưa cấp thì Gmail vẫn chạy, tài khoản hiện "Chat: Chưa kết nối"). Mỗi lần kiểm lấy danh sách phòng, chỉ đọc tin ở phòng có hoạt động sau mốc (tối đa 15 phòng, 30 tin mỗi phòng). Cài đặt «Cuộc trò chuyện chính» chỉ báo tin mở chủ đề, trả lời trong chủ đề thì khi được nhắc. Không đọc được cài đặt của phòng thì vẫn báo. Tin đã đọc lấy theo mốc đã đọc của phòng (BR-3).
   - Chat không có tên người gửi khi app đọc bằng quyền người dùng: thông báo lấy tên phòng làm tiêu đề, tin nhắn riêng ghi "Tin nhắn riêng".
 - BR-5: Nội dung thông báo: ưu tiên phát được thông báo. Có thì hiện người gửi, tiêu đề (Chat: tên phòng) và vài dòng đầu; không lấy được thì vẫn báo "Có thư/tin mới – <tài khoản>". Màn hình khoá theo cài đặt ẩn nội dung nhạy cảm của Android.
 - BR-6: Bấm thông báo mở app Gmail (thư) hoặc Google Chat (tin). Gmail Assistant không tự hiển thị nội dung.
