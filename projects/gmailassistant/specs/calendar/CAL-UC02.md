@@ -1,6 +1,6 @@
 # CAL-UC02 — Cài đặt giao diện sáng / tối
 
-> Trạng thái: implemented · Việc: 2026-12-09-android-thuan, 2026-12-09-pex-sieu-app · Cập nhật: 2026-12-09 · Kiểm ở commit `cb489f6` (repo PersonalExtension, nhánh `main`, 2026-12-09)
+> Trạng thái: implemented · Việc: 2026-12-09-android-thuan, 2026-12-09-pex-sieu-app · Cập nhật: 2026-12-09 · Kiểm ở commit `ae92802` (repo PersonalExtension, nhánh `main`, 2026-12-09)
 
 ## Mục tiêu
 Chọn giao diện sáng hay tối cho màn lịch của tiện ích Lịch âm và widget (lịch tháng, ô ngày) trên màn hình chính (user chốt 2026-11-17).

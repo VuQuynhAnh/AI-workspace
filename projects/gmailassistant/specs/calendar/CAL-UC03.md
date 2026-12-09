@@ -1,16 +1,16 @@
 # CAL-UC03 — Ô ngày 1x1 trên màn hình chính
 
-> Trạng thái: implemented (CI xanh, chưa thử trên máy) · Việc: 2026-12-09-pex-sieu-app · Cập nhật: 2026-12-09 · Kiểm ở commit `cb489f6` (repo PersonalExtension, nhánh `main`, 2026-12-09)
+> Trạng thái: implemented (CI xanh, chưa thử trên máy) · Việc: 2026-12-09-pex-sieu-app · Cập nhật: 2026-12-09 · Kiểm ở commit `ae92802` (repo PersonalExtension, nhánh `main`, 2026-12-09)
 
 ## Mục tiêu
 Nhìn màn hình chính là biết hôm nay thứ mấy, ngày dương và ngày âm, chạm một cái là mở lịch. Thay cho icon "Lịch âm" đổi theo ngày của app cũ: trong Personal Extension, launcher ColorOS không đưa được icon của tiện ích ra màn hình chính (user báo và chốt 2026-12-09).
 
 ## Phạm vi
-- Widget 1x1 của tiện ích Lịch âm, tên "Lịch âm hôm nay" trong danh sách widget. Kéo rộng được tới khoảng 2x2, chữ co giãn theo.
+- Widget 1x1 của tiện ích Lịch âm, tên "Lịch âm hôm nay" trong danh sách widget. Không kéo giãn được.
 - Ngoài phạm vi: xem ngày khác trên ô ngày, chuyển tháng (dùng widget lịch tháng CAL-UC01/BR-6).
 
 ## Quy tắc nghiệp vụ
-- BR-1: **Dạng tờ lịch:** gáy đỏ ghi thứ (chữ hoa, "THỨ BA", "CHỦ NHẬT"), giữa là số ngày dương to, dưới là ngày âm kèm tháng ("9/10 ÂL", tháng nhuận "9/6n ÂL").
+- BR-1: **Cỡ bằng icon app** (user chốt 2026-12-09: ô kín cả ô lưới trông to hơn icon): tờ lịch 56dp bo góc như icon, giữa ô lưới, bên dưới có nhãn "Lịch âm" chữ trắng có bóng như tên icon, để thẳng hàng với icon bên cạnh; phần còn lại trong suốt. **Dạng tờ lịch:** gáy đỏ ghi thứ (chữ hoa, "THỨ BA", "CHỦ NHẬT"), giữa là số ngày dương to, dưới là ngày âm kèm tháng ("9/10 ÂL", tháng nhuận "9/6n ÂL").
 - BR-2: **Màu:** Chủ nhật hoặc ngày nghỉ lễ (CAL-UC01/BR-3) thì số ngày dương đỏ; mùng 1 và rằm thì ngày âm đỏ (cùng ý với bộ màu CAL-UC01/BR-2). Nền và chữ theo giao diện sáng/tối đã chọn (CAL-UC02).
 - BR-3: **Sang ngày mới tự đổi:** dùng chung báo thức 0 giờ với widget lịch tháng; đổi giờ, đổi múi giờ, mở màn lịch cũng vẽ lại. Báo thức chỉ huỷ khi không còn widget lịch tháng lẫn ô ngày nào.
 - BR-4: **Chạm ô ngày** mở màn lịch ở hôm nay (CAL-UC01/BR-7).

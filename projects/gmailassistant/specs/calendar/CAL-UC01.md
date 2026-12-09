@@ -1,6 +1,6 @@
 # CAL-UC01 — Lịch âm dương (tiện ích Lịch âm và widget)
 
-> Trạng thái: implemented · Việc: 2026-12-09-android-thuan, 2026-12-09-pex-sieu-app · Cập nhật: 2026-12-09 · Kiểm ở commit `cb489f6` (repo PersonalExtension, nhánh `main`, 2026-12-09)
+> Trạng thái: implemented · Việc: 2026-12-09-android-thuan, 2026-12-09-pex-sieu-app · Cập nhật: 2026-12-09 · Kiểm ở commit `ae92802` (repo PersonalExtension, nhánh `main`, 2026-12-09)
 
 ## Mục tiêu
 Xem lịch dương kèm ngày âm, can chi, tiết khí, ngày lễ như lịch treo tường, đổi ngày âm ↔ dương; có widget lịch tháng trên màn hình chính Android. Không phí, không quảng cáo (user chốt 2026-11-17).
