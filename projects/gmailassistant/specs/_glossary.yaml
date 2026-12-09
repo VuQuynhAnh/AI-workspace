@@ -19,7 +19,7 @@
   ui_label: Chu kỳ thực tế
 
 - term: giờ thông báo
-  meaning: Các khung giờ người dùng đặt cho từng thứ trong tuần (mặc định mọi ngày 06:30–22:00). Trong khung thì kiểm và báo; ngoài khung không kiểm, không báo, tới đầu khung kế tiếp kiểm ngay và báo gộp. Thứ không có khung là ngày nghỉ.
+  meaning: Các khung giờ người dùng đặt, dùng chung cho mọi ngày (mặc định 06:30–22:00). Trong khung thì kiểm và báo; ngoài khung không kiểm, không báo, tới đầu khung kế tiếp kiểm ngay và báo gộp.
   ui_label: Giờ thông báo
   code: NotifySchedule
 

@@ -88,3 +88,10 @@ Checklist:
 - [x] `AuthError`: tài khoản không phải @gmail.com thì thêm câu nhắc `admin_policy_enforced` + test.
 - [x] Bị chặn thì ngừng tự kiểm tài khoản đó (tránh gọi thất bại liên tục trong nhật ký IT); bấm Kiểm ngay / Cấp lại quyền thì thử lại, vẫn bị chặn thì báo lại + test (SC9).
 - [ ] Google Chat (khi làm): 403 của Chat API cũng đi qua cùng đường này.
+
+## Phần 3: giờ thông báo chỉ chọn giờ (yêu cầu 2026-12-09)
+User: "giờ thông báo, tôi chọn giờ thôi, bỏ chọn ngày đi". NTF-UC01 BR-1: một bộ khung giờ dùng chung cho mọi ngày; SC6 đổi thành "mọi ngày cùng giờ".
+
+- [x] `NotifySchedule` còn một danh sách khung giờ; lịch theo thứ đã lưu ở bản trước được chuyển sang khung của ngày đầu tiên có giờ; xoá hết khung lưu là `none` (khác "chưa lưu") + test.
+- [x] Tab Tài khoản bỏ chip thứ và nút chép sang ngày khác.
+- [x] README, glossary, NTF-UC01, NTF-UC02.

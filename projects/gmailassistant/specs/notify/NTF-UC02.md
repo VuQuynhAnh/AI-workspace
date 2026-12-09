@@ -13,7 +13,7 @@ Chủ máy liếc nhanh biết app còn đang theo dõi không, đang trong hay 
 
 ## Quy tắc nghiệp vụ
 - BR-1: Tab Tổng quan hiện:
-  - đang theo dõi hay đã tắt, và trạng thái giờ thông báo bằng lời ("Trong giờ thông báo, tới 12:00" / "Ngoài giờ thông báo, kiểm lại lúc 07:00 T2");
+  - đang theo dõi hay đã tắt, và trạng thái giờ thông báo bằng lời ("Trong giờ thông báo, tới 12:00" / "Ngoài giờ thông báo, kiểm lại lúc 07:00 ngày mai");
   - lần kiểm gần nhất: thời điểm, kết quả từng tài khoản bằng lời, số thư mới và số đã báo; lần kiểm kế tiếp;
   - nút Kiểm ngay và khối phiên bản (APP-UC01).
   Không hiện bảng số đo.
@@ -39,7 +39,7 @@ Chủ máy liếc nhanh biết app còn đang theo dõi không, đang trong hay 
 ## Scenario
 ```gherkin
 Scenario: NTF-UC02-SC1 Tổng quan hiện trạng thái giờ thông báo và lần kiểm gần nhất
-  Given giờ thông báo thứ Hai 07:00–12:00, bây giờ là 10:02 thứ Hai
+  Given giờ thông báo 07:00–12:00, bây giờ là 10:02
   And lần kiểm lúc 10:02 có tài khoản 1 ổn với 1 thư đã báo và tài khoản 2 cần cấp lại quyền
   When mở tab Tổng quan
   Then thấy "Trong giờ thông báo, tới 12:00", "10:02", tài khoản 1 "Ổn · 1 thư đã báo", tài khoản 2 "Cần cấp lại quyền"

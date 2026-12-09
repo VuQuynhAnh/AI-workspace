@@ -12,9 +12,9 @@ Chủ máy (một người, OPPO Find X8 ColorOS 15 bản Trung Quốc) không n
 - Ngoài phạm vi: đọc, trả lời, sửa, xoá thư/tin; tải nội dung đầy đủ hay tệp đính kèm; đọc thông báo của app khác; máy chủ hoặc dịch vụ trả phí.
 
 ## Quy tắc nghiệp vụ
-- BR-1: Giờ thông báo do người dùng đặt theo từng thứ trong tuần, mỗi thứ có 0..n khung giờ (giờ máy). Chưa đặt thì mọi ngày 06:30–22:00.
+- BR-1: Giờ thông báo do người dùng đặt: 0..n khung giờ (giờ máy), dùng chung cho mọi ngày trong tuần, không chọn theo thứ. Chưa đặt thì 06:30–22:00.
   - Trong khung giờ: kiểm mục tiêu mỗi 1 hoặc 2 phút (người dùng chọn).
-  - Ngoài khung giờ: không kiểm, không báo. Thứ không có khung giờ nào là ngày nghỉ.
+  - Ngoài khung giờ: không kiểm, không báo. Xoá hết khung thì app không tự kiểm.
   - Tới đầu khung giờ kế tiếp: kiểm ngay; thư mới chưa đọc tích lại từ lần kiểm trước được báo gộp, chỉ kêu một lần (BR-3 vẫn áp: thư đã đọc ở nơi khác thì không báo).
   - Bấm "Kiểm ngay" ngoài khung giờ vẫn kiểm và báo.
   - Đây là mục tiêu; giờ chạy thật do Android/ColorOS quyết định, app ghi lại và hiển thị chu kỳ thực tế.
@@ -60,14 +60,14 @@ Scenario: NTF-UC01-SC4 Không báo lại sau khi app bị dừng
   Then không báo lại thư A
 
 Scenario: NTF-UC01-SC5 Hết khung giờ thì nghỉ tới khung kế tiếp
-  Given thứ Hai có khung 07:00–12:00 và 13:00–22:00, chu kỳ 2 phút
+  Given giờ thông báo 07:00–12:00 và 13:00–22:00, chu kỳ 2 phút
   When lúc 11:59 app lên lịch lần kiểm kế tiếp
   Then lần kiểm kế tiếp là 13:00, không kiểm trong 12:00–13:00
 
-Scenario: NTF-UC01-SC6 Cuối tuần nghỉ
-  Given T2–T6 có khung 07:00–22:00, T7 và CN không có khung nào
-  When tối thứ Sáu 22:00 app lên lịch lần kiểm kế tiếp
-  Then lần kiểm kế tiếp là 07:00 thứ Hai
+Scenario: NTF-UC01-SC6 Mọi ngày cùng giờ
+  Given giờ thông báo 07:00–12:00 và 13:00–22:00
+  When bây giờ là 10:00 thứ Bảy
+  Then app đang trong giờ thông báo, như ngày thường
 
 Scenario: NTF-UC01-SC7 Vào giờ báo gộp thư tích lại
   Given ngoài giờ thông báo có 3 thư mới vào tab Chính và chưa đọc
@@ -93,7 +93,7 @@ Code PoC, chưa đủ mọi BR (Chat chưa làm). Bổ sung 2026-12-09 cho BR-1,
 
 | Quy tắc | Code | Test |
 |---|---|---|
-| BR-1 giờ thông báo theo thứ | lịch, mặc định, lần kiểm kế tiếp `app/src/main/java/app/gmailassistant/NotifySchedule.kt:72`, `app/src/main/java/app/gmailassistant/NotifySchedule.kt:128`; lên lịch `app/src/main/java/app/gmailassistant/AlarmScheduler.kt:28`; ngoài giờ không kiểm `app/src/main/java/app/gmailassistant/CheckReceiver.kt:42`; báo gộp kêu một lần `app/src/main/java/app/gmailassistant/Notifier.kt:73`; bộ chỉnh giờ `app/src/main/java/app/gmailassistant/ui/AccountsTab.kt` (`ScheduleCard`) | `NotifyScheduleTest.kt` (SC5, SC6); SC7 kiểm trên máy thật |
+| BR-1 giờ thông báo | lịch, mặc định, lần kiểm kế tiếp `app/src/main/java/app/gmailassistant/NotifySchedule.kt:66`, `app/src/main/java/app/gmailassistant/NotifySchedule.kt:98`; lên lịch `app/src/main/java/app/gmailassistant/AlarmScheduler.kt:28`; ngoài giờ không kiểm `app/src/main/java/app/gmailassistant/CheckReceiver.kt:42`; báo gộp kêu một lần `app/src/main/java/app/gmailassistant/Notifier.kt:73`; bộ chỉnh giờ `app/src/main/java/app/gmailassistant/ui/AccountsTab.kt` (`ScheduleCard`) | `NotifyScheduleTest.kt` (SC5, SC6); SC7 kiểm trên máy thật |
 | BR-10 báo IT chặn | mã lý do lỗi `app/src/main/java/app/gmailassistant/GmailApi.kt:21`, `app/src/main/java/app/gmailassistant/GmailApi.kt:113`; mã kết quả, ngừng tự kiểm, chú thích dấu * `app/src/main/java/app/gmailassistant/RunSummary.kt:52`, `app/src/main/java/app/gmailassistant/RunSummary.kt:62`, `app/src/main/java/app/gmailassistant/RunSummary.kt:71`; bỏ qua khi tự kiểm, báo, tự gỡ `app/src/main/java/app/gmailassistant/CheckRunner.kt:68`, `app/src/main/java/app/gmailassistant/CheckRunner.kt:131`, `app/src/main/java/app/gmailassistant/Notifier.kt:226`; cấp lại quyền `app/src/main/java/app/gmailassistant/MainActivity.kt:236`, `app/src/main/java/app/gmailassistant/MainActivity.kt:244`; câu lỗi khi thêm tài khoản `app/src/main/java/app/gmailassistant/AuthError.kt:21`; dấu * `app/src/main/java/app/gmailassistant/ui/Components.kt:119`, cảnh báo `app/src/main/java/app/gmailassistant/ui/OverviewTab.kt:58` | `AdminBlockTest.kt` (SC8, SC9) |
 | BR-5 nội dung thông báo | tên người gửi, đoạn trích `app/src/main/java/app/gmailassistant/MailText.kt:9`, `app/src/main/java/app/gmailassistant/MailText.kt:28`; đoạn trích lấy kèm request metadata `app/src/main/java/app/gmailassistant/GmailApi.kt:74`; dựng thông báo, gom theo tài khoản `app/src/main/java/app/gmailassistant/Notifier.kt:93`, `app/src/main/java/app/gmailassistant/Notifier.kt:141` | `MailTextTest.kt` |
 
