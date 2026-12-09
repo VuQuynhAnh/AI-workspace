@@ -20,8 +20,8 @@ Chủ máy cập nhật Gmail Assistant lên bản CI vừa phát hành bằng m
 - BR-4: Ràng buộc Android:
   - lần đầu phải cho phép app "cài ứng dụng không rõ nguồn";
   - hệ thống có thể hỏi xác nhận mỗi lần cài; từ khi chính app đã là bên cài, Android 12+ có thể cho cài thẳng.
-- BR-5: Lỗi hiện kèm cách xử lý:
-  - 404: repo công khai chưa tạo, chưa để công khai, hoặc CI chưa đẩy bản nào;
+- BR-5: Repo công khai chưa có bản phát hành nào (404 lúc kiểm) thì báo thường "Chưa có bản mới", không coi là lỗi (2026-12-09). Lỗi khác hiện bằng chữ thường (không tô đỏ) kèm nút Thử lại và cách xử lý:
+  - 404 lúc tải: không tìm thấy tệp APK;
   - 403 / 429: GitHub giới hạn số lần hỏi (60 lần/giờ mỗi địa chỉ mạng khi không đăng nhập);
   - mất mạng;
   - bản phát hành không có APK;
@@ -42,7 +42,7 @@ Scenario: APP-UC01-SC2 Đang dùng bản mới nhất
 Scenario: APP-UC01-SC3 Chưa có bản phát hành công khai
   Given repo GmailAssistant-releases chưa có bản nào
   When bấm Kiểm tra bản mới
-  Then app báo chưa có bản phát hành và chỉ tới mục hướng dẫn trong README
+  Then app báo thường "Chưa có bản mới", không hiện lỗi đỏ
 ```
 
 ## Cài đặt
@@ -51,10 +51,10 @@ Chưa build được ở máy dev: test và build chạy ở CI khi push.
 | Quy tắc | Code | Test |
 |---|---|---|
 | BR-1 không token, repo công khai | `app/src/main/java/app/gmailassistant/Updater.kt:22`, `app/src/main/java/app/gmailassistant/Updater.kt:56`; xoá token cũ `app/src/main/java/app/gmailassistant/Prefs.kt:103`, `app/src/main/java/app/gmailassistant/MainActivity.kt:106`; CI đẩy APK `.github/workflows/android.yml` (bước "Phát hành công khai") | — |
-| BR-2 so phiên bản | `app/src/main/java/app/gmailassistant/UpdateVersion.kt:13`, `app/src/main/java/app/gmailassistant/Updater.kt:56`, `app/src/main/java/app/gmailassistant/MainActivity.kt:374`; tự hỏi khi mở app `app/src/main/java/app/gmailassistant/MainActivity.kt:365`; nút ở Tổng quan `app/src/main/java/app/gmailassistant/ui/Components.kt:155` | `UpdateVersionTest.kt` (SC1, SC2) |
-| BR-3 tải và cài | `app/src/main/java/app/gmailassistant/Updater.kt:84`, `app/src/main/java/app/gmailassistant/Updater.kt:115`, `app/src/main/java/app/gmailassistant/MainActivity.kt:395` | — |
-| BR-4 quyền cài, xác nhận | `app/src/main/java/app/gmailassistant/MainActivity.kt:395`, `app/src/main/java/app/gmailassistant/InstallReceiver.kt:11`, `app/src/main/AndroidManifest.xml:16` | — |
-| BR-5 câu lỗi | `app/src/main/java/app/gmailassistant/UpdateVersion.kt:16`, `app/src/main/java/app/gmailassistant/InstallReceiver.kt:11` | `UpdateVersionTest.kt` (SC3) |
+| BR-2 so phiên bản | `app/src/main/java/app/gmailassistant/UpdateVersion.kt:13`, `app/src/main/java/app/gmailassistant/Updater.kt:56`, `app/src/main/java/app/gmailassistant/MainActivity.kt:375`; tự hỏi khi mở app `app/src/main/java/app/gmailassistant/MainActivity.kt:366`; nút ở Tổng quan `app/src/main/java/app/gmailassistant/ui/Components.kt:155` | `UpdateVersionTest.kt` (SC1, SC2) |
+| BR-3 tải và cài | `app/src/main/java/app/gmailassistant/Updater.kt:84`, `app/src/main/java/app/gmailassistant/Updater.kt:115`, `app/src/main/java/app/gmailassistant/MainActivity.kt:397` | — |
+| BR-4 quyền cài, xác nhận | `app/src/main/java/app/gmailassistant/MainActivity.kt:397`, `app/src/main/java/app/gmailassistant/InstallReceiver.kt:11`, `app/src/main/AndroidManifest.xml:16` | — |
+| BR-5 câu lỗi | 404 lúc kiểm báo thường `app/src/main/java/app/gmailassistant/MainActivity.kt:375`, chữ thường không tô đỏ `app/src/main/java/app/gmailassistant/ui/Components.kt:155`; câu lỗi `app/src/main/java/app/gmailassistant/UpdateVersion.kt:16`, `app/src/main/java/app/gmailassistant/InstallReceiver.kt:11` | `UpdateVersionTest.kt` (câu lỗi); SC3 kiểm trên máy |
 
 ## Câu hỏi mở
 - [ ] ColorOS bản Trung Quốc có chặn cài từ app (không phải trình quản lý file) không: chỉ biết khi thử trên máy.

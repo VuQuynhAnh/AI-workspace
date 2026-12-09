@@ -115,3 +115,10 @@ User: "làm phần đọc chat, sau đó commit và push". Quy ước dự án �
 - [x] Mã kết quả Chat (chưa cấp quyền, chưa cấu hình Chat app, chưa bật API, bị chặn) + dấu * + ngừng tự kiểm Chat khi bị chặn; tóm tắt lần kiểm lưu thêm kết quả Chat + test.
 - [x] README Bước 3 (bật Chat API, cấu hình Chat app), spec, CLAUDE.md dự án.
 - [ ] Kiểm trên máy thật: cấp quyền Chat cho tài khoản công ty, tin DM / phòng / @nhắc, tin đã đọc trên máy tính không báo.
+
+## Phần 6: bỏ lỗi đỏ khi chưa có bản phát hành (yêu cầu 2026-12-09)
+User: "nếu không có thì không báo đỏ release trông rất xấu. chỉ cần báo thông thường thôi". APP-UC01 BR-5, SC3.
+
+- [x] Kiểm bản mới gặp 404 → "Chưa có bản mới" như khi đang dùng bản mới nhất.
+- [x] Lỗi khác của khối cập nhật hiện chữ thường, không tô đỏ, kèm Thử lại.
+- [ ] Kiểm trên máy thật (SC3).
