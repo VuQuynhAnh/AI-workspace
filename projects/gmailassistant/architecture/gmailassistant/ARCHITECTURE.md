@@ -1,6 +1,6 @@
 # PersonalExtension — ARCHITECTURE
 
-> Đường dẫn tính từ gốc repo `repos/gmailassistant/` (remote `VuQuynhAnh/PersonalExtension`). Kiểm ở commit `b9f1098` (nhánh `main`, 2026-12-09).
+> Đường dẫn tính từ gốc repo `repos/gmailassistant/` (remote `VuQuynhAnh/PersonalExtension`). Kiểm ở commit `4034520` (nhánh `main`, 2026-12-09).
 > Chỉ ghi điều KHÔNG suy ra được nhanh từ code. Mỗi khẳng định có `file:line` thật.
 
 ## 1. Tổng quan
@@ -31,7 +31,7 @@ Ngoài SharedPreferences: app bị đóng vì lỗi thì stack trace nằm ở `
 ## 2. Luồng tiêu biểu: tắt một tiện ích
 
 1. Gạt công tắc ở thẻ tiện ích → hỏi lại (PLG-UC01/BR-3) → `PluginRegistry.setEnabled` (`app/src/main/java/com/personalextension/app/PluginRegistry.kt:21`).
-2. Gọi `onDisable` của tiện ích **trước** (Gmail huỷ báo thức, dừng dịch vụ, huỷ watchdog: `plugins/gmail/src/main/java/com/personalextension/gmail/GmailPlugin.kt:48`).
+2. Gọi `onDisable` của tiện ích **trước** (Gmail huỷ báo thức, dừng dịch vụ, huỷ watchdog: `plugins/gmail/src/main/java/com/personalextension/gmail/GmailPlugin.kt:56`).
 3. Tắt mọi thành phần trong `Plugin.components` bằng `PackageManager` (`app/src/main/java/com/personalextension/app/PluginRegistry.kt:33`): widget biến khỏi màn hình chính, receiver không nhận gì nữa. Rồi mới ghi `PluginSwitch`.
 4. Process khởi động lại: `PexApp` chỉ gọi `onProcessStart` của tiện ích đang bật (`app/src/main/java/com/personalextension/app/PexApp.kt:7`).
 
@@ -74,13 +74,13 @@ Ngoài SharedPreferences: app bị đóng vì lỗi thì stack trace nằm ở `
 12. **`ImageReader` có đệm cuối dòng:** `rowStride` lớn hơn `pixelStride * width` trên nhiều máy; tạo bitmap rộng theo `rowStride` rồi cắt, không thì ảnh xiên (`plugins/circlesearch/src/main/java/com/personalextension/circlesearch/CaptureService.kt:134`).
 13. **Mở activity từ dịch vụ nền** (thanh kích hoạt) chỉ được nhờ quyền "Hiển thị trên ứng dụng khác"; ColorOS có thể chặn thêm ("Hiện cửa sổ bật lên khi chạy nền"). Ô Cài đặt nhanh trên Android 14+ phải mở bằng `PendingIntent` (`plugins/circlesearch/src/main/java/com/personalextension/circlesearch/CaptureTileService.kt:12`).
 14. **Cửa sổ nổi ăn mọi chạm** trong khung của nó (CTS-UC02/BR-4). Lúc chụp phải gỡ thanh khỏi màn hình, hẹn tự hiện lại sau 60 giây phòng luồng chụp không quay lại (`plugins/circlesearch/src/main/java/com/personalextension/circlesearch/TriggerZoneService.kt:155`).
-15. **App Gmail không mở thẳng một thư** cho app khác: link `mail.google.com` bị chuyển sang app Gmail và chỉ mở hộp thư đến. Mở đúng thư phải chỉ đích danh trình duyệt (`setPackage`) và khai `<queries>` (`plugins/gmail/src/main/java/com/personalextension/gmail/Notifier.kt:288`, `plugins/gmail/src/main/AndroidManifest.xml:19`).
+15. **Gmail Assistant** (mở thẳng một thư, Buộc dừng, kênh thông báo tắt, mốc đồng bộ, giới hạn tần suất): xem `ARCHITECTURE-GMAIL.md`.
 16. **`window.insetsController` trước `setContentView` ném NullPointerException trên ColorOS** (cửa sổ chưa có DecorView): làm app bị đóng lúc mở màn khoanh (0.2.22–0.2.24). Ẩn thanh hệ thống sau `setContentView` (`plugins/circlesearch/src/main/java/com/personalextension/circlesearch/SelectActivity.kt:64`, `plugins/circlesearch/src/main/java/com/personalextension/circlesearch/EditZoneActivity.kt:70`).
 17. **Cửa sổ nổi `TYPE_APPLICATION_OVERLAY` nằm dưới thanh trạng thái:** thanh sát mép trên có thể không nhận chạm (trừ app toàn màn hình); muốn chắc phải dùng dịch vụ Trợ năng, user quyết. Toạ độ thanh tính trên cỡ màn hình thật (`plugins/circlesearch/src/main/java/com/personalextension/circlesearch/ScreenInfo.kt:10`), không phải `displayMetrics` (thiếu thanh điều hướng).
 
 ## 5. Test
 
-- JUnit 4 ở `src/test/` của từng module, CI chạy `gradle testReleaseUnitTest`: `UpdateVersionTest`, `CrashLogTest` (app chủ); `AuthErrorTest`, `MailFilterTest`, `NotifyScheduleTest`… (Gmail); `LunarCalendarTest`, `DayTextTest` (Lịch âm, `org.json` thật chỉ ở test); `ZoneGeometryTest`, `CropMathTest`, `ShareRouteTest` (Khoanh tìm).
+- JUnit 4 ở `src/test/` của từng module, CI chạy `gradle testReleaseUnitTest`: `UpdateVersionTest`, `CrashLogTest` (app chủ); `AuthErrorTest`, `MailFilterTest`, `NotifyScheduleTest`, `SyncRulesTest`… (Gmail); `LunarCalendarTest`, `DayTextTest` (Lịch âm, `org.json` thật chỉ ở test); `ZoneGeometryTest`, `CropMathTest`, `ShareRouteTest` (Khoanh tìm).
 - Giao diện, widget, bật/tắt tiện ích, chạy nền: thử trên máy thật.
 
 ## 6. Checklist thêm tiện ích

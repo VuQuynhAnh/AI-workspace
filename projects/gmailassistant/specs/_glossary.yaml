@@ -62,6 +62,20 @@
   meaning: Vài chục ký tự đầu thư Gmail trả kèm dạng metadata (snippet); chỉ hiện trên thông báo, không ghi nhật ký.
   code_name: GmailApi.Meta.snippet
 
+- term: giãn lần thử
+  meaning: Google giới hạn tần suất hoặc máy chủ lỗi thì lần tự kiểm sau của nguồn đó (Gmail hay Chat của một tài khoản) chờ 2, 4, 8, 16 rồi tối đa 30 phút; bấm Kiểm ngay thì bỏ qua (NTF-UC01/BR-12).
+  code_name: SyncRules.backoffMs, ResultText.BACKOFF
+  ui_label: Tạm giãn lần kiểm
+
+- term: lâu không kiểm được
+  meaning: Trong giờ thông báo quá 30 phút không có lần kiểm nào (tính từ lần kiểm cuối hoặc đầu khung giờ); app báo bằng thông báo trạng thái, widget và tab Tổng quan (NTF-UC01/BR-13).
+  code_name: SyncRules.staleMinutes
+  ui_label: Lâu chưa kiểm được
+
+- term: bộ gác
+  meaning: Việc nền WorkManager chạy khoảng 15 phút một lần, không tự kiểm thư; thấy chuỗi báo thức đứt thì đặt lại, thấy lâu không kiểm được thì báo người dùng.
+  code_name: WatchdogWorker
+
 - term: repo phát hành công khai
   meaning: Repo mã nguồn VuQuynhAnh/PersonalExtension (công khai); app hỏi bản mới và tải APK ở GitHub Releases của repo này, không cần token. Không còn repo PersonalExtension-releases riêng.
   code_name: Updater.RELEASE_REPO
