@@ -9,8 +9,7 @@ Quy ước chung: `.claude/kit/CONVENTIONS.md`. Đọc file này trước khi ch
 |---|---|---|
 | `smartclocking` | Chấm công, bảng lương, trợ lý AI hỏi đáp quy chế (Node/Express + React) | `projects/smartclocking/CLAUDE.md` |
 | `goldfolio` | Sổ tài sản vàng bạc, lãi/lỗ theo giá hiện tại, nguồn giá Phú Quý (Node/Express + React, mobile-first) | `projects/goldfolio/CLAUDE.md` |
-| `mylunarcalendar` | App lịch âm Việt Nam, đổi ngày âm ↔ dương, widget lịch tháng offline (Android Kotlin thuần) | `projects/mylunarcalendar/CLAUDE.md` |
-| `gmailassistant` | App Android cá nhân tự kiểm Gmail/Chat, phát thông báo trên ColorOS (Kotlin) | `projects/gmailassistant/CLAUDE.md` |
+| `gmailassistant` | Personal Extension (PEX): app Android cá nhân gom tiện ích Gmail Assistant (kiểm Gmail/Chat, thông báo trên ColorOS) và Lịch âm (Kotlin, đa module) | `projects/gmailassistant/CLAUDE.md` |
 
 Khi làm việc trong một dự án, đọc `projects/<p>/CLAUDE.md`, rồi tới ARCHITECTURE của repo đang sửa. Các dự án không đọc chéo nhau.
 

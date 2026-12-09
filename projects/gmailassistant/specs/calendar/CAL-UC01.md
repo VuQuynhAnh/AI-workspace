@@ -1,13 +1,13 @@
-# CAL-UC01 — Lịch âm dương (app Android và widget)
+# CAL-UC01 — Lịch âm dương (tiện ích Lịch âm và widget)
 
-> Trạng thái: implemented · Việc: 2026-12-09-android-thuan · Cập nhật: 2026-12-09 · Kiểm ở commit `cf7008f` (nhánh `main`, 2026-12-09)
+> Trạng thái: implemented · Việc: 2026-12-09-android-thuan, 2026-12-09-pex-sieu-app · Cập nhật: 2026-12-09 · Kiểm ở commit `cb489f6` (repo PersonalExtension, nhánh `main`, 2026-12-09)
 
 ## Mục tiêu
 Xem lịch dương kèm ngày âm, can chi, tiết khí, ngày lễ như lịch treo tường, đổi ngày âm ↔ dương; có widget lịch tháng trên màn hình chính Android. Không phí, không quảng cáo (user chốt 2026-11-17).
 
 ## Phạm vi
-- **App Android thuần** (user chốt 2026-12-09: bỏ webview, bỏ bản web và server): mọi thứ tính trên máy, không cần mạng (trừ kiểm tra bản cập nhật). Giao diện bằng View của SDK chuẩn, không thêm thư viện.
-- Widget tháng 4x4 (**chỉ widget tháng**, user chốt) chạy offline.
+- **Tiện ích Lịch âm trong Personal Extension** (user chốt 2026-12-09: chuyển từ app MyLunarCalendar riêng sang, giữ nguyên tính năng): mọi thứ tính trên máy, không cần mạng. Màn lịch bằng View của SDK chuẩn, không thêm thư viện. Mở từ màn Tiện ích của Personal Extension (PLG-UC01) hoặc chạm widget.
+- Widget tháng 4x4 và ô ngày 1x1 (CAL-UC03) chạy offline. Cập nhật app do app chủ lo (APP-UC01).
 - Ngoài phạm vi: nhắc lịch, đồng bộ với Google Calendar, lịch các nước khác; tử vi, hồ sơ ngày sinh, ngày/giờ hoàng đạo, ngũ hành, AI (user chốt 2026-12-09 bỏ hẳn); xem trên trình duyệt.
 
 ## Quy tắc nghiệp vụ
@@ -26,15 +26,14 @@ Xem lịch dương kèm ngày âm, can chi, tiết khí, ngày lễ như lịch 
 - BR-11: **Vuốt ngang trên lưới lịch** để chuyển tháng (vuốt sang trái là tháng sau), chỉ tính khi vuốt ngang rõ ràng (≥ 50dp, ngang nhiều hơn dọc) để không lẫn với cuộn trang hay chạm ô ngày. Widget màn hình chính không vuốt được (Android không cho), dùng ‹ ›.
 - BR-12: **Chọn tháng, năm:** chạm tiêu đề "Tháng 11 · 2026 ▾" mở hộp chọn năm (1900–2100) và 12 ô tháng, có nút "Hôm nay". Đang xem tháng khác hoặc ngày khác hôm nay thì có nút "Về hôm nay". Không chuyển tháng ra ngoài 1900–2100.
 - BR-13: **Mở là thấy lịch ngay:** app tính lịch trên máy, không chờ mạng (thay cho bộ nhớ đệm của bản web cũ).
-- BR-14: **Dọn dữ liệu bản cũ:** lần mở đầu sau khi nâng từ bản webview, app xoá dữ liệu của webview (hồ sơ ngày sinh, tử vi đã xem, mật khẩu chung trong localStorage) và địa chỉ web đã lưu; giữ lựa chọn sáng/tối. Không còn dùng, không giữ dữ liệu cá nhân vô ích.
 - BR-6: **Widget Android:**
   - ‹ › chuyển tháng; chạm tiêu đề về tháng hiện tại; sang ngày mới thì tự về tháng hiện tại.
   - Hai dòng cuối: hôm nay âm lịch, tiết khí, ngày lễ; can chi ngày và tháng ("Ngày Mậu Ngọ, tháng Bính Tý").
   - Chạm một ngày thì mở app ở tab Lịch, chọn sẵn ngày đó.
   - Tự đổi ngày lúc 0 giờ (Android có thể trễ vài phút). Widget không cần mạng.
-- BR-7: **Mở app:** luôn vào tab Lịch ở hôm nay (user chốt 2026-11-18), kể cả khi quay lại app đang chạy nền (bấm icon) hay đã qua ngày mới. Riêng mở từ ô ngày trên widget thì vào đúng ngày đó. Xoay màn hình, máy đổi sáng/tối thì giữ tab và ngày đang xem.
-- BR-9: **Icon app hiện ngày dương hôm nay** (user chốt 2026-11-17, đã biết rủi ro): tờ lịch gáy đỏ, số ngày ở giữa. 31 bí danh icon (Day1..Day31), mỗi ngày bật đúng một, đổi lúc mở app và lúc 0 giờ. Mới cài (chưa mở app lần nào) là icon trăng khuyết. Một số launcher xoá icon trên màn hình chính hoặc đóng app khi icon đổi; icon vẫn có trong danh sách ứng dụng.
-- BR-8: **Cập nhật trong app:** mở app thì kiểm tra bản mới trên GitHub Releases mỗi ngày một lần (hoặc tab Cài đặt → "Kiểm tra cập nhật"); có bản mới thì hỏi, bấm Cập nhật là tải APK và mở màn cài của Android, không phải gỡ app. Lần đầu Android hỏi cho phép app cài ứng dụng.
+- BR-7: **Mở lịch:** luôn vào tab Lịch ở hôm nay (user chốt 2026-11-18), kể cả khi quay lại lịch đang chạy nền (mở từ Personal Extension, chạm ô ngày 1x1) hay đã qua ngày mới. Riêng mở từ ô ngày trên widget thì vào đúng ngày đó. Xoay màn hình, máy đổi sáng/tối thì giữ tab và ngày đang xem.
+- BR-9: *(bỏ 2026-12-09)* Icon "Lịch âm" đổi theo ngày: launcher ColorOS không đưa được icon của tiện ích ra màn hình chính; thay bằng ô ngày 1x1 (CAL-UC03, user chốt 2026-12-09).
+- BR-8: **Cập nhật:** tiện ích không tự kiểm bản mới; cập nhật cả app ở tab Cài đặt của Personal Extension (APP-UC01, user chốt 2026-12-09).
 
 ## Scenario
 
@@ -72,29 +71,23 @@ Scenario: CAL-UC01-SC7 Đổi ngày âm dương
   When tôi đánh dấu "Tháng nhuận" rồi đổi
   Then báo "Ngày âm không tồn tại"
 
-Scenario: CAL-UC01-SC8 Nâng từ bản webview
-  Given máy cài bản webview cũ có hồ sơ, tử vi đã xem và lựa chọn "Sáng"
-  When tôi cập nhật lên bản app thuần rồi mở app
-  Then dữ liệu webview và địa chỉ web bị xoá, app vẫn giao diện "Sáng"
 ```
 
 ## Cài đặt
 
 | Quy tắc | Code | Test |
 |---|---|---|
-| BR-1 ngày âm | `android/app/src/main/java/app/mylunarcalendar/LunarCalendar.kt:130`, `android/app/src/main/java/app/mylunarcalendar/LunarCalendar.kt:167` | `LunarCalendarTest.kt` (SC1, SC2) |
-| BR-2 lưới tháng, bộ màu | `android/app/src/main/java/app/mylunarcalendar/MonthGrid.kt:49`, `android/app/src/main/java/app/mylunarcalendar/MainActivity.kt:396`, `android/app/src/main/java/app/mylunarcalendar/AppColors.kt:20`; widget `android/app/src/main/java/app/mylunarcalendar/MonthWidgetProvider.kt:87`, `android/app/src/main/java/app/mylunarcalendar/MonthWidgetProvider.kt:155` | `LunarCalendarTest.kt` (SC5); màu: thử trên máy thật (SC6) |
-| BR-3 ngày lễ | `android/app/src/main/java/app/mylunarcalendar/Holidays.kt:47` | `LunarCalendarTest.kt` (SC4) |
-| BR-4 chi tiết ngày | `android/app/src/main/java/app/mylunarcalendar/DayText.kt:24`, `android/app/src/main/java/app/mylunarcalendar/LunarCalendar.kt:220`, `android/app/src/main/java/app/mylunarcalendar/LunarCalendar.kt:224` | `DayTextTest.kt` (SC5), `LunarCalendarTest.kt` (SC3) |
-| BR-5 đổi âm ↔ dương | `android/app/src/main/java/app/mylunarcalendar/DayText.kt:43`, `android/app/src/main/java/app/mylunarcalendar/MainActivity.kt:508`, `android/app/src/main/java/app/mylunarcalendar/MainActivity.kt:604` | `DayTextTest.kt` (SC7) |
-| BR-10 3 tab, nút back | `android/app/src/main/java/app/mylunarcalendar/MainActivity.kt:205`, `android/app/src/main/java/app/mylunarcalendar/MainActivity.kt:252`, `android/app/src/main/java/app/mylunarcalendar/MainActivity.kt:151` | (thử trên máy thật) |
-| BR-11 vuốt chuyển tháng | `android/app/src/main/java/app/mylunarcalendar/MainActivity.kt:731` | (thử trên máy thật) |
-| BR-12 chọn tháng, năm | `android/app/src/main/java/app/mylunarcalendar/MainActivity.kt:447` | (thử trên máy thật, SC6) |
-| BR-13 mở nhanh | `android/app/src/main/java/app/mylunarcalendar/MainActivity.kt:75` | (thử trên máy thật) |
-| BR-14 dọn dữ liệu cũ | `android/app/src/main/java/app/mylunarcalendar/LegacyCleanup.kt:16`, `android/app/src/main/java/app/mylunarcalendar/MainActivity.kt:82` | (thử trên máy thật, SC8) |
-| BR-6 widget | `android/app/src/main/java/app/mylunarcalendar/MonthWidgetProvider.kt:120`, `android/app/src/main/java/app/mylunarcalendar/MonthWidgetProvider.kt:170`, `android/app/src/main/java/app/mylunarcalendar/MonthGrid.kt:75`, `android/app/src/main/java/app/mylunarcalendar/MonthWidgetProvider.kt:185`, `android/app/src/main/java/app/mylunarcalendar/MonthWidgetProvider.kt:209` | `LunarCalendarTest.kt` (dòng can chi); widget: thử trên máy thật |
-| BR-7 mở app | `android/app/src/main/java/app/mylunarcalendar/MainActivity.kt:127`, `android/app/src/main/java/app/mylunarcalendar/MainActivity.kt:140`, `android/app/src/main/java/app/mylunarcalendar/MainActivity.kt:113`, `android/app/src/main/java/app/mylunarcalendar/MainActivity.kt:715` | (thử trên máy thật) |
-| BR-9 icon theo ngày | `android/app/src/main/java/app/mylunarcalendar/AppTheme.kt:44`, `android/app/src/main/AndroidManifest.xml:26` | (thử trên máy thật) |
-| BR-8 cập nhật trong app | `android/app/src/main/java/app/mylunarcalendar/Updater.kt:27`, `.github/workflows/android.yml:36` | (thử trên máy thật) |
+| BR-1 ngày âm | `plugins/lunarcalendar/src/main/java/com/personalextension/lunarcalendar/LunarCalendar.kt:130`, `plugins/lunarcalendar/src/main/java/com/personalextension/lunarcalendar/LunarCalendar.kt:167` | `LunarCalendarTest.kt` (SC1, SC2) |
+| BR-2 lưới tháng, bộ màu | `plugins/lunarcalendar/src/main/java/com/personalextension/lunarcalendar/MonthGrid.kt:49`, `plugins/lunarcalendar/src/main/java/com/personalextension/lunarcalendar/MainActivity.kt:393`, `plugins/lunarcalendar/src/main/java/com/personalextension/lunarcalendar/AppColors.kt:20`; widget `plugins/lunarcalendar/src/main/java/com/personalextension/lunarcalendar/MonthWidgetProvider.kt:86`, `plugins/lunarcalendar/src/main/java/com/personalextension/lunarcalendar/MonthWidgetProvider.kt:154` | `LunarCalendarTest.kt` (SC5); màu: thử trên máy thật (SC6) |
+| BR-3 ngày lễ | `plugins/lunarcalendar/src/main/java/com/personalextension/lunarcalendar/Holidays.kt:47` | `LunarCalendarTest.kt` (SC4) |
+| BR-4 chi tiết ngày | `plugins/lunarcalendar/src/main/java/com/personalextension/lunarcalendar/DayText.kt:38`, `plugins/lunarcalendar/src/main/java/com/personalextension/lunarcalendar/LunarCalendar.kt:220`, `plugins/lunarcalendar/src/main/java/com/personalextension/lunarcalendar/LunarCalendar.kt:224` | `DayTextTest.kt` (SC5), `LunarCalendarTest.kt` (SC3) |
+| BR-5 đổi âm ↔ dương | `plugins/lunarcalendar/src/main/java/com/personalextension/lunarcalendar/DayText.kt:70`, `plugins/lunarcalendar/src/main/java/com/personalextension/lunarcalendar/MainActivity.kt:505`, `plugins/lunarcalendar/src/main/java/com/personalextension/lunarcalendar/MainActivity.kt:601` | `DayTextTest.kt` (SC7) |
+| BR-10 3 tab, nút back | `plugins/lunarcalendar/src/main/java/com/personalextension/lunarcalendar/MainActivity.kt:202`, `plugins/lunarcalendar/src/main/java/com/personalextension/lunarcalendar/MainActivity.kt:249`, `plugins/lunarcalendar/src/main/java/com/personalextension/lunarcalendar/MainActivity.kt:148` | (thử trên máy thật) |
+| BR-11 vuốt chuyển tháng | `plugins/lunarcalendar/src/main/java/com/personalextension/lunarcalendar/MainActivity.kt:724` | (thử trên máy thật) |
+| BR-12 chọn tháng, năm | `plugins/lunarcalendar/src/main/java/com/personalextension/lunarcalendar/MainActivity.kt:444` | (thử trên máy thật, SC6) |
+| BR-13 mở nhanh | `plugins/lunarcalendar/src/main/java/com/personalextension/lunarcalendar/MainActivity.kt:75` | (thử trên máy thật) |
+| BR-6 widget | `plugins/lunarcalendar/src/main/java/com/personalextension/lunarcalendar/MonthWidgetProvider.kt:119`, `plugins/lunarcalendar/src/main/java/com/personalextension/lunarcalendar/MonthWidgetProvider.kt:169`, `plugins/lunarcalendar/src/main/java/com/personalextension/lunarcalendar/MonthGrid.kt:75`, `plugins/lunarcalendar/src/main/java/com/personalextension/lunarcalendar/MonthWidgetProvider.kt:184`, `plugins/lunarcalendar/src/main/java/com/personalextension/lunarcalendar/MonthWidgetProvider.kt:216` | `LunarCalendarTest.kt` (dòng can chi); widget: thử trên máy thật |
+| BR-7 mở app | `plugins/lunarcalendar/src/main/java/com/personalextension/lunarcalendar/MainActivity.kt:124`, `plugins/lunarcalendar/src/main/java/com/personalextension/lunarcalendar/MainActivity.kt:137`, `plugins/lunarcalendar/src/main/java/com/personalextension/lunarcalendar/MainActivity.kt:110`, `plugins/lunarcalendar/src/main/java/com/personalextension/lunarcalendar/MainActivity.kt:708` | (thử trên máy thật) |
+| BR-8 cập nhật | xem APP-UC01 | — |
 
-Chưa kiểm: toàn bộ giao diện app và widget trên điện thoại thật; code Android chỉ được build và test ở GitHub Actions.
+Chưa kiểm: giao diện tiện ích và widget trong Personal Extension trên điện thoại thật; code Android chỉ được build và test ở GitHub Actions. Bản MyLunarCalendar riêng trước đó đã thử trên máy.

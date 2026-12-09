@@ -1,6 +1,6 @@
 # NTF-UC02 — Xem trạng thái theo dõi trong app và trên tiện ích màn hình chính
 
-> Trạng thái: implemented (chưa build ở CI, chưa thử trên máy) · Việc: 2026-12-09-giao-dien-va-cap-quyen, 2026-12-09-giao-dien-lich-thu-chat · Cập nhật: 2026-12-09
+> Trạng thái: implemented (chưa build ở CI, chưa thử trên máy) · Việc: 2026-12-09-giao-dien-va-cap-quyen, 2026-12-09-giao-dien-lich-thu-chat, 2026-12-09-pex-sieu-app · Cập nhật: 2026-12-09
 
 ## Mục tiêu
 Chủ máy liếc nhanh biết app còn đang theo dõi không, đang trong hay ngoài giờ thông báo, lần kiểm gần nhất lúc nào và có ổn không, mà không phải đọc bảng số đo.
@@ -19,7 +19,7 @@ Chủ máy liếc nhanh biết app còn đang theo dõi không, đang trong hay 
   - nút Kiểm ngay và khối phiên bản (APP-UC01).
   Không hiện bảng số đo.
 - BR-2: Thiếu quyền hệ thống cần cho việc báo thư (thông báo, báo thức chính xác), có tài khoản cần cấp lại quyền, hoặc chưa đặt giờ thông báo nào: tab Tổng quan hiện cảnh báo kèm đường tới chỗ xử lý.
-- BR-3: Thêm tài khoản thất bại thì hiện lý do và cách xử lý (cấu hình Google Cloud, đã huỷ, không có mạng…), không chỉ báo "chưa cấp quyền".
+- BR-3: Thêm tài khoản thất bại thì hiện lý do và cách xử lý (cấu hình Google Cloud, đã huỷ, không có mạng…), không chỉ báo "chưa cấp quyền". Mã 8 (Play services "lỗi nội bộ") cũng nhắc kiểm OAuth client trước rồi mới bảo thử lại: user gặp mã 8 khi thêm tài khoản ở bản Personal Extension đầu tiên (package mới `com.personalextension.app`, 2026-12-09); nguyên nhân hay gặp nhất của mã 8 lúc này là chưa có OAuth client cho package mới (chưa xác nhận trên máy).
 - BR-4: Tiện ích màn hình chính hiện:
   - trạng thái: Đang theo dõi / Đã tắt / Có tài khoản lỗi;
   - giờ lần kiểm gần nhất và số thư đã báo;
@@ -50,6 +50,8 @@ Scenario: NTF-UC02-SC2 Thêm tài khoản lỗi cấu hình Google Cloud
   Given OAuth client Android trong Google Cloud sai SHA-1
   When thêm một tài khoản
   Then app báo lỗi mã 10 và gợi ý kiểm package và SHA-1 trong Google Cloud
+  When Google trả mã 8
+  Then app cũng gợi ý kiểm OAuth client (package, SHA-1) trước, rồi mới bảo thử lại sau ít phút
 
 Scenario: NTF-UC02-SC3 Tiện ích sau một lần kiểm
   Given tiện ích đã đặt trên màn hình chính và đang theo dõi
@@ -67,14 +69,14 @@ Chưa build được ở máy dev: test và build chạy ở CI khi push.
 
 | Quy tắc | Code | Test |
 |---|---|---|
-| BR-1 tổng quan | lưu tóm tắt `app/src/main/java/app/gmailassistant/CheckRunner.kt:121`, `app/src/main/java/app/gmailassistant/RunSummary.kt:25`; lời `app/src/main/java/app/gmailassistant/RunSummary.kt:167`; trạng thái giờ `app/src/main/java/app/gmailassistant/NotifySchedule.kt:79`; tab `app/src/main/java/app/gmailassistant/ui/OverviewTab.kt:35` | `RunSummaryTest.kt`, `NotifyScheduleTest.kt` (SC1) |
-| BR-2 cảnh báo cần xử lý | `app/src/main/java/app/gmailassistant/ui/OverviewTab.kt:55` | — |
-| BR-3 lý do thêm tài khoản lỗi | `app/src/main/java/app/gmailassistant/AuthError.kt:21`, `app/src/main/java/app/gmailassistant/MainActivity.kt:241` | `AuthErrorTest.kt` (SC2) |
-| BR-4 tiện ích | `app/src/main/java/app/gmailassistant/StatusWidget.kt:40`, `app/src/main/java/app/gmailassistant/RunSummary.kt:199`, `app/src/main/java/app/gmailassistant/RunSummary.kt:207`; nút kiểm `app/src/main/java/app/gmailassistant/CheckReceiver.kt:28` | `RunSummaryTest.kt` (SC3) |
-| BR-5 cập nhật tiện ích, không tự đánh thức | `app/src/main/java/app/gmailassistant/CheckRunner.kt:150`, `app/src/main/res/xml/widget_status_info.xml:14` | — |
-| BR-6 nhật ký đo, giữ 7 ngày | ghi nguồn kích hoạt `app/src/main/java/app/gmailassistant/CheckRunner.kt:130`; dọn `app/src/main/java/app/gmailassistant/RunLog.kt:65`, `app/src/main/java/app/gmailassistant/RunLog.kt:77`; nút ở `app/src/main/java/app/gmailassistant/ui/AccountsTab.kt:38` | `RunLogTest.kt` (SC4) |
-| BR-7 thông báo thử | `app/src/main/java/app/gmailassistant/Notifier.kt:135` | — |
-| BR-8 hướng dẫn | `app/src/main/java/app/gmailassistant/ui/GuideTab.kt:34`, mở tab đầu `app/src/main/java/app/gmailassistant/ui/AppScreen.kt:36` | — |
+| BR-1 tổng quan | lưu tóm tắt `plugins/gmail/src/main/java/com/personalextension/gmail/CheckRunner.kt:121`, `plugins/gmail/src/main/java/com/personalextension/gmail/RunSummary.kt:25`; lời `plugins/gmail/src/main/java/com/personalextension/gmail/RunSummary.kt:167`; trạng thái giờ `plugins/gmail/src/main/java/com/personalextension/gmail/NotifySchedule.kt:79`; tab `plugins/gmail/src/main/java/com/personalextension/gmail/ui/OverviewTab.kt:38` | `RunSummaryTest.kt`, `NotifyScheduleTest.kt` (SC1) |
+| BR-2 cảnh báo cần xử lý | `plugins/gmail/src/main/java/com/personalextension/gmail/ui/OverviewTab.kt:56` | — |
+| BR-3 lý do thêm tài khoản lỗi | `plugins/gmail/src/main/java/com/personalextension/gmail/AuthError.kt:21`, `plugins/gmail/src/main/java/com/personalextension/gmail/MainActivity.kt:203` | `AuthErrorTest.kt` (SC2) |
+| BR-4 tiện ích | `plugins/gmail/src/main/java/com/personalextension/gmail/StatusWidget.kt:40`, `plugins/gmail/src/main/java/com/personalextension/gmail/RunSummary.kt:199`, `plugins/gmail/src/main/java/com/personalextension/gmail/RunSummary.kt:207`; nút kiểm `plugins/gmail/src/main/java/com/personalextension/gmail/CheckReceiver.kt:28` | `RunSummaryTest.kt` (SC3) |
+| BR-5 cập nhật tiện ích, không tự đánh thức | `plugins/gmail/src/main/java/com/personalextension/gmail/CheckRunner.kt:150`, `plugins/gmail/src/main/res/xml/gmail_widget_status_info.xml:14` | — |
+| BR-6 nhật ký đo, giữ 7 ngày | ghi nguồn kích hoạt `plugins/gmail/src/main/java/com/personalextension/gmail/CheckRunner.kt:130`; dọn `plugins/gmail/src/main/java/com/personalextension/gmail/RunLog.kt:65`, `plugins/gmail/src/main/java/com/personalextension/gmail/RunLog.kt:77`; nút ở `plugins/gmail/src/main/java/com/personalextension/gmail/ui/AccountsTab.kt:41` | `RunLogTest.kt` (SC4) |
+| BR-7 thông báo thử | `plugins/gmail/src/main/java/com/personalextension/gmail/Notifier.kt:135` | — |
+| BR-8 hướng dẫn | `plugins/gmail/src/main/java/com/personalextension/gmail/ui/GuideTab.kt:36`, mở tab đầu `plugins/gmail/src/main/java/com/personalextension/gmail/ui/AppScreen.kt:36` | — |
 
 ## Câu hỏi mở
 - [x] "Theo dõi nhiều email cùng lúc": user xác nhận là hệ quả của lỗi cấp quyền (thêm email nào cũng lỗi), code đã kiểm mọi tài khoản mỗi lần.

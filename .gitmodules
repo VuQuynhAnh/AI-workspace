@@ -6,11 +6,7 @@
 	path = projects/goldfolio/repos/goldfolio
 	url = https://github.com/VuQuynhAnh/GoldFolio.git
 	branch = main
-[submodule "mylunarcalendar"]
-	path = projects/mylunarcalendar/repos/mylunarcalendar
-	url = https://github.com/VuQuynhAnh/MyLunarCalendar.git
-	branch = main
 [submodule "gmailassistant"]
 	path = projects/gmailassistant/repos/gmailassistant
-	url = https://github.com/VuQuynhAnh/GmailAssistant.git
+	url = https://github.com/VuQuynhAnh/PersonalExtension.git
 	branch = main

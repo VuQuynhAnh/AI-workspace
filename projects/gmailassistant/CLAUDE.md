@@ -1,38 +1,39 @@
-# Gmail Assistant
+# Personal Extension (PEX)
 
-App Android cá nhân (chỉ cài trên OPPO Find X8, ColorOS 15 bản Trung Quốc) tự kiểm Gmail và Google Chat rồi phát thông báo, vì thông báo của Gmail trên máy này không đáng tin. Không máy chủ, không phí dịch vụ, không root, chỉ quyền đọc. Tài liệu, comment và giao diện viết **tiếng Việt**.
+App Android cá nhân, một APK `com.personalextension.app`, gom các **tiện ích**: Gmail Assistant (tự kiểm Gmail/Chat, phát thông báo), Lịch âm (chuyển từ MyLunarCalendar, 2026-12-09). Máy đích OPPO Find X8 ColorOS 15 CN, thử trước trên Find X5 Pro quốc tế. Không máy chủ, không phí, không root. Tài liệu, comment, giao diện viết **tiếng Việt**. Thư mục dự án vẫn tên `gmailassistant` (tên cũ).
 
-**Giai đoạn:** đã phân tích khả thi và chốt nghiệp vụ (2026-12-08). Đang ở bước PoC đo khả năng chạy nền (`work/2026-12-08-poc-chay-nen/`, đã cài lên máy thật); sửa theo phản hồi ở `work/2026-12-09-*`. Chưa chốt kiến trúc.
+**Giai đoạn:** siêu app đã chạy CI (2026-12-09), chưa thử trên máy. Gmail vẫn là PoC chạy nền. Kế tiếp: Circle to Search (phân tích ở `work/2026-12-09-personal-assistant-kien-truc/notes.md`).
 
 ## Repo
 
 | Thư mục | Remote · branch | Stack | Kiến trúc |
 |---|---|---|---|
-| `repos/gmailassistant/` | `VuQuynhAnh/GmailAssistant` · `main` | Kotlin · Android SDK 35 · Jetpack Compose · OkHttp · Google Identity (AuthorizationClient) · WorkManager | chưa có, viết sau PoC (tạm xem `README.md` của repo, cả bẫy Compose ở mục Build) |
+| `repos/gmailassistant/` | `VuQuynhAnh/PersonalExtension` · `main` | Kotlin · SDK 35 · Gradle đa module (`:app`, `:core:*`, `:plugins:*`) · Compose (app chủ, Gmail) · SDK chuẩn (Lịch âm) | `architecture/gmailassistant/ARCHITECTURE.md` |
 
 ## Lệnh
 
-Máy dev không có JDK/Android SDK và không gọi được GitHub API: test và build chỉ chạy ở GitHub Actions (`.github/workflows/android.yml`, Java 17, Gradle 8.11.1, AGP 8.7.3, Kotlin 2.1.0), **chưa kiểm được từ máy này**.
+Máy dev không có JDK/Android SDK và không gọi được GitHub API: test và build chỉ chạy ở GitHub Actions (`.github/workflows/android.yml`).
 
-| Việc | Lệnh (CI chạy ở gốc repo) |
+| Việc | Lệnh (CI, gốc repo) |
 |---|---|
-| Unit test | `gradle --no-daemon testReleaseUnitTest` |
-| Build APK | `gradle --no-daemon assembleRelease` (cần Secret `ANDROID_KEYSTORE_PASSWORD`) |
+| Unit test mọi module | `gradle --no-daemon testReleaseUnitTest` |
+| Build APK | `gradle --no-daemon assembleRelease` |
 
-CI/CD: push lên `main` (trừ chỉ sửa `.md`) → test → build → bản phát hành `poc-v<n>` → CI tự ghi mục "Bản mới nhất" vào README (commit `[skip ci]`). Sau khi CI chạy phải `git pull` repo con trước khi sửa tiếp.
+Push `main` (trừ chỉ `.md`) → test → build → bản `pex-v<n>` → CI ghi "Bản mới nhất" vào README (commit `[skip ci]`; thấy commit đó là CI xanh). `git pull` repo con trước khi sửa tiếp.
 
 ## Domain spec
 
 | Thư mục | Prefix | Phạm vi |
 |---|---|---|
-| `specs/notify/` | `NTF` | Theo dõi tài khoản Gmail/Chat, lịch kiểm theo khung giờ, lọc thư/tin, phát thông báo, chống trùng, màn trạng thái, tiện ích |
+| `specs/plugin/` | `PLG` | Màn Tiện ích, bật/tắt tiện ích |
 | `specs/app/` | `APP` | Cập nhật app ngay trong app |
+| `specs/notify/` | `NTF` | Gmail Assistant: tài khoản, lịch kiểm, lọc, thông báo, widget trạng thái |
+| `specs/calendar/` | `CAL` | Lịch âm, đổi ngày, widget tháng, ô ngày 1x1, sáng/tối |
 
 ## Quy ước riêng
 
-- **Chu kỳ là mục tiêu, không phải cam kết:** Android/ColorOS quyết định giờ chạy thật; app luôn đo và hiển thị chu kỳ thực tế.
-- Chỉ scope đọc: `gmail.readonly`; Chat (xin riêng) `chat.spaces/messages/memberships/users.readstate.readonly`, `chat.users.spacesettings`. Không tải nội dung thư hay tệp đính kèm, chỉ metadata. Đoạn trích (`snippet`) chỉ hiện trên thông báo (đồng ý 2026-12-09).
-- Không ghi token, địa chỉ email, tiêu đề hay nội dung thư vào log/nhật ký đo; nhật ký chỉ ghi số đếm, thời điểm, mã lỗi.
-- Cập nhật app từ repo công khai `GmailAssistant-releases` (chỉ APK); token chỉ ở Secret CI `RELEASES_TOKEN`.
-- Không dùng API sai mục đích để né giới hạn hệ điều hành (`setAlarmClock`, NotificationListener để giữ app sống, hạ targetSdk).
-- Tài khoản công ty: được thử đọc (2026-12-09); IT chặn thì app báo và ngừng tự kiểm.
+- Tiện ích chỉ phụ thuộc `core`; tài nguyên có tiền tố id tiện ích; mọi receiver/widget khai trong `Plugin.components` (R-MOD-01, R-RES-01, R-COMP-01).
+- Gmail: chỉ scope đọc, chỉ metadata; đoạn trích chỉ trên thông báo. Không ghi token, email, tiêu đề, nội dung vào log. Chu kỳ kiểm là mục tiêu, không phải cam kết.
+- Không dùng API sai mục đích để né giới hạn hệ điều hành (`setAlarmClock`, NotificationListener giữ app sống, hạ targetSdk).
+- Lịch âm: múi giờ +7, chỉ SDK chuẩn, logic thuần có test (R-LUNAR-01, R-SDK-01, R-LOGIC-01).
+- Cập nhật app từ repo công khai `PersonalExtension-releases`; token chỉ ở Secret CI `RELEASES_TOKEN`.

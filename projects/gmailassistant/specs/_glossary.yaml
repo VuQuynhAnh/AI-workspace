@@ -1,6 +1,5 @@
 # Từ điển thuật ngữ nghiệp vụ — code, UI và spec dùng chung một cách gọi.
 # term: cách gọi trong spec · meaning: nghĩa · code_name: tên trong code · ui_label: chữ trên giao diện
-# code_name ghi khi có code (chưa có repo).
 
 - term: tài khoản theo dõi
   meaning: Một tài khoản Google (Gmail cá nhân hoặc Workspace công ty) đã thêm vào app để kiểm thư/tin.
@@ -50,15 +49,58 @@
   code_name: RunSummary
   ui_label: Lần kiểm gần nhất
 
-- term: tiện ích màn hình chính
-  meaning: Widget Android hiện trạng thái theo dõi, lần kiểm gần nhất, lần kế tiếp và nút kiểm ngay; chỉ cập nhật sau mỗi lần kiểm.
+- term: widget trạng thái Gmail
+  meaning: Widget Android của tiện ích Gmail Assistant hiện trạng thái theo dõi, lần kiểm gần nhất, lần kế tiếp và nút kiểm ngay; chỉ cập nhật sau mỗi lần kiểm. Spec cũ gọi là "tiện ích màn hình chính"; từ khi có Personal Extension, "tiện ích" chỉ dùng cho plugin, widget gọi là widget.
   code_name: StatusWidget
-  ui_label: Tiện ích
+  ui_label: Tiện ích (trong màn Gmail Assistant)
 
 - term: đoạn trích
   meaning: Vài chục ký tự đầu thư Gmail trả kèm dạng metadata (snippet); chỉ hiện trên thông báo, không ghi nhật ký.
   code_name: GmailApi.Meta.snippet
 
 - term: repo phát hành công khai
-  meaning: Repo GitHub công khai VuQuynhAnh/GmailAssistant-releases chỉ chứa APK; app hỏi bản mới và tải APK ở đây, không cần token. CI đẩy APK sang bằng Secret RELEASES_TOKEN.
+  meaning: Repo GitHub công khai VuQuynhAnh/PersonalExtension-releases chỉ chứa APK; app hỏi bản mới và tải APK ở đây, không cần token. CI đẩy APK sang bằng Secret RELEASES_TOKEN.
   code_name: Updater.RELEASE_REPO
+
+# Personal Extension (app chủ)
+
+- term: Personal Extension (PEX)
+  meaning: App chủ, một APK (package com.personalextension.app) gom các tiện ích; màn chính có tab Tiện ích và Cài đặt.
+  code_name: com.personalextension.app, PexScreen
+  ui_label: Personal Extension
+
+- term: tiện ích
+  meaning: Một module tính năng trong PEX (Gmail Assistant, Lịch âm), có thẻ ở màn Tiện ích, bật/tắt được. Khác "widget" (ô trên màn hình chính).
+  code_name: Plugin, PluginRegistry, PluginSwitch
+  ui_label: Tiện ích
+
+- term: tắt tiện ích
+  meaning: Tiện ích dừng việc nền, app chủ tắt receiver/widget/dịch vụ của nó trong hệ thống; dữ liệu và cài đặt giữ nguyên.
+  code_name: PluginRegistry.setEnabled, Plugin.onDisable
+
+# Lịch âm
+
+- term: ngày âm
+  meaning: Ngày theo lịch âm Việt Nam (múi giờ +7), có tháng nhuận.
+  code_name: solarToLunar, lunarToSolar, LunarDate
+  ui_label: âm, âm lịch, ÂL
+
+- term: can chi
+  meaning: Tên theo 10 can và 12 chi của năm, tháng, ngày (vd ngày Mậu Ngọ, năm Bính Ngọ).
+  code_name: yearCanChi, monthCanChi, dayCanChi
+  ui_label: Can chi
+
+- term: tiết khí
+  meaning: 24 mốc theo kinh độ mặt trời, mỗi tiết 15° (Lập xuân, Đông chí…).
+  code_name: tietKhi
+  ui_label: Tiết khí
+
+- term: đổi ngày
+  meaning: Đổi một ngày dương sang ngày âm (kèm năm can chi) hoặc ngược lại, trong 1900–2100.
+  code_name: DateConvert, ConvertResult
+  ui_label: Đổi ngày, Dương ⇄ Âm
+
+- term: ô ngày
+  meaning: Widget 1x1 dạng tờ lịch: thứ, ngày dương, ngày âm hôm nay; thay cho icon Lịch âm đổi theo ngày.
+  code_name: DayWidgetProvider, DayTile
+  ui_label: Lịch âm hôm nay, Thêm ô ngày 1x1
