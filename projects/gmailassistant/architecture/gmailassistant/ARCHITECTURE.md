@@ -1,6 +1,6 @@
 # PersonalExtension — ARCHITECTURE
 
-> Đường dẫn tính từ gốc repo `repos/gmailassistant/` (remote `VuQuynhAnh/PersonalExtension`). Kiểm ở commit `30c5a9c` (nhánh `main`, 2026-12-09).
+> Đường dẫn tính từ gốc repo `repos/gmailassistant/` (remote `VuQuynhAnh/PersonalExtension`). Kiểm ở commit `2ea4a6c` (nhánh `main`, 2026-12-09).
 > Chỉ ghi điều KHÔNG suy ra được nhanh từ code. Mỗi khẳng định có `file:line` thật.
 
 ## 1. Tổng quan
@@ -72,6 +72,7 @@ Danh sách tiện ích khai ở một chỗ: `app/src/main/java/com/personalexte
 12. **`ImageReader` có đệm cuối dòng:** `rowStride` lớn hơn `pixelStride * width` trên nhiều máy; tạo bitmap rộng theo `rowStride` rồi cắt, không thì ảnh xiên (`plugins/circlesearch/src/main/java/com/personalextension/circlesearch/CaptureService.kt:129`).
 13. **Mở activity từ dịch vụ nền** (vùng kích hoạt) chỉ được nhờ miễn trừ của quyền "Hiển thị trên ứng dụng khác"; ColorOS có thể chặn thêm (cần bật "Hiện cửa sổ bật lên khi chạy nền"). Ô Cài đặt nhanh trên Android 14+ phải mở bằng `PendingIntent` (`plugins/circlesearch/src/main/java/com/personalextension/circlesearch/CaptureTileService.kt:12`).
 14. **Cửa sổ nổi ăn mọi chạm** trong vùng của nó (không chuyển xuống app bên dưới): giữ vùng hẹp, đặt ở mép (CTS-UC02/BR-4). Lúc chụp phải gỡ vùng khỏi màn hình, có hẹn tự hiện lại sau 60 giây phòng khi luồng chụp không quay lại (`plugins/circlesearch/src/main/java/com/personalextension/circlesearch/TriggerZoneService.kt:162`).
+15. **App Gmail Android không mở thẳng một thư** cho app khác: link `mail.google.com` (kể cả `#all/<id>`) bị Android chuyển sang app Gmail và app chỉ mở hộp thư đến. Muốn mở đúng thư thì phải chỉ đích danh trình duyệt (`setPackage`) và khai `<queries>` cho trình duyệt (`plugins/gmail/src/main/java/com/personalextension/gmail/Notifier.kt:288`, `plugins/gmail/src/main/AndroidManifest.xml:19`).
 
 ## 5. Test
 

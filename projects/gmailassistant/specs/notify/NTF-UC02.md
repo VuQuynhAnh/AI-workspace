@@ -75,7 +75,7 @@ Chưa build được ở máy dev: test và build chạy ở CI khi push.
 | BR-4 tiện ích | `plugins/gmail/src/main/java/com/personalextension/gmail/StatusWidget.kt:40`, `plugins/gmail/src/main/java/com/personalextension/gmail/RunSummary.kt:199`, `plugins/gmail/src/main/java/com/personalextension/gmail/RunSummary.kt:207`; nút kiểm `plugins/gmail/src/main/java/com/personalextension/gmail/CheckReceiver.kt:28` | `RunSummaryTest.kt` (SC3) |
 | BR-5 cập nhật tiện ích, không tự đánh thức | `plugins/gmail/src/main/java/com/personalextension/gmail/CheckRunner.kt:150`, `plugins/gmail/src/main/res/xml/gmail_widget_status_info.xml:14` | — |
 | BR-6 nhật ký đo, giữ 7 ngày | ghi nguồn kích hoạt `plugins/gmail/src/main/java/com/personalextension/gmail/CheckRunner.kt:130`; dọn `plugins/gmail/src/main/java/com/personalextension/gmail/RunLog.kt:65`, `plugins/gmail/src/main/java/com/personalextension/gmail/RunLog.kt:77`; nút ở `plugins/gmail/src/main/java/com/personalextension/gmail/ui/AccountsTab.kt:41` | `RunLogTest.kt` (SC4) |
-| BR-7 thông báo thử | `plugins/gmail/src/main/java/com/personalextension/gmail/Notifier.kt:135` | — |
+| BR-7 thông báo thử | `plugins/gmail/src/main/java/com/personalextension/gmail/Notifier.kt:137` | — |
 | BR-8 hướng dẫn | `plugins/gmail/src/main/java/com/personalextension/gmail/ui/GuideTab.kt:36`, mở tab đầu `plugins/gmail/src/main/java/com/personalextension/gmail/ui/AppScreen.kt:36` | — |
 
 ## Câu hỏi mở
