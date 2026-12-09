@@ -1,6 +1,6 @@
 # PersonalExtension — ARCHITECTURE
 
-> Đường dẫn tính từ gốc repo `repos/gmailassistant/` (remote `VuQuynhAnh/PersonalExtension`). Kiểm ở commit `4576dda` (nhánh `main`, 2026-12-09).
+> Đường dẫn tính từ gốc repo `repos/gmailassistant/` (remote `VuQuynhAnh/PersonalExtension`). Kiểm ở commit `30c5a9c` (nhánh `main`, 2026-12-09).
 > Chỉ ghi điều KHÔNG suy ra được nhanh từ code. Mỗi khẳng định có `file:line` thật.
 
 ## 1. Tổng quan
@@ -54,11 +54,11 @@ Danh sách tiện ích khai ở một chỗ: `app/src/main/java/com/personalexte
 | R-SDK-01 | Tiện ích Lịch âm chỉ SDK chuẩn: không thêm AndroidX, Compose hay thư viện ngoài, không thêm thứ cần mạng khi user chưa đồng ý (user chốt 2026-12-09). |
 | R-UI-01 | Lịch âm: vùng bấm ≥ 48dp; màu chỉ lấy từ `AppColors` (`plugins/lunarcalendar/src/main/java/com/personalextension/lunarcalendar/AppColors.kt:20`, hai bộ sáng/tối cùng tên); widget có bảng riêng cùng tông (`plugins/lunarcalendar/src/main/java/com/personalextension/lunarcalendar/MonthWidgetProvider.kt:86`, ô ngày `plugins/lunarcalendar/src/main/java/com/personalextension/lunarcalendar/DayWidgetProvider.kt:46`): đổi bộ màu thì sửa cả ba. |
 | R-STATE-01 | Màn lịch lưu tab, ngày chọn, tháng xem, chữ đang gõ trong `onSaveInstanceState` (`plugins/lunarcalendar/src/main/java/com/personalextension/lunarcalendar/MainActivity.kt:110`): xoay màn hình hay đổi sáng/tối là Android dựng lại activity. |
-| R-UPD-01 | Chỉ app chủ cập nhật app (APP-UC01). versionCode = số lần build CI (`app/build.gradle.kts:23`), khớp đuôi tag `pex-v<n>`. |
+| R-UPD-01 | Chỉ app chủ cập nhật app (APP-UC01). versionCode = số lần build CI (`app/build.gradle.kts:24`), khớp đuôi tag `pex-v<n>`. |
 
 ## 4. Bẫy âm thầm
 
-1. **Khoá ký APK** (`.github/workflows/android.yml:48`): `release-key.p12` CI tạo một lần, mật khẩu ở Secret `ANDROID_KEYSTORE_PASSWORD`. Đổi khoá là mọi máy phải gỡ app **và** OAuth client Android của Google (đăng ký theo package + SHA-1) không còn khớp: thêm Gmail lỗi.
+1. **Khoá ký APK** (`.github/workflows/android.yml:50`): repo công khai nên khoá `release-key.p12` chỉ ở Secret `ANDROID_KEYSTORE_BASE64`, mật khẩu ở `ANDROID_KEYSTORE_PASSWORD`; CI không bao giờ tự tạo khoá mới và dừng nếu SHA-1 khác SHA-1 đã đăng ký. Bản khoá cũ còn trong lịch sử git (repo từng private), an toàn nhờ mật khẩu mạnh (user chốt giữ khoá, 2026-12-09). Đổi khoá là mọi máy phải gỡ app **và** OAuth client Android của Google (đăng ký theo package + SHA-1) không còn khớp: thêm Gmail lỗi.
 2. **Đổi package = OAuth client mới:** Google nhận app theo package + SHA-1. Bản PEX đầu tiên thêm tài khoản báo mã 8 (không phải 10 như khi sai SHA-1), nghi do chưa tạo client cho `com.personalextension.app` (chưa xác nhận trên máy), nên câu báo mã 8 nhắc kiểm OAuth client trước (`plugins/gmail/src/main/java/com/personalextension/gmail/AuthError.kt:36`).
 3. **Launcher ColorOS không hiện icon thứ hai** của cùng app (activity-alias của tiện ích): icon "Lịch âm" theo ngày của app cũ không dùng được trong PEX; thay bằng ô ngày 1x1 (CAL-UC03). Đừng thêm lại launcher alias cho tiện ích.
 4. **Thuật toán gốc ra ngày âm "0"** ở vài ngày sát sóc (vd 07/05/2054): bản này lùi tới khi đúng (`plugins/lunarcalendar/src/main/java/com/personalextension/lunarcalendar/LunarCalendar.kt:137`). Tết Việt Nam khác Trung Quốc năm 1985, 2007, 2030: đừng "sửa" theo lịch Trung Quốc.

@@ -59,7 +59,7 @@
   code_name: GmailApi.Meta.snippet
 
 - term: repo phát hành công khai
-  meaning: Repo GitHub công khai VuQuynhAnh/PersonalExtension-releases chỉ chứa APK; app hỏi bản mới và tải APK ở đây, không cần token. CI đẩy APK sang bằng Secret RELEASES_TOKEN.
+  meaning: Repo mã nguồn VuQuynhAnh/PersonalExtension (công khai); app hỏi bản mới và tải APK ở GitHub Releases của repo này, không cần token. Không còn repo PersonalExtension-releases riêng.
   code_name: Updater.RELEASE_REPO
 
 # Personal Extension (app chủ)

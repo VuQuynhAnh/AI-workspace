@@ -38,4 +38,4 @@ Push `main` (trừ chỉ `.md`) → test → build → bản `pex-v<n>` → CI g
 - Không dùng API sai mục đích để né giới hạn hệ điều hành (`setAlarmClock`, NotificationListener giữ app sống, hạ targetSdk).
 - Lịch âm: múi giờ +7, chỉ SDK chuẩn, logic thuần có test (R-LUNAR-01, R-SDK-01, R-LOGIC-01).
 - Khoanh tìm: chụp một khung hình rồi dừng; ảnh chỉ ở `cache/capture/`, chỉ gửi tới app người dùng chọn.
-- Cập nhật app từ repo công khai `PersonalExtension-releases`; token chỉ ở Secret CI `RELEASES_TOKEN`.
+- Repo công khai: không commit khoá, secret; khoá ký chỉ ở Secret CI. App cập nhật từ Releases của chính repo.
