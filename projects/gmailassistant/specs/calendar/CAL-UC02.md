@@ -1,6 +1,6 @@
 # CAL-UC02 — Cài đặt giao diện sáng / tối
 
-> Trạng thái: implemented · Việc: 2026-12-09-android-thuan, 2026-12-09-pex-sieu-app · Cập nhật: 2026-12-09 · Kiểm ở commit `ae92802` (repo PersonalExtension, nhánh `main`, 2026-12-09)
+> Trạng thái: implemented · Việc: 2026-12-09-android-thuan, 2026-12-09-pex-sieu-app · Cập nhật: 2026-12-09 · Kiểm ở commit `18ee9cc` (repo PersonalExtension, nhánh `main`, 2026-12-09)
 
 ## Mục tiêu
 Chọn giao diện sáng hay tối cho màn lịch của tiện ích Lịch âm và widget (lịch tháng, ô ngày) trên màn hình chính (user chốt 2026-11-17).
@@ -28,7 +28,7 @@ Scenario: CAL-UC02-SC1 Chọn sáng tối
 
 | Quy tắc | Code | Test |
 |---|---|---|
-| BR-1 lựa chọn, áp, nhớ | `plugins/lunarcalendar/src/main/java/com/personalextension/lunarcalendar/AppTheme.kt:20`, `plugins/lunarcalendar/src/main/java/com/personalextension/lunarcalendar/MainActivity.kt:630`, `plugins/lunarcalendar/src/main/java/com/personalextension/lunarcalendar/MainActivity.kt:649`, `plugins/lunarcalendar/src/main/java/com/personalextension/lunarcalendar/AppColors.kt:24` | (thử trên máy thật, SC1) |
-| BR-2 widget ăn theo | `plugins/lunarcalendar/src/main/java/com/personalextension/lunarcalendar/MonthWidgetProvider.kt:121`, `plugins/lunarcalendar/src/main/java/com/personalextension/lunarcalendar/DayWidgetProvider.kt:46` | (thử trên máy thật) |
-| BR-3 không nháy màu | `plugins/lunarcalendar/src/main/java/com/personalextension/lunarcalendar/MainActivity.kt:79`, `plugins/lunarcalendar/src/main/res/values/styles.xml:4` | — |
-| BR-4 thêm widget | `plugins/lunarcalendar/src/main/java/com/personalextension/lunarcalendar/MainActivity.kt:670` | (thử trên máy thật) |
+| BR-1 lựa chọn, áp, nhớ | `plugins/lunarcalendar/src/main/java/com/personalextension/lunarcalendar/AppTheme.kt:20`, `plugins/lunarcalendar/src/main/java/com/personalextension/lunarcalendar/MainActivity.kt:631`, `plugins/lunarcalendar/src/main/java/com/personalextension/lunarcalendar/MainActivity.kt:650`, `plugins/lunarcalendar/src/main/java/com/personalextension/lunarcalendar/AppColors.kt:24` | (thử trên máy thật, SC1) |
+| BR-2 widget ăn theo | `plugins/lunarcalendar/src/main/java/com/personalextension/lunarcalendar/MonthWidgetProvider.kt:121`, `plugins/lunarcalendar/src/main/java/com/personalextension/lunarcalendar/DayWidgetProvider.kt:63` | (thử trên máy thật) |
+| BR-3 không nháy màu | `plugins/lunarcalendar/src/main/java/com/personalextension/lunarcalendar/MainActivity.kt:80`, `plugins/lunarcalendar/src/main/res/values/styles.xml:4` | — |
+| BR-4 thêm widget | `plugins/lunarcalendar/src/main/java/com/personalextension/lunarcalendar/MainActivity.kt:698` | (thử trên máy thật) |

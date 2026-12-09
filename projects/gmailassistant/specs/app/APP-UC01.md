@@ -1,6 +1,6 @@
 # APP-UC01 — Cập nhật app lên bản mới nhất ngay trong app
 
-> Trạng thái: implemented (CI xanh, chưa thử cập nhật trên máy) · Việc: 2026-12-09-giao-dien-va-cap-quyen, 2026-12-09-pex-sieu-app · Cập nhật: 2026-12-09 · Kiểm ở commit `30c5a9c` (nhánh `main`, 2026-12-09)
+> Trạng thái: implemented (CI xanh, chưa thử cập nhật trên máy) · Việc: 2026-12-09-giao-dien-va-cap-quyen, 2026-12-09-pex-sieu-app · Cập nhật: 2026-12-09 · Kiểm ở commit `18ee9cc` (nhánh `main`, 2026-12-09)
 
 ## Mục tiêu
 Chủ máy cập nhật Personal Extension (cả app chủ lẫn mọi tiện ích, vì cùng một APK) lên bản CI vừa phát hành bằng một nút trong app. Không phải mở GitHub, tải APK rồi tìm file để cài.
@@ -51,10 +51,10 @@ Chưa build được ở máy dev: test và build chạy ở CI khi push.
 | Quy tắc | Code | Test |
 |---|---|---|
 | BR-1 không token, repo công khai | `app/src/main/java/com/personalextension/app/update/Updater.kt:22`, `app/src/main/java/com/personalextension/app/update/Updater.kt:56`; CI phát hành `.github/workflows/android.yml:82` | — |
-| BR-2 so phiên bản | `app/src/main/java/com/personalextension/app/update/UpdateVersion.kt:13`, `app/src/main/java/com/personalextension/app/MainActivity.kt:111`; tự hỏi khi mở `app/src/main/java/com/personalextension/app/MainActivity.kt:103`; nút ở tab Cài đặt `app/src/main/java/com/personalextension/app/ui/PexScreen.kt:184` | `UpdateVersionTest.kt` (SC1, SC2) |
-| BR-3 tải và cài | `app/src/main/java/com/personalextension/app/update/Updater.kt:84`, `app/src/main/java/com/personalextension/app/update/Updater.kt:115`, `app/src/main/java/com/personalextension/app/MainActivity.kt:133` | — |
-| BR-4 quyền cài, xác nhận | `app/src/main/java/com/personalextension/app/MainActivity.kt:133`, `app/src/main/java/com/personalextension/app/update/InstallReceiver.kt:11`, `app/src/main/AndroidManifest.xml:8` | — |
-| BR-5 câu lỗi | 404 lúc kiểm báo thường `app/src/main/java/com/personalextension/app/MainActivity.kt:111`, chữ thường không tô đỏ `app/src/main/java/com/personalextension/app/ui/PexScreen.kt:184`; câu lỗi `app/src/main/java/com/personalextension/app/update/UpdateVersion.kt:16`, `app/src/main/java/com/personalextension/app/update/InstallReceiver.kt:11` | `UpdateVersionTest.kt` (câu lỗi); SC3 kiểm trên máy |
+| BR-2 so phiên bản | `app/src/main/java/com/personalextension/app/update/UpdateVersion.kt:13`, `app/src/main/java/com/personalextension/app/MainActivity.kt:127`; tự hỏi khi mở `app/src/main/java/com/personalextension/app/MainActivity.kt:119`; nút ở tab Cài đặt `app/src/main/java/com/personalextension/app/ui/PexScreen.kt:207` | `UpdateVersionTest.kt` (SC1, SC2) |
+| BR-3 tải và cài | `app/src/main/java/com/personalextension/app/update/Updater.kt:84`, `app/src/main/java/com/personalextension/app/update/Updater.kt:115`, `app/src/main/java/com/personalextension/app/MainActivity.kt:149` | — |
+| BR-4 quyền cài, xác nhận | `app/src/main/java/com/personalextension/app/MainActivity.kt:149`, `app/src/main/java/com/personalextension/app/update/InstallReceiver.kt:11`, `app/src/main/AndroidManifest.xml:8` | — |
+| BR-5 câu lỗi | 404 lúc kiểm báo thường `app/src/main/java/com/personalextension/app/MainActivity.kt:127`, chữ thường không tô đỏ `app/src/main/java/com/personalextension/app/ui/PexScreen.kt:207`; câu lỗi `app/src/main/java/com/personalextension/app/update/UpdateVersion.kt:16`, `app/src/main/java/com/personalextension/app/update/InstallReceiver.kt:11` | `UpdateVersionTest.kt` (câu lỗi); SC3 kiểm trên máy |
 
 ## Câu hỏi mở
 - [ ] ColorOS bản Trung Quốc có chặn cài từ app (không phải trình quản lý file) không: chỉ biết khi thử trên máy.

@@ -105,16 +105,36 @@
   code_name: DayWidgetProvider, DayTile
   ui_label: Lịch âm hôm nay, Thêm ô ngày 1x1
 
+- term: cỡ ô ngày
+  meaning: Cạnh tờ lịch của ô ngày (40–72dp, mặc định 56), chỉnh cho bằng icon app trên màn hình chính; chỉ Android 12+.
+  code_name: DayText.tileLayout, DayWidgetProvider.tileSizeDp
+  ui_label: Cỡ ô ngày
+
 - term: khoanh tìm
   meaning: Tiện ích chụp màn hình đang xem, cho khoanh một vùng rồi gửi ảnh vùng đó sang Google Lens hoặc Gemini để tìm (thay Circle to Search của Google, máy đích không có).
   code_name: CirclePlugin, SelectActivity, CropMath
   ui_label: Khoanh tìm
 
 - term: vùng kích hoạt
-  meaning: Dải nhỏ nổi trên mọi app ở mép màn hình; giữ ngón tay trên đó vài giây (mặc định 4) để bắt đầu khoanh tìm.
+  meaning: Vùng nhỏ nổi trên mọi app, đặt ở đâu tuỳ ý (mặc định dải sát mép phải); giữ ngón tay trên đó vài giây (mặc định 4) để bắt đầu khoanh tìm.
   code_name: TriggerZoneService, ZoneConfig, ZoneGeometry
   ui_label: Vùng kích hoạt
+
+- term: hình vùng
+  meaning: Hình của vùng kích hoạt. Dải bo tròn hai đầu, tròn (cao bằng rộng), bầu dục, chữ nhật bo góc. Cửa sổ nổi vẫn là chữ nhật, nên góc ngoài hình tròn, bầu dục vẫn chặn chạm.
+  code_name: ZoneShape (PILL, CIRCLE, OVAL, ROUNDED)
+  ui_label: Hình, Dải, Tròn, Bầu dục, Chữ nhật
+
+- term: màn đặt vùng
+  meaning: Màn trong suốt đè lên màn hình thật để kéo vùng kích hoạt tới chỗ muốn đặt, kéo nút góc đổi cỡ, chọn hình; có mẫu đặt nhanh quanh lỗ camera.
+  code_name: EditZoneActivity, ZoneEditorView, ZoneGeometry.aroundCamera
+  ui_label: Đặt vùng trên màn hình, Quanh camera, Huỷ, Lưu
 
 - term: vùng khoanh
   meaning: Khung chữ nhật bao nét khoanh, nới lề 16 điểm ảnh, giới hạn trong ảnh; là phần ảnh gửi đi tìm.
   code_name: CropBox, CropMath.bounds
+
+- term: lỗi gần nhất
+  meaning: Bản ghi lỗi cuối cùng làm app bị Android đóng (giờ, phiên bản, luồng, stack trace tối đa 8.000 ký tự), lưu trong bộ nhớ riêng của app để chủ máy chép gửi người sửa.
+  code_name: CrashLog
+  ui_label: Lỗi gần nhất, Chép, Xoá
