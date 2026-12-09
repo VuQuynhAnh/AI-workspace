@@ -1,33 +1,29 @@
 # MyLunarCalendar
 
-Lịch âm Việt Nam và đổi ngày âm ↔ dương, mobile-first; kèm app Android (web trong webview) và widget lịch tháng chạy offline, không quảng cáo. **Không tài khoản, không database, không API:** mọi thứ tính trên máy, server chỉ trả giao diện. Tử vi, hoàng đạo, AI đã bỏ hẳn (user chốt 2026-12-09). Tài liệu, comment và thông báo viết **tiếng Việt**.
+App lịch âm Việt Nam cho Android (Kotlin thuần, không webview), đổi ngày âm ↔ dương, widget lịch tháng chạy offline, không quảng cáo. **Không tài khoản, không server, không database:** mọi thứ tính trên máy. Tử vi, hoàng đạo, AI, bản web đã bỏ hẳn (user chốt 2026-12-09). Tài liệu, comment và chữ trên giao diện viết **tiếng Việt**.
 
 ## Repo
 
 | Thư mục | Remote · branch | Stack | Kiến trúc |
 |---|---|---|---|
-| `repos/mylunarcalendar/` | `VuQuynhAnh/MyLunarCalendar` · `main` | Node 22 · TypeScript · npm workspaces (`shared`, `server`, `web`) · Express 4 (chỉ trả web tĩnh) · React 18 + Vite 6 + Tailwind 4 · `android/` Kotlin (SDK chuẩn) | `architecture/mylunarcalendar/ARCHITECTURE.md` |
+| `repos/mylunarcalendar/` | `VuQuynhAnh/MyLunarCalendar` · `main` | `android/` Kotlin, chỉ SDK chuẩn (View dựng trong code), minSdk 26 · targetSdk 35 · JUnit 4 | `architecture/mylunarcalendar/ARCHITECTURE.md` |
 
-## Lệnh (chạy trong `repos/mylunarcalendar/`, đã chạy thử 2026-11-17)
+## Lệnh
 
 | Việc | Lệnh |
 |---|---|
-| Cài đặt | `npm install` |
-| Dev (server :4000 + web :5173) | `npm run dev` |
-| Test tất cả / một file | `npm test` / `cd server && npx vitest run test/api.test.ts` |
-| Kiểm tra kiểu | `npm run lint` |
-| Build web | `npm run build` |
-| Test + build Android | chỉ chạy ở GitHub Actions (`.github/workflows/android.yml`); máy dev không có JDK/Android SDK |
+| Test + build APK + phát hành | GitHub Actions `.github/workflows/android.yml`, tự chạy khi push `android/**` lên `main` |
+| Tại chỗ (cần JDK 17 + Android SDK, máy dev hiện chưa có) | `cd android && gradle test assembleRelease` |
 
 ## Domain spec
 
 | Thư mục | Prefix | Phạm vi |
 |---|---|---|
-| `specs/calendar/` | `CAL` | Lịch âm, can chi, tiết khí, ngày lễ, đổi ngày, widget tháng, sáng/tối |
+| `specs/calendar/` | `CAL` | Lịch âm, can chi, tiết khí, ngày lễ, đổi ngày, widget tháng, sáng/tối, cập nhật trong app |
 
 ## Quy ước riêng
 
-- Lịch âm theo **múi giờ +7** (khác lịch Trung Quốc ở vài năm). Có hai bản cùng thuật toán: TypeScript `shared/src/lunar.ts` và Kotlin `android/…/LunarCalendar.kt`; sửa một bên thì sửa cả bên kia, cả hai chạy chung `shared/test/lunar-cases.json` (R-LUNAR-01).
-- Ngày giờ theo giờ VN (R-TIME-01). Mobile-first, vùng bấm ≥ 44px, giao diện tối, màu chỉ dùng token (R-UI-*).
-- Deploy một service trên Render, không cần database hay biến môi trường. Thêm thứ gì cần lưu thì lưu trên máy (`web/src/lib/storage.ts`, R-LOCAL-01); thêm API, AI hay DB phải hỏi user trước.
-- Khung code chép từ GoldFolio; giữ cùng kiểu khi sửa.
+- Lịch âm theo **múi giờ +7** (khác lịch Trung Quốc ở vài năm), kiểm bằng `android/app/src/test/resources/lunar-cases.json` (R-LUNAR-01).
+- Logic thuần (`LunarCalendar`, `Holidays`, `MonthGrid`, `DayText`) tách khỏi giao diện để test JUnit (R-LOGIC-01).
+- Chỉ SDK chuẩn; thêm thư viện, mạng hay server phải hỏi user trước (R-SDK-01). Vùng bấm ≥ 48dp, màu chỉ lấy từ `AppColors` (R-UI-*).
+- Máy dev không biên dịch được Kotlin: đọc kỹ code trước khi push, xem kết quả CI rồi mới báo xong.

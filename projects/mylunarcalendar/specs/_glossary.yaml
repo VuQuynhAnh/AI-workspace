@@ -15,3 +15,8 @@
   meaning: 24 mốc theo kinh độ mặt trời, mỗi tiết 15° (Lập xuân, Đông chí…).
   code_name: tietKhi
   ui_label: Tiết khí
+
+- term: đổi ngày
+  meaning: Đổi một ngày dương sang ngày âm (kèm năm can chi) hoặc ngược lại, trong 1900–2100.
+  code_name: DateConvert, ConvertResult
+  ui_label: Đổi ngày, Dương ⇄ Âm
