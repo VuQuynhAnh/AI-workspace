@@ -115,20 +115,20 @@
   code_name: CirclePlugin, SelectActivity, CropMath
   ui_label: Khoanh tìm
 
-- term: vùng kích hoạt
-  meaning: Vùng nhỏ nổi trên mọi app, đặt ở đâu tuỳ ý (mặc định dải sát mép phải); giữ ngón tay trên đó vài giây (mặc định 4) để bắt đầu khoanh tìm.
+- term: thanh kích hoạt
+  meaning: Thanh nhỏ nổi trên mọi app, đặt bằng toạ độ cách trái, cách trên (mặc định sát mép phải); giữ ngón tay trên đó 1–6 giây (mặc định 4) để bắt đầu khoanh tìm. Bản đầu gọi là vùng kích hoạt.
   code_name: TriggerZoneService, ZoneConfig, ZoneGeometry
-  ui_label: Vùng kích hoạt
+  ui_label: Thanh kích hoạt, Bật vùng kích hoạt
 
-- term: hình vùng
-  meaning: Hình của vùng kích hoạt. Dải bo tròn hai đầu, tròn (cao bằng rộng), bầu dục, chữ nhật bo góc. Cửa sổ nổi vẫn là chữ nhật, nên góc ngoài hình tròn, bầu dục vẫn chặn chạm.
-  code_name: ZoneShape (PILL, CIRCLE, OVAL, ROUNDED)
-  ui_label: Hình, Dải, Tròn, Bầu dục, Chữ nhật
+- term: hình thanh
+  meaning: Hình của thanh kích hoạt. Thanh dài bo tròn hai đầu hoặc chữ nhật bo góc nhỏ (tròn, bầu dục đã bỏ).
+  code_name: ZoneShape (PILL, ROUNDED)
+  ui_label: Thanh dài, Chữ nhật
 
-- term: màn đặt vùng
-  meaning: Màn trong suốt đè lên màn hình thật để kéo vùng kích hoạt tới chỗ muốn đặt, kéo nút góc đổi cỡ, chọn hình; có mẫu đặt nhanh quanh lỗ camera.
-  code_name: EditZoneActivity, ZoneEditorView, ZoneGeometry.aroundCamera
-  ui_label: Đặt vùng trên màn hình, Quanh camera, Huỷ, Lưu
+- term: màn kéo thả
+  meaning: Màn trong suốt đè lên màn hình thật để kéo thanh kích hoạt tới chỗ muốn đặt, kéo nút góc đổi cỡ, xoay ngang ↔ dọc; hiện toạ độ đang kéo.
+  code_name: EditZoneActivity, ZoneEditorView
+  ui_label: Kéo thả trên màn hình, Xoay, Huỷ, Lưu
 
 - term: vùng khoanh
   meaning: Khung chữ nhật bao nét khoanh, nới lề 16 điểm ảnh, giới hạn trong ảnh; là phần ảnh gửi đi tìm.

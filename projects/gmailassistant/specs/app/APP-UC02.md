@@ -1,6 +1,6 @@
 # APP-UC02 — Ghi lỗi gần nhất để chép gửi người sửa
 
-> Trạng thái: implemented (CI xanh, chưa thử trên máy) · Việc: 2026-12-09-khoanh-tim-vung-tuy-chinh · Cập nhật: 2026-12-09 · Kiểm ở commit `18ee9cc` (nhánh `main`, 2026-12-09)
+> Trạng thái: implemented (đã dùng trên Find X5 Pro: chép được lỗi làm app đóng ở bản 0.2.24) · Việc: 2026-12-09-khoanh-tim-vung-tuy-chinh · Cập nhật: 2026-12-09 · Kiểm ở commit `18ee9cc` (nhánh `main`, 2026-12-09)
 
 ## Mục tiêu
 Khi app bị Android đóng vì lỗi ("Personal Extension tiếp tục dừng"), chủ máy chép được vị trí lỗi gửi người sửa. Máy dev không cắm được điện thoại để đọc log, nên không có cách nào khác biết app hỏng ở đâu (user đồng ý 2026-12-09).

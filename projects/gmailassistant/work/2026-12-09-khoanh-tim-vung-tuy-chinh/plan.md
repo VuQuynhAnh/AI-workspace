@@ -18,7 +18,7 @@ Làm:
 - [x] **Ghi lỗi gần nhất** (app chủ, APP-UC02): crash thì lưu giờ, phiên bản, stack trace (tối đa 8 KB) vào bộ nhớ riêng; tab Cài đặt có thẻ "Lỗi gần nhất" với nút Chép, Xoá. Chỉ stack trace, không gửi đi đâu.
 - [x] `CaptureService`: khai thêm loại `shortService` (Android 14+, không cần quyền). `startForeground` mediaProjection bị từ chối thì chạy nổi bằng `shortService` rồi mới dừng (không crash) và báo **lý do thật** (tên lỗi + câu của Android).
 - [x] `ConsentActivity`: bắt lỗi khi khởi động dịch vụ chụp, báo lý do.
-- [ ] Có log từ máy → sửa đúng nguyên nhân gốc (vòng sau nếu cần).
+- [x] Có log từ máy → sửa đúng nguyên nhân gốc: màn khoanh gọi `window.insetsController` trước `setContentView` (0.2.25); dịch vụ chụp chuyển sang `startService` (0.2.24).
 
 ## 2. Vùng kích hoạt tuỳ chỉnh (CTS-UC02/BR-2, BR-4 đổi)
 - [x] `ZoneConfig` mới: **hình** (Dải bo tròn, Tròn, Bầu dục, Chữ nhật bo góc), **tâm X, Y** theo phần vạn màn hình (đặt tự do, không bắt sát mép), **rộng 12–400dp, cao 12–600dp** (Tròn: rộng = cao), độ hiện 0–100%, giữ 2–6 giây.
@@ -41,4 +41,11 @@ Cũng vì là cửa sổ chữ nhật: góc ngoài hình tròn/bầu dục vẫn
 ## 4. Tài liệu, kiểm tra
 - [x] Spec: CTS-UC01 (BR-5 câu lỗi), CTS-UC02 (BR-2, BR-4, SC mới), CAL-UC03, APP-UC02 mới; ARCHITECTURE (bẫy FGS shortService, thanh trạng thái che vùng nổi), README, glossary.
 - [x] Push → CI xanh (bản 0.2.23, commit `18ee9cc`).
-- [ ] User thử trên máy: Khoanh tìm sau "Bắt đầu"; nếu còn lỗi thì gửi nội dung "Lỗi gần nhất"; vùng Quanh camera có nhận chạm không; cỡ ô ngày.
+- [x] User thử trên máy: khoanh tìm chạy được từ 0.2.25.
+- [ ] User thử cỡ ô ngày 1x1.
+
+## 5. Đổi sau khi thử trên máy (user chốt 2026-12-09)
+- [x] Vị trí bằng toạ độ: ô Cách trái, Cách trên, Rộng, Cao (dp); đổi cỡ giữ góc trên trái; nút Xoay (CTS-UC02/BR-2, SC4–SC7).
+- [x] Chỉ còn hình Thanh dài, Chữ nhật; gỡ tròn, bầu dục, Quanh camera, toạ độ tính từ mép phải, cảnh báo thanh trạng thái.
+- [x] Giữ trong 1–6 giây (CTS-UC02/BR-3, SC8). Màn khoanh bỏ nút Khoanh lại (CTS-UC01/BR-2, BR-3).
+- [x] Spec CTS-UC01, CTS-UC02, ARCHITECTURE (bẫy 11, 16, 17), glossary, README; `check-docs` sạch.
