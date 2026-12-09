@@ -1,6 +1,6 @@
 # APP-UC01 — Cập nhật app lên bản mới nhất ngay trong app
 
-> Trạng thái: implemented (chưa build ở CI, chưa thử trên máy) · Việc: 2026-12-09-giao-dien-va-cap-quyen · Cập nhật: 2026-12-09
+> Trạng thái: implemented (chưa build ở CI, chưa thử trên máy) · Việc: 2026-12-09-giao-dien-va-cap-quyen, 2026-12-09-giao-dien-lich-thu-chat · Cập nhật: 2026-12-09
 
 ## Mục tiêu
 Chủ máy cập nhật Gmail Assistant lên bản CI vừa phát hành bằng một nút trong app. Không phải mở GitHub, tải APK rồi tìm file để cài.
@@ -8,7 +8,8 @@ Chủ máy cập nhật Gmail Assistant lên bản CI vừa phát hành bằng m
 ## Phạm vi
 - Vai trò: chủ máy.
 - Nguồn bản mới: GitHub Releases của repo `VuQuynhAnh/GmailAssistant` (private), file `gmailassistant.apk` của bản mới nhất.
-- Ngoài phạm vi: tự kiểm bản mới chạy nền, tự cài không hỏi lần đầu, quay về bản cũ.
+- Nút cập nhật nằm ở tab Tổng quan; ô dán token ở tab Tài khoản.
+- Ngoài phạm vi: tự kiểm bản mới chạy nền (khi app đóng), tự cài không hỏi lần đầu, quay về bản cũ.
 
 ## Quy tắc nghiệp vụ
 - BR-1: Repo private nên app cần token GitHub **chỉ đọc**:
@@ -17,7 +18,7 @@ Chủ máy cập nhật Gmail Assistant lên bản CI vừa phát hành bằng m
   - lưu dạng mã hoá bằng khoá trong Android Keystore;
   - không ghi vào nhật ký, không hiện lại;
   - xoá được bất cứ lúc nào.
-- BR-2: Chỉ khi người dùng bấm **Kiểm tra bản mới** app mới hỏi GitHub. Số bản lấy từ đuôi tag `poc-v<n>`. Chỉ khi n lớn hơn versionCode đang cài mới là bản mới; không đọc được số thì coi như không có bản mới.
+- BR-2: App hỏi GitHub khi người dùng bấm **Kiểm tra bản mới**, và tự hỏi khi mở app (đã có token, tối đa 6 giờ một lần, không hỏi lại khi đang tải/cài hoặc đã thấy bản mới). Số bản lấy từ đuôi tag `poc-v<n>`. Chỉ khi n lớn hơn versionCode đang cài mới là bản mới; không đọc được số thì coi như không có bản mới.
 - BR-3: Có bản mới thì hiện tên bản và ghi chú thay đổi (rút gọn). Bấm **Cập nhật** thì:
   - tải APK, hiện phần trăm;
   - giao cho trình cài đặt của Android cài đè. Cùng khoá ký nên dữ liệu, tài khoản và quyền giữ nguyên.
@@ -55,10 +56,10 @@ Chưa build được ở máy dev: test và build chạy ở CI khi push.
 
 | Quy tắc | Code | Test |
 |---|---|---|
-| BR-1 token mã hoá | `app/src/main/java/app/gmailassistant/SecretStore.kt:36`, `app/src/main/java/app/gmailassistant/Prefs.kt:70`, ô nhập `app/src/main/java/app/gmailassistant/ui/SettingsTab.kt:35` | — |
-| BR-2 so phiên bản | `app/src/main/java/app/gmailassistant/UpdateVersion.kt:13`, `app/src/main/java/app/gmailassistant/Updater.kt:55`, `app/src/main/java/app/gmailassistant/MainActivity.kt:326` | `UpdateVersionTest.kt` (SC1, SC2) |
-| BR-3 tải và cài | `app/src/main/java/app/gmailassistant/Updater.kt:86`, `app/src/main/java/app/gmailassistant/Updater.kt:117`, `app/src/main/java/app/gmailassistant/MainActivity.kt:350` | — |
-| BR-4 quyền cài, xác nhận | `app/src/main/java/app/gmailassistant/MainActivity.kt:350`, `app/src/main/java/app/gmailassistant/InstallReceiver.kt:11`, `app/src/main/AndroidManifest.xml:16` | — |
+| BR-1 token mã hoá | `app/src/main/java/app/gmailassistant/SecretStore.kt:36`, `app/src/main/java/app/gmailassistant/Prefs.kt:85`, ô nhập `app/src/main/java/app/gmailassistant/ui/AccountsTab.kt:125` | — |
+| BR-2 so phiên bản | `app/src/main/java/app/gmailassistant/UpdateVersion.kt:13`, `app/src/main/java/app/gmailassistant/Updater.kt:55`, `app/src/main/java/app/gmailassistant/MainActivity.kt:346`; tự hỏi khi mở app `app/src/main/java/app/gmailassistant/MainActivity.kt:337`; nút ở Tổng quan `app/src/main/java/app/gmailassistant/ui/Components.kt:117` | `UpdateVersionTest.kt` (SC1, SC2) |
+| BR-3 tải và cài | `app/src/main/java/app/gmailassistant/Updater.kt:86`, `app/src/main/java/app/gmailassistant/Updater.kt:117`, `app/src/main/java/app/gmailassistant/MainActivity.kt:371` | — |
+| BR-4 quyền cài, xác nhận | `app/src/main/java/app/gmailassistant/MainActivity.kt:371`, `app/src/main/java/app/gmailassistant/InstallReceiver.kt:11`, `app/src/main/AndroidManifest.xml:16` | — |
 | BR-5 câu lỗi | `app/src/main/java/app/gmailassistant/UpdateVersion.kt:16`, `app/src/main/java/app/gmailassistant/InstallReceiver.kt:11` | `UpdateVersionTest.kt` (SC3) |
 
 ## Câu hỏi mở

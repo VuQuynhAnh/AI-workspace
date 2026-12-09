@@ -2,7 +2,7 @@
 
 App Android cá nhân (chỉ cài trên OPPO Find X8, ColorOS 15 bản Trung Quốc) tự kiểm Gmail và Google Chat rồi phát thông báo, vì thông báo của Gmail trên máy này không đáng tin. Không máy chủ, không phí dịch vụ, không root, chỉ quyền đọc. Tài liệu, comment và giao diện viết **tiếng Việt**.
 
-**Giai đoạn:** đã phân tích khả thi và chốt nghiệp vụ (2026-12-08). Đang ở bước PoC đo khả năng chạy nền (`work/2026-12-08-poc-chay-nen/`, đã cài lên máy thật); sửa theo phản hồi đầu ở `work/2026-12-09-giao-dien-va-cap-quyen/`. Chưa chốt kiến trúc.
+**Giai đoạn:** đã phân tích khả thi và chốt nghiệp vụ (2026-12-08). Đang ở bước PoC đo khả năng chạy nền (`work/2026-12-08-poc-chay-nen/`, đã cài lên máy thật); sửa theo phản hồi ở `work/2026-12-09-giao-dien-va-cap-quyen/`, `work/2026-12-09-giao-dien-lich-thu-chat/`. Chưa chốt kiến trúc.
 
 ## Repo
 

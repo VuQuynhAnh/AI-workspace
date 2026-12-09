@@ -11,16 +11,17 @@
   ui_label: Lần kiểm
 
 - term: chu kỳ mục tiêu
-  meaning: Khoảng cách mong muốn giữa hai lần kiểm theo khung giờ (06:30–22:00 là 1–2 phút, còn lại 30 phút). Không phải cam kết.
+  meaning: Khoảng cách mong muốn giữa hai lần kiểm trong giờ thông báo (1 hoặc 2 phút). Không phải cam kết.
   ui_label: Chu kỳ mục tiêu
 
 - term: chu kỳ thực tế
   meaning: Khoảng cách đo được giữa hai lần kiểm liền nhau, do Android/ColorOS quyết định.
   ui_label: Chu kỳ thực tế
 
-- term: khung giờ ngày / đêm
-  meaning: Ngày là 06:30–22:00 (kiểm dày), đêm là 22:00–06:30 (kiểm thưa).
-  ui_label: Ban ngày, Ban đêm
+- term: giờ thông báo
+  meaning: Các khung giờ người dùng đặt cho từng thứ trong tuần (mặc định mọi ngày 06:30–22:00). Trong khung thì kiểm và báo; ngoài khung không kiểm, không báo, tới đầu khung kế tiếp kiểm ngay và báo gộp. Thứ không có khung là ngày nghỉ.
+  ui_label: Giờ thông báo
+  code: NotifySchedule
 
 - term: mốc đồng bộ
   meaning: Điểm đánh dấu lần kiểm trước của từng tài khoản (Gmail historyId; Chat thời điểm tin cuối đã xét). Hết hạn thì đồng bộ lại, không báo dồn tin cũ.
@@ -36,9 +37,9 @@
   meaning: Mỗi lần kiểm do một báo thức chính xác đánh thức, kiểm xong đặt báo thức kế tiếp; không có dịch vụ thường trực.
   ui_label: Báo thức
 
-- term: chế độ dịch vụ ban ngày (PoC chế độ B)
-  meaning: Trong khung giờ ngày chạy dịch vụ nền có thông báo thường trực, giữ CPU thức và tự lặp lần kiểm; ban đêm quay về chế độ báo thức.
-  ui_label: Dịch vụ ban ngày
+- term: chế độ dịch vụ nền (PoC chế độ B)
+  meaning: Trong giờ thông báo chạy dịch vụ nền có thông báo thường trực, giữ CPU thức và tự lặp lần kiểm; hết khung giờ thì dừng và hẹn báo thức cho khung kế tiếp.
+  ui_label: Dịch vụ nền
 
 - term: phòng Chat
   meaning: Space trong Google Chat — phòng nhóm, nhóm chat hoặc tin nhắn riêng.

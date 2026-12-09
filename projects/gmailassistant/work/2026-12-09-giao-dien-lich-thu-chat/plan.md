@@ -1,0 +1,89 @@
+# Giao diện theo chuẩn, lịch thông báo theo thứ/khung giờ, gọn hướng dẫn, nút cập nhật ở Tổng quan, Google Chat
+
+Việc: 2026-12-09-giao-dien-lich-thu-chat · Spec: NTF-UC01 (BR-1 đổi), NTF-UC02 (tab, BR-8), APP-UC01 (nút ở Tổng quan) · Repo: gmailassistant · Branch: main
+
+## Bối cảnh (phản hồi lần 2, 2026-12-09, bản 0.1.4)
+Đã chạy được: 3 tài khoản "Ổn", thư được báo, chế độ B mỗi 1 phút.
+1. Giao diện xấu: dùng màu và bố cục theo một hệ thiết kế nổi tiếng, phổ biến.
+2. Bước tài khoản Google trong tab Hướng dẫn quá dài: chỉ giữ các bước quan trọng nhất, kèm link thẳng tới từng trang.
+3. Chưa nhận được thông báo Google Chat, chỉ có email.
+4. Gộp Thiết lập vào Tài khoản.
+5. Package, SHA-1… chỉ để ở README, bỏ khỏi app.
+6. Nhật ký có thật sự cần không, có làm nặng máy không.
+7. Thêm nút cập nhật bản mới ngay ở Tổng quan.
+8. Thiết lập giờ thông báo theo thứ trong tuần và theo khoảng thời gian.
+
+## Chẩn đoán
+- (3) **Chat chưa từng được làm.** PoC chỉ làm Gmail (`ChatProbe` để dành tới khi IT đồng ý). Có ba ràng buộc:
+  - Google Chat API chỉ có cho tài khoản Workspace (ở đây là tài khoản công ty).
+  - Phải bật Chat API và cấu hình Chat app trong Google Cloud. Quản trị viên Workspace có thể chặn app chưa xác minh.
+  - Quy ước dự án: chỉ đọc dữ liệu công ty khi IT công ty đồng ý.
+
+  Ngoài ra, ảnh chụp cho thấy **tài khoản công ty đang được theo dõi Gmail**, mà quy ước dự án cũng yêu cầu IT đồng ý cho việc này.
+- (6) Nhật ký ghi nối một dòng CSV mỗi lần kiểm: khoảng 300 byte × khoảng 930 lần/ngày ≈ 0,3 MB/ngày, tăng mãi không giới hạn.
+  - Phần nặng là **tab Nhật ký đọc lại toàn bộ file mỗi 5 giây** khi đang mở.
+  - Nhật ký vẫn là dữ liệu để PoC quyết chế độ A hay B.
+- (8) Lịch hiện cố định 06:30–22:00 / ban đêm 30 phút (`CheckWindow.kt`). Có 6 chỗ gọi `CheckWindow.isDay` (AlarmScheduler, CheckReceiver, CheckRunner, DayService, MainActivity, WatchdogWorker).
+
+## Đề xuất (chờ user chốt các câu hỏi)
+- **Bố cục 3 tab:**
+  - Tổng quan: trạng thái, việc cần xử lý, lần kiểm gần nhất, Kiểm ngay, **thẻ Cập nhật** (tự kiểm bản mới khi mở app, tối đa 1 lần/6 giờ nếu đã có token).
+  - Tài khoản: tài khoản + lịch thông báo + chế độ chạy nền + quyền + thông báo thử + token cập nhật + xuất nhật ký.
+  - Hướng dẫn.
+- **Màu:** theo câu hỏi 1. Bỏ khối màu đậm; bề mặt trung tính, màu nhấn chỉ dùng cho trạng thái và nút chính.
+- **Hướng dẫn rút gọn:**
+  - Bước Google Cloud còn 4 dòng, mỗi dòng một link mở thẳng trang cần làm: bật Gmail API, Branding, Audience (Test users), tạo Client Android.
+  - Package/SHA-1: "xem README". Bỏ mục Thông tin khỏi app.
+- **Lịch thông báo (NTF-UC01/BR-1 đổi):**
+  - Mỗi thứ trong tuần có 0..n khung giờ (vd T2–T6 07:00–12:00, 13:00–22:00; T7–CN 08:00–21:00).
+  - Trong khung: kiểm mỗi 1/2 phút và báo.
+  - Ngoài khung: theo câu hỏi 2.
+  - Mặc định giữ như cũ: mọi ngày 06:30–22:00.
+  - Giao diện: chọn thứ bằng chip, mỗi khung một dòng giờ bắt đầu–kết thúc (TimePicker), nút "Áp dụng cho các ngày khác".
+- **Nhật ký:** theo câu hỏi 3.
+- **Chat:** theo câu hỏi 4.
+
+## Câu hỏi cho user
+1. Phong cách màu.
+2. Ngoài khung giờ thông báo thì app làm gì.
+3. Nhật ký: giữ, gọn, hay bỏ.
+4. Google Chat và tài khoản công ty: IT đã đồng ý chưa, làm ngay hay để sau.
+
+## Đã chốt (2026-12-09)
+1. Màu: **Material You** (màu động theo hình nền, Android 12+; máy cũ dùng bảng màu xanh Google).
+2. Ngoài khung giờ: **không kiểm, không báo**; đầu khung kế tiếp kiểm ngay, báo gộp thư chưa đọc và chỉ kêu một lần.
+3. Nhật ký: **giữ ghi, bỏ tab**; chỉ còn Xuất CSV / Xoá, tự xoá bản ghi quá 7 ngày.
+4. Chat / tài khoản công ty: user hỏi lại "có thể bị IT chặn sao?" → giải thích, chưa làm Chat.
+
+## Checklist
+- [x] `NotifySchedule.kt` + test (thay `CheckWindow.kt`): khung giờ theo thứ, lần kiểm kế tiếp, trạng thái bằng lời, lưu/đọc chuỗi.
+- [x] Thay 6 chỗ gọi `CheckWindow.isDay`; ngoài giờ không kiểm (`CheckReceiver`), `DayService` dừng khi hết khung, watchdog theo khung.
+- [x] Báo gộp: nhiều thư một lần kiểm thì thông báo con im lặng, tóm tắt kêu một lần (`Notifier.mails`).
+- [x] Nhật ký: bỏ `Stats.kt`, `LogTab.kt`; `RunLog.pruneIfDue` giữ 7 ngày + test.
+- [x] Bỏ `SigningInfo.kt` + test và mục Thông tin.
+- [x] Theme Material You; 3 tab; Tổng quan có trạng thái giờ + khối phiên bản/cập nhật; tự hỏi bản mới khi mở app (≤ 1 lần/6 giờ).
+- [x] Tab Tài khoản gộp cài đặt, bộ chỉnh giờ theo thứ (chip thứ, TimePicker, thêm/xoá khung, chép sang T2–T6 / mọi ngày).
+- [x] Hướng dẫn rút gọn, nút mở thẳng trang Google Cloud và trang tạo token.
+- [x] Tiện ích dùng màu Material You (`values-v31`, `values-night-v31`).
+- [x] Spec NTF-UC01 (BR-1, SC5–SC7), NTF-UC02 (3 tab, BR-1, BR-2, BR-6, BR-8, SC1, SC4), APP-UC01 (BR-2, vị trí nút), glossary, README.
+- [ ] CI: test + build xanh (chạy khi push).
+- [ ] Kiểm trên máy thật: giao diện, chỉnh giờ, ngoài giờ không báo, vào giờ báo gộp, cập nhật từ Tổng quan.
+- [ ] Google Chat: chờ quyết định sau khi giải thích rủi ro IT chặn.
+
+## Phần 2: báo khi bị IT chặn (yêu cầu 2026-12-09)
+User: "nếu thực sự bị IT chặn thì cho tôi biết vào hệ thống". Spec: NTF-UC01 BR-10 (mới), SC8.
+
+Tín hiệu nhận ra được:
+- Gmail API trả 403 lý do `domainPolicy` (quản trị viên tắt truy cập Gmail cho app). Hiện `GmailApi.HttpError` chỉ giữ mã HTTP nên mọi 403 đều thành "Gmail API chưa bật hoặc bị chặn".
+- Màn đồng ý của Google ghi `admin_policy_enforced` khi IT chặn app; app chỉ nhận về "đóng không kết quả", nên chỉ nhắc được bằng lời cho tài khoản không phải @gmail.com.
+- Token hết hiệu lực vì bị chặn và vì Testing 7 ngày trông giống nhau (cần cấp lại quyền): không phân biệt được, giữ như cũ.
+
+Bổ sung của user: mỗi tài khoản có dấu * cạnh địa chỉ, bấm vào hiện chú thích (tooltip).
+
+Checklist:
+- [x] `GmailApi.HttpError` thêm `reason` (chỉ mã lý do của Google, không ghi nội dung lỗi); 403 `domainPolicy` → kết quả `admin_blocked` + test.
+- [x] `ResultText`: "Bị IT công ty chặn", `accountNotice` cho chú thích dấu * + test.
+- [x] `Prefs` cờ bị chặn theo tài khoản; `Notifier.adminBlocked` báo một lần trên kênh trạng thái; kiểm thành công thì xoá cờ và gỡ thông báo.
+- [x] Tổng quan: cảnh báo "<tài khoản> bị IT công ty chặn"; dấu * + tooltip ở Tổng quan và Tài khoản.
+- [x] `AuthError`: tài khoản không phải @gmail.com thì thêm câu nhắc `admin_policy_enforced` + test.
+- [ ] Google Chat (khi làm): 403 của Chat API cũng đi qua cùng đường này.
