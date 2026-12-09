@@ -1,6 +1,6 @@
 # NTF-UC01 — Thông báo thư Gmail và tin Google Chat mới
 
-> Trạng thái: draft · Việc: 2026-12-08-poc-chay-nen · Cập nhật: 2026-12-08
+> Trạng thái: draft · Việc: 2026-12-08-poc-chay-nen, 2026-12-09-giao-dien-va-cap-quyen · Cập nhật: 2026-12-09
 
 ## Mục tiêu
 Chủ máy (một người, OPPO Find X8 ColorOS 15 bản Trung Quốc) không nhận được thông báo của app Gmail/Chat một cách đáng tin. App tự kiểm định kỳ các tài khoản đã thêm và phát thông báo Android riêng khi có thư hoặc tin mới, để không bỏ lỡ tin quan trọng, nhất là Google Chat của tài khoản công ty.
@@ -58,7 +58,11 @@ Scenario: NTF-UC01-SC5 Ban đêm kiểm thưa
 ```
 
 ## Cài đặt
-Chưa có code.
+Code PoC, chưa đủ mọi BR (Chat chưa làm). Bổ sung 2026-12-09 cho BR-5:
+
+| Quy tắc | Code | Test |
+|---|---|---|
+| BR-5 nội dung thông báo | tên người gửi, đoạn trích `app/src/main/java/app/gmailassistant/MailText.kt:9`, `app/src/main/java/app/gmailassistant/MailText.kt:29`; đoạn trích lấy kèm request metadata `app/src/main/java/app/gmailassistant/GmailApi.kt:74`; dựng thông báo, gom theo tài khoản `app/src/main/java/app/gmailassistant/Notifier.kt:84`, `app/src/main/java/app/gmailassistant/Notifier.kt:127` | `MailTextTest.kt` |
 
 ## Câu hỏi mở
 - [ ] IT công ty có cho app cá nhân (chưa được Google xác minh) đọc Gmail/Chat của tài khoản công ty không.

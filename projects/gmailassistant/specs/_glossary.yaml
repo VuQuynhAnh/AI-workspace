@@ -43,3 +43,22 @@
 - term: phòng Chat
   meaning: Space trong Google Chat — phòng nhóm, nhóm chat hoặc tin nhắn riêng.
   ui_label: Phòng
+
+- term: lần kiểm gần nhất
+  meaning: Tóm tắt lần kiểm mới nhất (thời điểm, kết quả từng tài khoản, số thư mới/đã báo) hiện ở tab Tổng quan và tiện ích; số đo chi tiết nằm ở Nhật ký.
+  code_name: RunSummary
+  ui_label: Lần kiểm gần nhất
+
+- term: tiện ích màn hình chính
+  meaning: Widget Android hiện trạng thái theo dõi, lần kiểm gần nhất, lần kế tiếp và nút kiểm ngay; chỉ cập nhật sau mỗi lần kiểm.
+  code_name: StatusWidget
+  ui_label: Tiện ích
+
+- term: đoạn trích
+  meaning: Vài chục ký tự đầu thư Gmail trả kèm dạng metadata (snippet); chỉ hiện trên thông báo, không ghi nhật ký.
+  code_name: GmailApi.Meta.snippet
+
+- term: token GitHub chỉ đọc
+  meaning: Token fine-grained chỉ đọc repo GmailAssistant, người dùng dán vào app để tải bản cập nhật từ Releases (repo private); lưu mã hoá bằng Android Keystore.
+  code_name: Prefs.githubToken
+  ui_label: Token GitHub
