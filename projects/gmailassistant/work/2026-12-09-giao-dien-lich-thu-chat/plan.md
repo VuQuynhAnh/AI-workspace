@@ -122,3 +122,9 @@ User: "nếu không có thì không báo đỏ release trông rất xấu. chỉ
 - [x] Kiểm bản mới gặp 404 → "Chưa có bản mới" như khi đang dùng bản mới nhất.
 - [x] Lỗi khác của khối cập nhật hiện chữ thường, không tô đỏ, kèm Thử lại.
 - [ ] Kiểm trên máy thật (SC3).
+
+## Phần 7: link tải APK trong README ra 404 (2026-12-09)
+Link "Tải APK" trỏ sang repo công khai trong khi chưa đặt Secret `RELEASES_TOKEN` (repo công khai chưa có bản nào).
+
+- [x] CI chỉ ghi link repo công khai khi bước phát hành công khai đã chạy; chưa có thì trỏ về bản trong repo private.
+- [x] Sửa tay link đang 404 trong README một lần.
