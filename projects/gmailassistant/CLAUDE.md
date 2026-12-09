@@ -2,7 +2,7 @@
 
 App Android cá nhân (chỉ cài trên OPPO Find X8, ColorOS 15 bản Trung Quốc) tự kiểm Gmail và Google Chat rồi phát thông báo, vì thông báo của Gmail trên máy này không đáng tin. Không máy chủ, không phí dịch vụ, không root, chỉ quyền đọc. Tài liệu, comment và giao diện viết **tiếng Việt**.
 
-**Giai đoạn:** đã phân tích khả thi và chốt nghiệp vụ (2026-12-08). Đang ở bước PoC đo khả năng chạy nền (`work/2026-12-08-poc-chay-nen/`, đã cài lên máy thật); sửa theo phản hồi ở `work/2026-12-09-giao-dien-va-cap-quyen/`, `work/2026-12-09-giao-dien-lich-thu-chat/`. Chưa chốt kiến trúc.
+**Giai đoạn:** đã phân tích khả thi và chốt nghiệp vụ (2026-12-08). Đang ở bước PoC đo khả năng chạy nền (`work/2026-12-08-poc-chay-nen/`, đã cài lên máy thật); sửa theo phản hồi ở `work/2026-12-09-*`. Chưa chốt kiến trúc.
 
 ## Repo
 
@@ -31,8 +31,8 @@ CI/CD: push lên `main` (trừ chỉ sửa `.md`) → test → build → bản p
 ## Quy ước riêng
 
 - **Chu kỳ là mục tiêu, không phải cam kết:** Android/ColorOS quyết định giờ chạy thật; app luôn đo và hiển thị chu kỳ thực tế.
-- Chỉ scope đọc: `gmail.readonly`, `chat.messages.readonly`, `chat.spaces.readonly`, `chat.users.spacesettings`. Không tải nội dung thư hay tệp đính kèm, chỉ metadata. Đoạn trích (`snippet`) chỉ hiện trên thông báo (đồng ý 2026-12-09).
+- Chỉ scope đọc: `gmail.readonly`; Chat (xin riêng) `chat.spaces/messages/memberships/users.readstate.readonly`, `chat.users.spacesettings`. Không tải nội dung thư hay tệp đính kèm, chỉ metadata. Đoạn trích (`snippet`) chỉ hiện trên thông báo (đồng ý 2026-12-09).
 - Không ghi token, địa chỉ email, tiêu đề hay nội dung thư vào log/nhật ký đo; nhật ký chỉ ghi số đếm, thời điểm, mã lỗi.
-- Token GitHub chỉ lưu mã hoá bằng Keystore (`SecretStore`), không ghi log.
+- Cập nhật app từ repo công khai `GmailAssistant-releases` (chỉ APK); token chỉ ở Secret CI `RELEASES_TOKEN`.
 - Không dùng API sai mục đích để né giới hạn hệ điều hành (`setAlarmClock`, NotificationListener để giữ app sống, hạ targetSdk).
-- Tài khoản công ty (Workspace): chỉ làm phần đọc dữ liệu công ty khi IT công ty đồng ý.
+- Tài khoản công ty: được thử đọc (2026-12-09); IT chặn thì app báo và ngừng tự kiểm.

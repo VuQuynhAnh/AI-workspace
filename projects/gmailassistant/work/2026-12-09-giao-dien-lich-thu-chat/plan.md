@@ -95,3 +95,23 @@ User: "giờ thông báo, tôi chọn giờ thôi, bỏ chọn ngày đi". NTF-U
 - [x] `NotifySchedule` còn một danh sách khung giờ; lịch theo thứ đã lưu ở bản trước được chuyển sang khung của ngày đầu tiên có giờ; xoá hết khung lưu là `none` (khác "chưa lưu") + test.
 - [x] Tab Tài khoản bỏ chip thứ và nút chép sang ngày khác.
 - [x] README, glossary, NTF-UC01, NTF-UC02.
+
+## Phần 4: cập nhật không cần token (yêu cầu 2026-12-09)
+User: "phần tải version mới nhất mong muốn không cần điền gì, mà có button click vào là tự cập nhật". Đã chốt: repo công khai chỉ chứa APK (`VuQuynhAnh/GmailAssistant-releases`), mã nguồn và khoá ký vẫn private. APP-UC01 BR-1, BR-2, BR-5, SC3 đổi.
+
+- [x] `Updater` đọc bản phát hành công khai, tải bằng link công khai, bỏ token; `UpdateVersion.errorMessage` đổi câu 404/403 + test.
+- [x] Bỏ ô token (tab Tài khoản), bước token (Hướng dẫn), khối "Thêm token" (Tổng quan); xoá `SecretStore.kt`; token cũ còn lưu trong máy được xoá khi mở app.
+- [x] CI: bước "Phát hành công khai" dùng Secret `RELEASES_TOKEN`, chưa đặt thì bỏ qua và cảnh báo; link APK trong README trỏ sang repo công khai.
+- [x] README (hướng dẫn thiết lập một lần), APP-UC01, NTF-UC02, glossary, CLAUDE.md dự án.
+- [ ] User: tạo repo công khai, tạo token ghi, đặt Secret `RELEASES_TOKEN`, chạy lại workflow.
+
+## Phần 5: đọc Google Chat (yêu cầu 2026-12-09)
+User: "làm phần đọc chat, sau đó commit và push". Quy ước dự án đổi: tài khoản công ty được thử đọc, IT chặn thì app báo và ngừng tự kiểm. NTF-UC01 BR-4 (cách đọc), BR-10 (Chat).
+
+- [x] `ChatFilter` (lọc theo DM / cài đặt phòng / tắt tiếng / tin mình gửi / mốc đã đọc) + test.
+- [x] `ChatApi`: danh sách phòng, tin sau mốc, mình là ai, cài đặt thông báo, mốc đã đọc.
+- [x] Quyền Chat xin riêng (`GoogleAuth.CHAT`), nút Cấp quyền Chat; lần kiểm Chat độc lập với Gmail, lần đầu chỉ lấy mốc.
+- [x] Kênh thông báo "Tin Chat mới", báo gộp; bấm mở app Google Chat.
+- [x] Mã kết quả Chat (chưa cấp quyền, chưa cấu hình Chat app, chưa bật API, bị chặn) + dấu * + ngừng tự kiểm Chat khi bị chặn; tóm tắt lần kiểm lưu thêm kết quả Chat + test.
+- [x] README Bước 3 (bật Chat API, cấu hình Chat app), spec, CLAUDE.md dự án.
+- [ ] Kiểm trên máy thật: cấp quyền Chat cho tài khoản công ty, tin DM / phòng / @nhắc, tin đã đọc trên máy tính không báo.

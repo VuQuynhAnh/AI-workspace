@@ -59,7 +59,6 @@
   meaning: Vài chục ký tự đầu thư Gmail trả kèm dạng metadata (snippet); chỉ hiện trên thông báo, không ghi nhật ký.
   code_name: GmailApi.Meta.snippet
 
-- term: token GitHub chỉ đọc
-  meaning: Token fine-grained chỉ đọc repo GmailAssistant, người dùng dán vào app để tải bản cập nhật từ Releases (repo private); lưu mã hoá bằng Android Keystore.
-  code_name: Prefs.githubToken
-  ui_label: Token GitHub
+- term: repo phát hành công khai
+  meaning: Repo GitHub công khai VuQuynhAnh/GmailAssistant-releases chỉ chứa APK; app hỏi bản mới và tải APK ở đây, không cần token. CI đẩy APK sang bằng Secret RELEASES_TOKEN.
+  code_name: Updater.RELEASE_REPO

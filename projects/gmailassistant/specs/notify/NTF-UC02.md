@@ -32,7 +32,7 @@ Chủ máy liếc nhanh biết app còn đang theo dõi không, đang trong hay 
   - thêm tài khoản; cấp quyền (thông báo, báo thức chính xác, bỏ tối ưu pin) gộp một bước;
   - giữ app chạy nền trên ColorOS; thông báo nổi + gửi thử;
   - bật theo dõi;
-  - tuỳ chọn: tiện ích, token cập nhật (nút mở trang tạo token).
+  - tuỳ chọn: tiện ích màn hình chính.
 
   Bước app kiểm được thì tự hiện ✓. Lần đầu mở app (chưa có tài khoản) vào thẳng tab này.
 
@@ -66,13 +66,13 @@ Chưa build được ở máy dev: test và build chạy ở CI khi push.
 
 | Quy tắc | Code | Test |
 |---|---|---|
-| BR-1 tổng quan | lưu tóm tắt `app/src/main/java/app/gmailassistant/CheckRunner.kt:88`, `app/src/main/java/app/gmailassistant/RunSummary.kt:15`; lời `app/src/main/java/app/gmailassistant/RunSummary.kt:68`; trạng thái giờ `app/src/main/java/app/gmailassistant/NotifySchedule.kt:107`; tab `app/src/main/java/app/gmailassistant/ui/OverviewTab.kt:36` | `RunSummaryTest.kt`, `NotifyScheduleTest.kt` (SC1) |
-| BR-2 cảnh báo cần xử lý | `app/src/main/java/app/gmailassistant/ui/OverviewTab.kt:54` | — |
-| BR-3 lý do thêm tài khoản lỗi | `app/src/main/java/app/gmailassistant/AuthError.kt:14`, `app/src/main/java/app/gmailassistant/MainActivity.kt:219` | `AuthErrorTest.kt` (SC2) |
-| BR-4 tiện ích | `app/src/main/java/app/gmailassistant/StatusWidget.kt:40`, `app/src/main/java/app/gmailassistant/RunSummary.kt:93`, `app/src/main/java/app/gmailassistant/RunSummary.kt:101`; nút kiểm `app/src/main/java/app/gmailassistant/CheckReceiver.kt:28` | `RunSummaryTest.kt` (SC3) |
-| BR-5 cập nhật tiện ích, không tự đánh thức | `app/src/main/java/app/gmailassistant/CheckRunner.kt:117`, `app/src/main/res/xml/widget_status_info.xml:14` | — |
-| BR-6 nhật ký đo, giữ 7 ngày | ghi nguồn kích hoạt `app/src/main/java/app/gmailassistant/CheckRunner.kt:97`; dọn `app/src/main/java/app/gmailassistant/RunLog.kt:65`, `app/src/main/java/app/gmailassistant/RunLog.kt:77`; nút ở `app/src/main/java/app/gmailassistant/ui/AccountsTab.kt:47` | `RunLogTest.kt` (SC4) |
-| BR-7 thông báo thử | `app/src/main/java/app/gmailassistant/Notifier.kt:82` | — |
+| BR-1 tổng quan | lưu tóm tắt `app/src/main/java/app/gmailassistant/CheckRunner.kt:121`, `app/src/main/java/app/gmailassistant/RunSummary.kt:25`; lời `app/src/main/java/app/gmailassistant/RunSummary.kt:156`; trạng thái giờ `app/src/main/java/app/gmailassistant/NotifySchedule.kt:79`; tab `app/src/main/java/app/gmailassistant/ui/OverviewTab.kt:35` | `RunSummaryTest.kt`, `NotifyScheduleTest.kt` (SC1) |
+| BR-2 cảnh báo cần xử lý | `app/src/main/java/app/gmailassistant/ui/OverviewTab.kt:55` | — |
+| BR-3 lý do thêm tài khoản lỗi | `app/src/main/java/app/gmailassistant/AuthError.kt:21`, `app/src/main/java/app/gmailassistant/MainActivity.kt:236` | `AuthErrorTest.kt` (SC2) |
+| BR-4 tiện ích | `app/src/main/java/app/gmailassistant/StatusWidget.kt:40`, `app/src/main/java/app/gmailassistant/RunSummary.kt:188`, `app/src/main/java/app/gmailassistant/RunSummary.kt:196`; nút kiểm `app/src/main/java/app/gmailassistant/CheckReceiver.kt:28` | `RunSummaryTest.kt` (SC3) |
+| BR-5 cập nhật tiện ích, không tự đánh thức | `app/src/main/java/app/gmailassistant/CheckRunner.kt:150`, `app/src/main/res/xml/widget_status_info.xml:14` | — |
+| BR-6 nhật ký đo, giữ 7 ngày | ghi nguồn kích hoạt `app/src/main/java/app/gmailassistant/CheckRunner.kt:130`; dọn `app/src/main/java/app/gmailassistant/RunLog.kt:65`, `app/src/main/java/app/gmailassistant/RunLog.kt:77`; nút ở `app/src/main/java/app/gmailassistant/ui/AccountsTab.kt:38` | `RunLogTest.kt` (SC4) |
+| BR-7 thông báo thử | `app/src/main/java/app/gmailassistant/Notifier.kt:134` | — |
 | BR-8 hướng dẫn | `app/src/main/java/app/gmailassistant/ui/GuideTab.kt:34`, mở tab đầu `app/src/main/java/app/gmailassistant/ui/AppScreen.kt:36` | — |
 
 ## Câu hỏi mở

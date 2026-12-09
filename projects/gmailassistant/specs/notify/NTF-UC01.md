@@ -25,6 +25,8 @@ Chủ máy (một người, OPPO Find X8 ColorOS 15 bản Trung Quốc) không n
   - phòng nhóm: «Tất cả» báo mọi tin, «Chỉ khi nhắc tới bạn» chỉ báo tin @nhắc mình, «Tắt» không báo;
   - phòng đã tắt tiếng: không báo, bất kể cài đặt trên;
   - tin do chính mình gửi: không báo.
+  - Cách đọc (2026-12-09): chỉ tài khoản Workspace; quyền Chat xin riêng với quyền Gmail (chưa cấp thì Gmail vẫn chạy, tài khoản hiện "Chưa cấp quyền đọc Chat"). Mỗi lần kiểm lấy danh sách phòng, chỉ đọc tin ở phòng có hoạt động sau mốc (tối đa 15 phòng, 30 tin mỗi phòng). Cài đặt «Cuộc trò chuyện chính» chỉ báo tin mở chủ đề, trả lời trong chủ đề thì khi được nhắc. Không đọc được cài đặt của phòng thì vẫn báo. Tin đã đọc lấy theo mốc đã đọc của phòng (BR-3).
+  - Chat không có tên người gửi khi app đọc bằng quyền người dùng: thông báo lấy tên phòng làm tiêu đề, tin nhắn riêng ghi "Tin nhắn riêng".
 - BR-5: Nội dung thông báo: ưu tiên phát được thông báo. Có thì hiện người gửi, tiêu đề (Chat: tên phòng) và vài dòng đầu; không lấy được thì vẫn báo "Có thư/tin mới – <tài khoản>". Màn hình khoá theo cài đặt ẩn nội dung nhạy cảm của Android.
 - BR-6: Bấm thông báo mở app Gmail (thư) hoặc Google Chat (tin). Gmail Assistant không tự hiển thị nội dung.
 - BR-7: Mỗi thư/tin chỉ báo một lần, kể cả khi app bị dừng giữa chừng rồi chạy lại. Chấp nhận việc app Gmail/Chat cũng tự báo cùng tin (báo 2 lần).
@@ -36,6 +38,7 @@ Chủ máy (một người, OPPO Find X8 ColorOS 15 bản Trung Quốc) không n
   - thêm hoặc cấp lại quyền cho tài khoản không phải @gmail.com mà thất bại: câu lỗi nhắc trường hợp màn Google ghi "bị quản trị viên chặn" (`admin_policy_enforced`), chỉ IT mở được;
   - mỗi tài khoản có vấn đề cần người dùng biết (bị IT chặn, cần cấp lại quyền, Google từ chối) có dấu * cạnh địa chỉ; bấm vào hiện chú thích lý do và cách xử lý. Lỗi thoáng qua (mạng, Google lỗi tạm) không có dấu *;
   - lần thử lại thành công thì hết bị chặn: bỏ cảnh báo, dấu * và thông báo, tự kiểm lại như thường.
+  - Google Chat: Chat API trả 403 dù đã bật API và đã cấp quyền thì coi là bị chặn (thường do IT), xử lý như trên nhưng chỉ ngừng phần Chat; 404 là chưa cấu hình Chat app, 403 `SERVICE_DISABLED` là chưa bật Chat API, thiếu quyền thì nhắc Cấp quyền Chat.
 
 ## Scenario
 ```gherkin
@@ -89,14 +92,15 @@ Scenario: NTF-UC01-SC9 Ngừng tự kiểm tài khoản bị chặn, bấm tay t
 ```
 
 ## Cài đặt
-Code PoC, chưa đủ mọi BR (Chat chưa làm). Bổ sung 2026-12-09 cho BR-1, BR-5, BR-10:
+Code PoC. Bổ sung 2026-12-09 cho BR-1, BR-4 (Google Chat), BR-5, BR-10:
 
 | Quy tắc | Code | Test |
 |---|---|---|
-| BR-1 giờ thông báo | lịch, mặc định, lần kiểm kế tiếp `app/src/main/java/app/gmailassistant/NotifySchedule.kt:66`, `app/src/main/java/app/gmailassistant/NotifySchedule.kt:98`; lên lịch `app/src/main/java/app/gmailassistant/AlarmScheduler.kt:28`; ngoài giờ không kiểm `app/src/main/java/app/gmailassistant/CheckReceiver.kt:42`; báo gộp kêu một lần `app/src/main/java/app/gmailassistant/Notifier.kt:73`; bộ chỉnh giờ `app/src/main/java/app/gmailassistant/ui/AccountsTab.kt` (`ScheduleCard`) | `NotifyScheduleTest.kt` (SC5, SC6); SC7 kiểm trên máy thật |
-| BR-10 báo IT chặn | mã lý do lỗi `app/src/main/java/app/gmailassistant/GmailApi.kt:21`, `app/src/main/java/app/gmailassistant/GmailApi.kt:113`; mã kết quả, ngừng tự kiểm, chú thích dấu * `app/src/main/java/app/gmailassistant/RunSummary.kt:52`, `app/src/main/java/app/gmailassistant/RunSummary.kt:62`, `app/src/main/java/app/gmailassistant/RunSummary.kt:71`; bỏ qua khi tự kiểm, báo, tự gỡ `app/src/main/java/app/gmailassistant/CheckRunner.kt:68`, `app/src/main/java/app/gmailassistant/CheckRunner.kt:131`, `app/src/main/java/app/gmailassistant/Notifier.kt:226`; cấp lại quyền `app/src/main/java/app/gmailassistant/MainActivity.kt:236`, `app/src/main/java/app/gmailassistant/MainActivity.kt:244`; câu lỗi khi thêm tài khoản `app/src/main/java/app/gmailassistant/AuthError.kt:21`; dấu * `app/src/main/java/app/gmailassistant/ui/Components.kt:119`, cảnh báo `app/src/main/java/app/gmailassistant/ui/OverviewTab.kt:58` | `AdminBlockTest.kt` (SC8, SC9) |
-| BR-5 nội dung thông báo | tên người gửi, đoạn trích `app/src/main/java/app/gmailassistant/MailText.kt:9`, `app/src/main/java/app/gmailassistant/MailText.kt:28`; đoạn trích lấy kèm request metadata `app/src/main/java/app/gmailassistant/GmailApi.kt:74`; dựng thông báo, gom theo tài khoản `app/src/main/java/app/gmailassistant/Notifier.kt:93`, `app/src/main/java/app/gmailassistant/Notifier.kt:141` | `MailTextTest.kt` |
+| BR-1 giờ thông báo | lịch, mặc định, lần kiểm kế tiếp `app/src/main/java/app/gmailassistant/NotifySchedule.kt:66`, `app/src/main/java/app/gmailassistant/NotifySchedule.kt:98`; lên lịch `app/src/main/java/app/gmailassistant/AlarmScheduler.kt:28`; ngoài giờ không kiểm `app/src/main/java/app/gmailassistant/CheckReceiver.kt:42`; báo gộp kêu một lần `app/src/main/java/app/gmailassistant/Notifier.kt:84`; bộ chỉnh giờ `app/src/main/java/app/gmailassistant/ui/AccountsTab.kt` (`ScheduleCard`) | `NotifyScheduleTest.kt` (SC5, SC6); SC7 kiểm trên máy thật |
+| BR-4 Google Chat | lọc tin `app/src/main/java/app/gmailassistant/ChatFilter.kt:39`, tài khoản Workspace `app/src/main/java/app/gmailassistant/ChatFilter.kt:55`; gọi Chat API `app/src/main/java/app/gmailassistant/ChatApi.kt:27`, `app/src/main/java/app/gmailassistant/ChatApi.kt:74`; quyền xin riêng `app/src/main/java/app/gmailassistant/GoogleAuth.kt:29`; lần kiểm Chat `app/src/main/java/app/gmailassistant/CheckRunner.kt:185`; thông báo `app/src/main/java/app/gmailassistant/Notifier.kt:97`; nút Cấp quyền Chat `app/src/main/java/app/gmailassistant/MainActivity.kt:210` | `ChatFilterTest.kt` (SC3), `RunSummaryTest.kt` |
+| BR-10 báo IT chặn | mã lý do lỗi `app/src/main/java/app/gmailassistant/GmailApi.kt:21`, `app/src/main/java/app/gmailassistant/GmailApi.kt:113`; mã kết quả, ngừng tự kiểm, chú thích dấu * `app/src/main/java/app/gmailassistant/RunSummary.kt:71`, `app/src/main/java/app/gmailassistant/RunSummary.kt:102`, `app/src/main/java/app/gmailassistant/RunSummary.kt:111`; bỏ qua khi tự kiểm, báo, tự gỡ `app/src/main/java/app/gmailassistant/CheckRunner.kt:75`, `app/src/main/java/app/gmailassistant/CheckRunner.kt:158`, `app/src/main/java/app/gmailassistant/Notifier.kt:283`; cấp lại quyền `app/src/main/java/app/gmailassistant/MainActivity.kt:265`, `app/src/main/java/app/gmailassistant/MainActivity.kt:273`; câu lỗi khi thêm tài khoản `app/src/main/java/app/gmailassistant/AuthError.kt:21`; dấu * `app/src/main/java/app/gmailassistant/ui/Components.kt:119`, cảnh báo `app/src/main/java/app/gmailassistant/ui/OverviewTab.kt:58` | `AdminBlockTest.kt` (SC8, SC9) |
+| BR-5 nội dung thông báo | tên người gửi, đoạn trích `app/src/main/java/app/gmailassistant/MailText.kt:9`, `app/src/main/java/app/gmailassistant/MailText.kt:28`; đoạn trích lấy kèm request metadata `app/src/main/java/app/gmailassistant/GmailApi.kt:82`; dựng thông báo, gom theo tài khoản `app/src/main/java/app/gmailassistant/Notifier.kt:145`, `app/src/main/java/app/gmailassistant/Notifier.kt:193` | `MailTextTest.kt` |
 
 ## Câu hỏi mở
-- [ ] IT công ty có cho app cá nhân (chưa được Google xác minh) đọc Gmail/Chat của tài khoản công ty không.
+- [x] IT công ty có cho app cá nhân đọc Gmail/Chat của tài khoản công ty không: user chọn thử luôn (2026-12-09); bị chặn thì app báo và ngừng tự kiểm (BR-10).
 - [ ] Mức pin tiêu hao tối đa chấp nhận được mỗi ngày (quyết sau khi có số đo PoC).
