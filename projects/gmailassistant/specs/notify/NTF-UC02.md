@@ -68,7 +68,7 @@ Chưa build được ở máy dev: test và build chạy ở CI khi push.
 |---|---|---|
 | BR-1 tổng quan chỉ lần kiểm gần nhất | lưu tóm tắt `app/src/main/java/app/gmailassistant/CheckRunner.kt:87`, `app/src/main/java/app/gmailassistant/RunSummary.kt:15`; lời `app/src/main/java/app/gmailassistant/RunSummary.kt:68`; tab `app/src/main/java/app/gmailassistant/ui/OverviewTab.kt:31`; số đo ở `app/src/main/java/app/gmailassistant/ui/LogTab.kt:25` | `RunSummaryTest.kt` (SC1) |
 | BR-2 cảnh báo cần xử lý | `app/src/main/java/app/gmailassistant/ui/OverviewTab.kt:31` | — |
-| BR-3 lý do thêm tài khoản lỗi | `app/src/main/java/app/gmailassistant/AuthError.kt:13`, `app/src/main/java/app/gmailassistant/MainActivity.kt:209` | `AuthErrorTest.kt` (SC2) |
+| BR-3 lý do thêm tài khoản lỗi | `app/src/main/java/app/gmailassistant/AuthError.kt:14`, `app/src/main/java/app/gmailassistant/MainActivity.kt:209` | `AuthErrorTest.kt` (SC2) |
 | BR-4 tiện ích | `app/src/main/java/app/gmailassistant/StatusWidget.kt:40`, `app/src/main/java/app/gmailassistant/RunSummary.kt:93`, `app/src/main/java/app/gmailassistant/RunSummary.kt:101`; nút kiểm `app/src/main/java/app/gmailassistant/CheckReceiver.kt:28` | `RunSummaryTest.kt` (SC3) |
 | BR-5 cập nhật tiện ích, không tự đánh thức | `app/src/main/java/app/gmailassistant/CheckRunner.kt:116`, `app/src/main/res/xml/widget_status_info.xml:14` | — |
 | BR-6 bấm tay không vào số đo | `app/src/main/java/app/gmailassistant/RunLog.kt:72` | `RunLogTest.kt` (SC4) |
