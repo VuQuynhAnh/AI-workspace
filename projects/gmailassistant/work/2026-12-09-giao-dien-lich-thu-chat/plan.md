@@ -133,3 +133,9 @@ Link "Tải APK" trỏ sang repo công khai trong khi chưa đặt Secret `RELEA
 User: "không để trạng thái là ổn. mà là đã kết nối/ chưa kết nối". NTF-UC02 BR-1, SC1.
 
 - [x] Dòng Gmail và Chat của từng tài khoản (tab Tổng quan, tab Tài khoản): "Đã kết nối" / "Chưa kết nối", lỗi kèm lý do sau "·"; chưa kiểm lần nào là "Chưa kết nối". Test cập nhật.
+
+## Phần 9: bấm thông báo Chat mở Gmail (2026-12-09)
+User: "tất cả chat và gmail khi có thông báo, click vào sẽ mở ứng dụng email, chứ không mở ứng dụng chat. có thể thêm cài đặt." NTF-UC01 BR-6.
+
+- [x] Thông báo tin Chat (lẻ và tóm tắt) mặc định mở app Gmail; cài đặt "Bấm thông báo Chat thì mở: Gmail / Google Chat" ở tab Tài khoản (chỉ hiện khi có tài khoản công ty). Không có app đã chọn thì mở app còn lại.
+- [ ] Kiểm trên máy thật: bấm thông báo Chat mở Gmail, đổi cài đặt thì mở Google Chat.
