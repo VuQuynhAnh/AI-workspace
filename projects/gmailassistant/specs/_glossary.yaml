@@ -34,11 +34,15 @@
 
 - term: chế độ báo thức (PoC chế độ A)
   meaning: Mỗi lần kiểm do một báo thức chính xác đánh thức, kiểm xong đặt báo thức kế tiếp; không có dịch vụ thường trực.
-  ui_label: Báo thức
+  ui_label: Hẹn giờ từng lần
 
 - term: chế độ dịch vụ nền (PoC chế độ B)
   meaning: Trong giờ thông báo chạy dịch vụ nền có thông báo thường trực, giữ CPU thức và tự lặp lần kiểm; hết khung giờ thì dừng và hẹn báo thức cho khung kế tiếp.
-  ui_label: Dịch vụ nền
+  ui_label: Chạy liên tục trong giờ
+
+- term: chấm trạng thái tài khoản
+  meaning: Chấm màu trước mỗi tài khoản ở tab Tài khoản, gộp Gmail và Chat lấy bên xấu hơn; xanh lá đọc được bình thường, vàng cần cấp (lại) quyền, đỏ chưa kết nối (NTF-UC02/BR-9).
+  ui_label: Bình thường / Cần cấp quyền / Chưa kết nối
 
 - term: phòng Chat
   meaning: Space trong Google Chat — phòng nhóm, nhóm chat hoặc tin nhắn riêng.
