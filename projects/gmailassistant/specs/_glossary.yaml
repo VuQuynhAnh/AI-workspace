@@ -41,7 +41,7 @@
   ui_label: Ưu tiên thông báo chính xác
 
 - term: chấm trạng thái tài khoản
-  meaning: Chấm màu trước mỗi tài khoản ở tab Tài khoản, gộp Gmail và Chat lấy bên xấu hơn; xanh lá đọc được bình thường, vàng cần cấp (lại) quyền, đỏ chưa kết nối (NTF-UC02/BR-9).
+  meaning: Chấm màu trước mỗi tài khoản ở khối Tài khoản của tab Tổng quan, gộp Gmail và Chat lấy bên xấu hơn; xanh lá đọc được bình thường, vàng cần cấp (lại) quyền, đỏ chưa kết nối (NTF-UC02/BR-9).
   ui_label: Bình thường / Cần cấp quyền / Chưa kết nối
 
 - term: phòng Chat
