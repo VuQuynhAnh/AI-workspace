@@ -1,6 +1,6 @@
 # PersonalExtension — ARCHITECTURE: Gmail Assistant (chạy nền, thông báo)
 
-> Phần riêng của tiện ích Gmail, tách từ `ARCHITECTURE.md` khi file đó chạm ngân sách 15 KB. Đường dẫn tính từ gốc repo `repos/gmailassistant/`. Kiểm ở commit `36d1911` (nhánh `main`, 2026-12-10).
+> Phần riêng của tiện ích Gmail, tách từ `ARCHITECTURE.md` khi file đó chạm ngân sách 15 KB. Đường dẫn tính từ gốc repo `repos/gmailassistant/`. Kiểm ở commit `56ebfcd` (nhánh `main`, 2026-12-10).
 > Luật chung (R-*) và bẫy chung vẫn ở `ARCHITECTURE.md`.
 
 ## Luồng một lần kiểm
@@ -20,5 +20,5 @@ Logic thuần (giới hạn, giãn, ngưỡng, lý do bị dừng) ở `SyncRule
 4. **Mốc đồng bộ chỉ dời sau khi xử lý xong** (`plugins/gmail/src/main/java/com/personalextension/gmail/CheckRunner.kt:413`): đổi thứ tự là sót thư khi app bị giết giữa chừng. Thư vượt 20 bị mốc dời qua nên phải báo chung "Còn n thư mới khác" (`plugins/gmail/src/main/java/com/personalextension/gmail/CheckRunner.kt:406`).
 5. **Danh sách "đã báo" dùng chung giữa các tài khoản chạy song song:** `SeenIds` khoá mọi thao tác, `Prefs.saveSeen` khoá theo chính danh sách khi ghi (`plugins/gmail/src/main/java/com/personalextension/gmail/SeenIds.kt:18`, `plugins/gmail/src/main/java/com/personalextension/gmail/Prefs.kt:138`). Bỏ khoá là có thể báo trùng hoặc bản ghi cũ đè bản mới (BR-7). Trạng thái khác trong `Prefs` theo khoá riêng từng tài khoản nên không cần khoá.
 6. **Chỉ ghi "đã báo" khi đọc xong cả tài khoản** (`plugins/gmail/src/main/java/com/personalextension/gmail/CheckRunner.kt:402`, `plugins/gmail/src/main/java/com/personalextension/gmail/CheckRunner.kt:336`): ghi từng thư trong vòng đọc thì lỗi ở thư sau làm các thư trước bị ghi mà không phát, rồi lần lưu sau (của tài khoản khác hay cuối lần kiểm) làm chúng mất hẳn (BR-7).
-7. **Một báo thức chờ cho cả app** (cùng requestCode): báo thức vuốt-khỏi-đa-nhiệm 5 giây thay chỗ báo thức dự phòng, nên `CheckReceiver` thấy dịch vụ còn sống phải đặt lại dự phòng (`plugins/gmail/src/main/java/com/personalextension/gmail/CheckReceiver.kt:53`, `plugins/gmail/src/main/java/com/personalextension/gmail/DayService.kt:88`).
-8. **`Retry-After` và 403 giới hạn tần suất:** Google có lúc trả 403 lý do `rateLimitExceeded` thay vì 429; xử lý như 429, đừng coi là "IT chặn" (`plugins/gmail/src/main/java/com/personalextension/gmail/RunSummary.kt:89`).
+7. **Một báo thức chờ cho cả app** (cùng requestCode): báo thức vuốt-khỏi-đa-nhiệm 5 giây thay chỗ báo thức dự phòng, nên `CheckReceiver` thấy dịch vụ còn sống phải đặt lại dự phòng (`plugins/gmail/src/main/java/com/personalextension/gmail/CheckReceiver.kt:53`, `plugins/gmail/src/main/java/com/personalextension/gmail/DayService.kt:121`).
+8. **`Retry-After` và 403 giới hạn tần suất:** Google có lúc trả 403 lý do `rateLimitExceeded` thay vì 429; xử lý như 429, đừng coi là "IT chặn" (`plugins/gmail/src/main/java/com/personalextension/gmail/RunSummary.kt:93`).

@@ -1,6 +1,6 @@
 # Kiến trúc — Bảo mật (Personal Extension)
 
-> Phần bảo mật chống tấn công từ bên ngoài (app độc hại trên máy, nghe lén mạng, bản cập nhật giả), tách từ `ARCHITECTURE.md` vì ngân sách 15 KB. Không có khoá app với người dùng (user chốt 2026-12-10: chỉ chống hacker). Đường dẫn tính từ gốc repo `repos/gmailassistant/`. Kiểm ở commit `36d1911` (nhánh `main`, 2026-12-10).
+> Phần bảo mật chống tấn công từ bên ngoài (app độc hại trên máy, nghe lén mạng, bản cập nhật giả), tách từ `ARCHITECTURE.md` vì ngân sách 15 KB. Không có khoá app với người dùng (user chốt 2026-12-10: chỉ chống hacker). Đường dẫn tính từ gốc repo `repos/gmailassistant/`. Kiểm ở commit `56ebfcd` (nhánh `main`, 2026-12-10).
 
 ## Luật
 
