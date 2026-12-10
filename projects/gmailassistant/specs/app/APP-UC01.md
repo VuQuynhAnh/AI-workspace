@@ -1,6 +1,6 @@
 # APP-UC01 — Cập nhật app lên bản mới nhất ngay trong app
 
-> Trạng thái: implemented (CI xanh, chưa thử cập nhật trên máy) · Việc: 2026-12-09-giao-dien-va-cap-quyen, 2026-12-09-pex-sieu-app · Cập nhật: 2026-12-09 · Kiểm ở commit `18ee9cc` (nhánh `main`, 2026-12-09)
+> Trạng thái: implemented (CI xanh, chưa thử cập nhật trên máy) · Việc: 2026-12-09-giao-dien-va-cap-quyen, 2026-12-09-pex-sieu-app, 2026-12-10-bao-mat-chong-tan-cong (BR-6, SC4) · Cập nhật: 2026-12-10 · Kiểm ở commit `d6f3639` (nhánh `main`, 2026-12-10)
 
 ## Mục tiêu
 Chủ máy cập nhật Personal Extension (cả app chủ lẫn mọi tiện ích, vì cùng một APK) lên bản CI vừa phát hành bằng một nút trong app. Không phải mở GitHub, tải APK rồi tìm file để cài.
@@ -26,6 +26,10 @@ Chủ máy cập nhật Personal Extension (cả app chủ lẫn mọi tiện í
   - mất mạng;
   - bản phát hành không có APK;
   - máy chặn cài, khác khoá ký, đã huỷ.
+- BR-6: Tải xong, **kiểm tệp trước khi cài**, sai một điều thì xoá tệp, không cài, báo lý do (2026-12-10, chống bản cập nhật giả hoặc bị tráo trên đường tải):
+  - kích thước khớp bản phát hành; mã băm SHA-256 khớp mã GitHub ghi cho tệp (GitHub không ghi thì bỏ qua);
+  - đúng package `com.personalextension.app`, số bản lớn hơn bản đang cài (không cài lại bản cũ có lỗ hổng);
+  - cùng chứng chỉ ký với bản đang cài; máy không đọc được chứng chỉ của tệp thì không chặn, Android vẫn tự từ chối bản khác khoá ký.
 
 ## Scenario
 ```gherkin
@@ -43,6 +47,13 @@ Scenario: APP-UC01-SC3 Chưa có bản phát hành công khai
   Given repo PersonalExtension chưa có bản phát hành nào
   When bấm Kiểm tra bản mới
   Then app báo thường "Chưa có bản mới", không hiện lỗi đỏ
+
+Scenario: APP-UC01-SC4 Tệp cập nhật bị tráo
+  Given có bản mới pex-v13, bản đang cài pex-v12
+  When tệp tải về sai mã băm GitHub ghi, hoặc khác package, hoặc số bản không lớn hơn 12, hoặc khác khoá ký
+  Then app xoá tệp, không mở trình cài đặt và báo lý do
+  When tệp tải về đúng mọi điều trên
+  Then app giao tệp cho trình cài đặt như bình thường
 ```
 
 ## Cài đặt
@@ -50,11 +61,12 @@ Chưa build được ở máy dev: test và build chạy ở CI khi push.
 
 | Quy tắc | Code | Test |
 |---|---|---|
-| BR-1 không token, repo công khai | `app/src/main/java/com/personalextension/app/update/Updater.kt:22`, `app/src/main/java/com/personalextension/app/update/Updater.kt:56`; CI phát hành `.github/workflows/android.yml:82` | — |
+| BR-1 không token, repo công khai | `app/src/main/java/com/personalextension/app/update/Updater.kt:25`, `app/src/main/java/com/personalextension/app/update/Updater.kt:70`; CI phát hành `.github/workflows/android.yml:82` | — |
 | BR-2 so phiên bản | `app/src/main/java/com/personalextension/app/update/UpdateVersion.kt:13`, `app/src/main/java/com/personalextension/app/MainActivity.kt:127`; tự hỏi khi mở `app/src/main/java/com/personalextension/app/MainActivity.kt:119`; nút ở tab Cài đặt `app/src/main/java/com/personalextension/app/ui/PexScreen.kt:207` | `UpdateVersionTest.kt` (SC1, SC2) |
-| BR-3 tải và cài | `app/src/main/java/com/personalextension/app/update/Updater.kt:84`, `app/src/main/java/com/personalextension/app/update/Updater.kt:115`, `app/src/main/java/com/personalextension/app/MainActivity.kt:149` | — |
+| BR-3 tải và cài | `app/src/main/java/com/personalextension/app/update/Updater.kt:104`, `app/src/main/java/com/personalextension/app/update/Updater.kt:179`, `app/src/main/java/com/personalextension/app/MainActivity.kt:149` | — |
 | BR-4 quyền cài, xác nhận | `app/src/main/java/com/personalextension/app/MainActivity.kt:149`, `app/src/main/java/com/personalextension/app/update/InstallReceiver.kt:11`, `app/src/main/AndroidManifest.xml:8` | — |
 | BR-5 câu lỗi | 404 lúc kiểm báo thường `app/src/main/java/com/personalextension/app/MainActivity.kt:127`, chữ thường không tô đỏ `app/src/main/java/com/personalextension/app/ui/PexScreen.kt:207`; câu lỗi `app/src/main/java/com/personalextension/app/update/UpdateVersion.kt:16`, `app/src/main/java/com/personalextension/app/update/InstallReceiver.kt:11` | `UpdateVersionTest.kt` (câu lỗi); SC3 kiểm trên máy |
+| BR-6 kiểm tệp trước khi cài | quy tắc `app/src/main/java/com/personalextension/app/update/UpdateVersion.kt:39`, mã băm GitHub `app/src/main/java/com/personalextension/app/update/UpdateVersion.kt:60`, `app/src/main/java/com/personalextension/app/update/Updater.kt:85`; đọc tệp và bản đang cài `app/src/main/java/com/personalextension/app/update/Updater.kt:142`, chặn `app/src/main/java/com/personalextension/app/update/Updater.kt:133`; báo lỗi `app/src/main/java/com/personalextension/app/MainActivity.kt:166` | `UpdateVersionTest.kt` (SC4) |
 
 ## Câu hỏi mở
 - [ ] ColorOS bản Trung Quốc có chặn cài từ app (không phải trình quản lý file) không: chỉ biết khi thử trên máy.

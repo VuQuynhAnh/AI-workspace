@@ -1,6 +1,6 @@
 # PLG-UC01 — Màn Tiện ích: mở và bật/tắt từng tiện ích
 
-> Trạng thái: implemented (CI xanh, chưa thử trên máy) · Việc: 2026-12-09-pex-sieu-app · Cập nhật: 2026-12-09 · Kiểm ở commit `4034520` (nhánh `main`, 2026-12-09)
+> Trạng thái: implemented (CI xanh, chưa thử trên máy) · Việc: 2026-12-09-pex-sieu-app · Cập nhật: 2026-12-09 · Kiểm ở commit `d6f3639` (nhánh `main`, 2026-12-10)
 
 ## Mục tiêu
 Một app Personal Extension (PEX) gom các tiện ích cá nhân (Gmail Assistant, Lịch âm, Khoanh tìm, sau này thêm nữa) vào một APK, một icon. Chủ máy mở tiện ích từ một màn chung và tắt hẳn tiện ích không dùng mà không phải gỡ app (user chốt 2026-12-09).

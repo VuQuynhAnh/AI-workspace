@@ -1,6 +1,6 @@
 # PersonalExtension — ARCHITECTURE
 
-> Đường dẫn tính từ gốc repo `repos/gmailassistant/` (remote `VuQuynhAnh/PersonalExtension`). Kiểm ở commit `affbe67` (nhánh `main`, 2026-12-10).
+> Đường dẫn tính từ gốc repo `repos/gmailassistant/` (remote `VuQuynhAnh/PersonalExtension`). Kiểm ở commit `d6f3639` (nhánh `main`, 2026-12-10).
 > Chỉ ghi điều KHÔNG suy ra được nhanh từ code. Mỗi khẳng định có `file:line` thật.
 
 ## 1. Tổng quan
@@ -21,8 +21,8 @@ Danh sách tiện ích khai ở một chỗ: `app/src/main/java/com/personalexte
 | Kho (SharedPreferences) | Của ai |
 |---|---|
 | `pex_plugins` | trạng thái bật/tắt tiện ích (`core/api/src/main/java/com/personalextension/core/PluginSwitch.kt:10`) |
-| `pex_app` | app chủ: lần kiểm bản mới gần nhất (`app/src/main/java/com/personalextension/app/MainActivity.kt:181`) |
-| `gmail` | Gmail Assistant (`plugins/gmail/src/main/java/com/personalextension/gmail/Prefs.kt:11`) |
+| `pex_app` | app chủ: lần kiểm bản mới gần nhất (`app/src/main/java/com/personalextension/app/MainActivity.kt:183`) |
+| `gmail` | Gmail Assistant (`plugins/gmail/src/main/java/com/personalextension/gmail/Prefs.kt:149`) |
 | `lunar`, `lunar_widget` | Lịch âm: sáng/tối, cỡ ô ngày `day_tile_dp` (`plugins/lunarcalendar/src/main/java/com/personalextension/lunarcalendar/DayWidgetProvider.kt:42`); tháng đang xem của từng widget |
 | `circlesearch` | Khoanh tìm: bật và cài thanh kích hoạt `zone_*`; khoá bản đầu `zone_right`, `zone_center` chuyển sang dạng mới lúc đọc (`plugins/circlesearch/src/main/java/com/personalextension/circlesearch/CircleSettings.kt:15`) |
 
@@ -57,6 +57,7 @@ Ngoài SharedPreferences: app bị đóng vì lỗi thì stack trace nằm ở `
 | R-UI-01 | Lịch âm: vùng bấm ≥ 48dp; màu chỉ lấy từ `AppColors` (`plugins/lunarcalendar/src/main/java/com/personalextension/lunarcalendar/AppColors.kt:20`, hai bộ sáng/tối cùng tên); widget có bảng riêng cùng tông (`plugins/lunarcalendar/src/main/java/com/personalextension/lunarcalendar/MonthWidgetProvider.kt:86`, ô ngày `plugins/lunarcalendar/src/main/java/com/personalextension/lunarcalendar/DayWidgetProvider.kt:63`): đổi bộ màu thì sửa cả ba. |
 | R-STATE-01 | Màn lịch lưu tab, ngày chọn, tháng xem, chữ đang gõ trong `onSaveInstanceState` (`plugins/lunarcalendar/src/main/java/com/personalextension/lunarcalendar/MainActivity.kt:111`): xoay màn hình hay đổi sáng/tối là Android dựng lại activity. |
 | R-UPD-01 | Chỉ app chủ cập nhật app (APP-UC01). versionCode = số lần build CI (`app/build.gradle.kts:24`), khớp đuôi tag `pex-v<n>`. |
+| R-SEC-* | Bảo mật: `ARCHITECTURE-SECURITY.md`. |
 
 ## 4. Bẫy âm thầm
 
@@ -67,7 +68,7 @@ Ngoài SharedPreferences: app bị đóng vì lỗi thì stack trace nằm ở `
 5. **Widget sang ngày** bằng `AlarmManager.setWindow` lúc 0 giờ (`plugins/lunarcalendar/src/main/java/com/personalextension/lunarcalendar/MonthWidgetProvider.kt:216`), dùng chung cho lịch tháng và ô ngày; chỉ huỷ khi không còn widget nào của cả hai loại (`plugins/lunarcalendar/src/main/java/com/personalextension/lunarcalendar/MonthWidgetProvider.kt:204`). `DATE_CHANGED` có thể không tới.
 6. **Android 15 vẽ tràn dưới thanh trạng thái:** màn lịch đặt `fitsSystemWindows` (`plugins/lunarcalendar/src/main/java/com/personalextension/lunarcalendar/MainActivity.kt:226`). Lưới lịch chặn cử chỉ khi thấy vuốt ngang rõ ràng (`plugins/lunarcalendar/src/main/java/com/personalextension/lunarcalendar/MainActivity.kt:761`).
 7. **Compose:** mỗi tab đọc `a.tick` rồi tính mọi giá trị từ Prefs trước các lambda nội dung; lambda chỉ bắt `MainActivity` bị bỏ qua khi vẽ lại nên đọc Prefs bên trong ra dữ liệu cũ.
-8. **Máy dev không biên dịch được:** lỗi Kotlin/manifest/tài nguyên chỉ lộ ở CI. Kotlin `/` trên `Int` cắt về 0: thuật toán lịch dùng `floor`, `floorDiv`/`mod`. Tên test trong backtick không được chứa `:` `.` `;` `/` `<` `>` `[` `]` (JVM cấm, hỏng ở `compileReleaseUnitTestKotlin`).
+8. **Máy dev không biên dịch được:** lỗi Kotlin/manifest/tài nguyên chỉ lộ ở CI. Kotlin `/` trên `Int` cắt về 0: thuật toán lịch dùng `floor`, `floorDiv`/`mod`. Tên test (backtick) không chứa `:` `.` `;` `/` `<` `>` `[` `]` (JVM cấm).
 9. **Màn lịch có task riêng** (`plugins/lunarcalendar/src/main/AndroidManifest.xml:17`): mở từ widget không nhảy vào màn Personal Extension đang mở.
 10. **Thứ tự FGS mediaProjection** (Android 14+): chỉ được `startForeground` loại `mediaProjection` **sau** khi người dùng đồng ý, và phải gọi nó **trước** `getMediaProjection`; `registerCallback` phải trước `createVirtualDisplay`, sai là `SecurityException` (`plugins/circlesearch/src/main/java/com/personalextension/circlesearch/CaptureService.kt:37`, `plugins/circlesearch/src/main/java/com/personalextension/circlesearch/CaptureService.kt:73`). Token đồng ý dùng một lần.
 11. **`startForegroundService` là hứa chạy nổi:** dịch vụ dừng trước khi `startForeground` thành công là Android đóng cả app. Thanh kích hoạt gọi `startForeground` trước mọi lối ra (`plugins/circlesearch/src/main/java/com/personalextension/circlesearch/TriggerZoneService.kt:42`). Dịch vụ chụp có thể bị từ chối chạy nổi loại `mediaProjection` nên khởi động bằng `startService` từ màn xin quyền còn ở tiền cảnh (`plugins/circlesearch/src/main/java/com/personalextension/circlesearch/CaptureService.kt:221`); đừng đổi lại `startForegroundService`.
