@@ -1,6 +1,6 @@
 # APP-UC01 — Cập nhật app lên bản mới nhất ngay trong app
 
-> Trạng thái: implemented (CI xanh, chưa thử cập nhật trên máy) · Việc: 2026-12-09-giao-dien-va-cap-quyen, 2026-12-09-pex-sieu-app, 2026-12-10-bao-mat-chong-tan-cong (BR-6, SC4) · Cập nhật: 2026-12-10 · Kiểm ở commit `56ebfcd` (nhánh `main`, 2026-12-10)
+> Trạng thái: implemented (CI xanh, chưa thử cập nhật trên máy) · Việc: 2026-12-09-giao-dien-va-cap-quyen, 2026-12-09-pex-sieu-app, 2026-12-10-bao-mat-chong-tan-cong (BR-6, SC4) · Cập nhật: 2026-12-10 · Kiểm ở commit `27ae4ef` (nhánh `main`, 2026-12-10)
 
 ## Mục tiêu
 Chủ máy cập nhật Personal Extension (cả app chủ lẫn mọi tiện ích, vì cùng một APK) lên bản CI vừa phát hành bằng một nút trong app. Không phải mở GitHub, tải APK rồi tìm file để cài.
