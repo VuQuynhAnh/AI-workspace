@@ -1,6 +1,6 @@
 # APP-UC02 — Ghi lỗi gần nhất để chép gửi người sửa
 
-> Trạng thái: implemented (đã dùng trên Find X5 Pro: chép được lỗi làm app đóng ở bản 0.2.24) · Việc: 2026-12-09-khoanh-tim-vung-tuy-chinh, 2026-12-10-bao-mat-chong-tan-cong (BR-3, SC3) · Cập nhật: 2026-12-10 · Kiểm ở commit `27ae4ef` (nhánh `main`, 2026-12-10)
+> Trạng thái: implemented (đã dùng trên Find X5 Pro: chép được lỗi làm app đóng ở bản 0.2.24) · Việc: 2026-12-09-khoanh-tim-vung-tuy-chinh, 2026-12-10-bao-mat-chong-tan-cong (BR-3, SC3) · Cập nhật: 2026-12-10 · Kiểm ở commit `9e1917a` (nhánh `main`, 2026-12-10)
 
 ## Mục tiêu
 Khi app bị Android đóng vì lỗi ("Personal Extension tiếp tục dừng"), chủ máy chép được vị trí lỗi gửi người sửa. Máy dev không cắm được điện thoại để đọc log, nên không có cách nào khác biết app hỏng ở đâu (user đồng ý 2026-12-09).
@@ -37,7 +37,7 @@ Scenario: APP-UC02-SC3 Lời lỗi có email hoặc token
 | Quy tắc | Code | Test |
 |---|---|---|
 | BR-1 ghi lỗi | `app/src/main/java/com/personalextension/app/CrashLog.kt:18`, `app/src/main/java/com/personalextension/app/CrashLog.kt:47`, gắn lúc khởi động `app/src/main/java/com/personalextension/app/PexApp.kt:10` | `CrashLogTest.kt` (SC1 dòng đầu, SC2) |
-| BR-2 thẻ Lỗi gần nhất | `app/src/main/java/com/personalextension/app/ui/PexScreen.kt:172`, `app/src/main/java/com/personalextension/app/ui/PexScreen.kt:186`, `app/src/main/java/com/personalextension/app/MainActivity.kt:78`, `app/src/main/java/com/personalextension/app/MainActivity.kt:80` | (thử trên máy thật) |
+| BR-2 thẻ Lỗi gần nhất | `app/src/main/java/com/personalextension/app/ui/PexScreen.kt:171`, `app/src/main/java/com/personalextension/app/ui/PexScreen.kt:185`, `app/src/main/java/com/personalextension/app/MainActivity.kt:79`, `app/src/main/java/com/personalextension/app/MainActivity.kt:81` | (thử trên máy thật) |
 | BR-3 không gửi đi | `app/src/main/java/com/personalextension/app/CrashLog.kt:52` (chỉ đọc file riêng của app); che email, token `app/src/main/java/com/personalextension/app/CrashLog.kt:44` | `CrashLogTest.kt` (SC3) |
 
 ## Câu hỏi mở

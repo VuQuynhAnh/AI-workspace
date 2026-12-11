@@ -1,6 +1,6 @@
 # Kiến trúc — Bảo mật (Personal Extension)
 
-> Phần bảo mật chống tấn công từ bên ngoài (app độc hại trên máy, nghe lén mạng, bản cập nhật giả), tách từ `ARCHITECTURE.md` vì ngân sách 15 KB. Không có khoá app với người dùng (user chốt 2026-12-10: chỉ chống hacker). Đường dẫn tính từ gốc repo `repos/gmailassistant/`. Kiểm ở commit `27ae4ef` (nhánh `main`, 2026-12-10).
+> Phần bảo mật chống tấn công từ bên ngoài (app độc hại trên máy, nghe lén mạng, bản cập nhật giả), tách từ `ARCHITECTURE.md` vì ngân sách 15 KB. Không có khoá app với người dùng (user chốt 2026-12-10: chỉ chống hacker). Đường dẫn tính từ gốc repo `repos/gmailassistant/`. Kiểm ở commit `9e1917a` (nhánh `main`, 2026-12-10).
 
 ## Luật
 
@@ -14,7 +14,7 @@
 
 - Lộ ra ngoài chỉ có: màn chính (launcher), widget Gmail (launcher cần gửi `APPWIDGET_UPDATE`; nhận vào chỉ vẽ lại), ô Cài đặt nhanh (cần quyền hệ thống `BIND_QUICK_SETTINGS_TILE`). Mọi receiver, service, provider khác `exported="false"`.
 - FileProvider của Khoanh tìm chỉ mở `cache/capture/`, cấp quyền đọc tạm từng lần (`plugins/circlesearch/src/main/res/xml/circle_file_paths.xml`).
-- Tệp cập nhật nằm trong bộ nhớ đệm riêng của app (app khác không tráo được), kiểm package, số bản, khoá ký, kích thước, mã băm trước khi cài (`app/src/main/java/com/personalextension/app/update/Updater.kt:142`).
+- Tệp cập nhật nằm trong bộ nhớ đệm riêng của app (app khác không tráo được), kiểm package, số bản, khoá ký, kích thước, mã băm trước khi cài (`app/src/main/java/com/personalextension/app/update/Updater.kt:169`).
 
 ## Chưa làm, có lý do
 
