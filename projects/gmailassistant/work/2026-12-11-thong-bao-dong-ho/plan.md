@@ -49,3 +49,12 @@
 - Lớp 1: điện thoại kêu nhiều lần khi về một lô thư (sau giờ nghỉ dồn thư, kết thúc mất mạng). Giảm nhờ cooldown của Android 15; nếu vẫn phiền thì cân nhắc kêu tối đa vài thư rồi im.
 - Lớp 2 có thể **không làm được với Band 10** (cần app trên đồng hồ). Cần tài khoản Huawei Developer, chờ duyệt quyền; chỉ thử được trên máy thật, CI chỉ build.
 - Không biên dịch được trên máy dev: lỗi chỉ lộ ở CI.
+
+## Vòng 2: tìm thành phần làm Band 10 bỏ thông báo (2026-12-11)
+
+Kết quả thử trên máy với bản 0.2.42: Band 10 chỉ nhận kiểu 4/4 (tối giản). Kiểu 3/4 chỉ hơn kiểu 4/4 ở 5 thành phần: màu (`setColor`), ảnh lớn (`setLargeIcon`, chữ cái đầu), dòng phụ (`setSubText`), kiểu chữ dài (`BigTextStyle`), loại thư (`CATEGORY_EMAIL`). Một trong số đó (hoặc vài cái cùng lúc) làm Huawei Health bỏ thông báo. Thông báo thật còn thêm nhóm và ẩn trên màn khoá, nên cũng phải kiểm hai thứ này riêng.
+
+- [x] `Notifier.watchTest`: đổi sang dò từng thành phần. Kiểu 1 là kiểu tối giản (đối chứng). Mỗi kiểu sau là kiểu tối giản cộng đúng một thành phần: màu, ảnh lớn, dòng phụ, kiểu chữ dài, loại thư, nhóm, ẩn trên màn khoá (8 kiểu, mất khoảng 50 giây).
+- [x] Spec NTF-UC02 BR-7, SC12; README; `file:line`. Push để CI build.
+- [ ] Thử trên máy: ghi kiểu nào không tới Band 10, từ đó biết thành phần bị lọc.
+- [ ] Vòng 3: bỏ hoặc thay thành phần đó trong thông báo thư, tin Chat và tóm tắt. Giữ nguyên những thành phần đồng hồ nhận được.
