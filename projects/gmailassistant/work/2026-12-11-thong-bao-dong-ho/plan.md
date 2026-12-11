@@ -56,5 +56,12 @@ Kết quả thử trên máy với bản 0.2.42: Band 10 chỉ nhận kiểu 4/4
 
 - [x] `Notifier.watchTest`: đổi sang dò từng thành phần. Kiểu 1 là kiểu tối giản (đối chứng). Mỗi kiểu sau là kiểu tối giản cộng đúng một thành phần: màu, ảnh lớn, dòng phụ, kiểu chữ dài, loại thư, nhóm, ẩn trên màn khoá (8 kiểu, mất khoảng 50 giây).
 - [x] Spec NTF-UC02 BR-7, SC12; README; `file:line`. Push để CI build.
-- [ ] Thử trên máy: ghi kiểu nào không tới Band 10, từ đó biết thành phần bị lọc.
+- [x] Thử trên máy (0.2.43): Band 10 nhận cả 8 kiểu, không thành phần nào bị lọc khi đứng riêng. Lần thử trước (0.2.42) chỉ kiểu 4/4 tới: có thể do tổ hợp nhiều thành phần, hoặc do lúc đó màn hình chưa khoá kịp (kiểu 1–3 tới ở giây 8–20, kiểu 4 ở giây 26).
 - [ ] Vòng 3: bỏ hoặc thay thành phần đó trong thông báo thư, tin Chat và tóm tắt. Giữ nguyên những thành phần đồng hồ nhận được.
+
+## Vòng 3: thử cộng dồn (2026-12-11)
+
+User xác nhận lần thử đầu đã khoá màn hình. Nghi vấn còn lại: Huawei Health bỏ thông báo khi gộp nhiều thành phần.
+
+- [x] `Notifier.watchTest`: 8 kiểu cộng dồn: tối giản, + màu, + ảnh lớn, + dòng phụ, + chữ mở rộng, + loại email và giờ, + ẩn màn khoá, + nhóm và nút (giống thư thật). Spec NTF-UC02 BR-7, SC12; ARCHITECTURE-GMAIL bẫy 11.
+- [ ] Thử trên máy: kiểu đầu tiên không tới Band 10 chỉ ra thành phần cần bỏ hoặc thay trong thông báo thư, tin Chat. Cả 8 đều tới thì xét lại cách thử lần đầu và hỏi thư thật có tới không.
