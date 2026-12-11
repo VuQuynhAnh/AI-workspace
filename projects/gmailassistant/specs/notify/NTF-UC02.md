@@ -34,7 +34,7 @@ Chủ máy liếc nhanh biết app còn đang theo dõi không, đang trong hay 
   Bấm nút làm mới thì kiểm ngay; bấm chỗ khác thì mở app.
 - BR-5: Tiện ích tự cập nhật sau mỗi lần kiểm, khi bật/tắt theo dõi và khi đổi giờ thông báo. Nó không tự đánh thức máy để cập nhật.
 - BR-6: Nhật ký đo vẫn ghi mỗi lần kiểm (số đếm, thời điểm, mã lỗi, nguồn kích hoạt) để phân tích khả năng chạy nền, nhưng không có tab riêng: chỉ có nút Xuất CSV và Xoá ở tab Thiết lập. Lần do người dùng bấm (trong app hay trên tiện ích) được ghi nguồn kích hoạt để loại khỏi phân tích chu kỳ. Nhật ký tự xoá bản ghi quá 7 ngày, dọn tối đa một lần mỗi ngày.
-- BR-7: Có nút gửi thông báo thử, để kiểm cách hiển thị và quyền thông báo mà không cần thư thật. Mỗi lần bấm là một thông báo mới, không ghi đè lần trước (ghi đè chỉ là cập nhật, đồng hồ có thể không nhận lại). Nút **Thử cho đồng hồ** (tab Thiết lập và bước thông báo ở tab Hướng dẫn, 2026-12-11): chờ 8 giây để người dùng khoá màn hình rồi phát lần lượt 8 kiểu, cách nhau 6 giây, tiêu đề ghi số kiểu. Kiểu 1 tối giản (chỉ tiêu đề, nội dung, hiện trên màn khoá); các kiểu sau cộng dồn, mỗi kiểu giữ mọi thành phần của kiểu trước và thêm một: 2 màu, 3 ảnh lớn, 4 dòng phụ, 5 chữ mở rộng, 6 loại email và giờ, 7 ẩn nội dung trên màn khoá, 8 nhóm và nút (giống thư thật). Kiểu đầu tiên không tới đồng hồ chỉ ra thành phần làm app đồng hồ bỏ thông báo (2026-12-11: từng thành phần đứng riêng đều tới Band 10).
+- BR-7: Có nút gửi thông báo thử, để kiểm cách hiển thị và quyền thông báo mà không cần thư thật. Mỗi lần bấm là một thông báo mới, không ghi đè lần trước (ghi đè chỉ là cập nhật, đồng hồ có thể không nhận lại). Nút **Thử cho đồng hồ** (tab Thiết lập và bước thông báo ở tab Hướng dẫn, 2026-12-11): chờ 8 giây để người dùng khoá màn hình rồi phát lần lượt 8 kiểu, cách nhau 6 giây, tiêu đề ghi số kiểu. Kiểu 1 tối giản (chỉ tiêu đề, nội dung, hiện trên màn khoá); các kiểu sau cộng dồn, mỗi kiểu giữ mọi thành phần của kiểu trước và thêm một: 2 màu, 3 ảnh lớn, 4 dòng phụ, 5 chữ mở rộng, 6 loại email và giờ, 7 ẩn nội dung trên màn khoá, 8 nhóm và nút (giống thư thật). Kiểu đầu tiên không tới đồng hồ chỉ ra thành phần làm app đồng hồ bỏ thông báo. Thông báo thử hẹn giờ trong tiến trình app: vuốt app khỏi đa nhiệm thì không phát. Kết quả trên Band 10 (2026-12-11): về màn hình chính rồi khoá máy thì cả 8 kiểu cộng dồn đều tới, tức thông báo thư thật sang được đồng hồ.
 - BR-8: Tab Hướng dẫn chỉ có các bước quan trọng, theo thứ tự:
   - Google Cloud: các nút mở thẳng trang bật Gmail API, tạo màn đồng ý, thêm Test users, tạo client Android (giá trị package/SHA-1 xem README);
   - thêm tài khoản; cấp quyền (thông báo, báo thức chính xác, bỏ tối ưu pin) gộp một bước;
@@ -134,7 +134,7 @@ Scenario: NTF-UC02-SC11 Cảnh báo kênh im lặng
 
 Scenario: NTF-UC02-SC12 Thử cho đồng hồ
   Given đã cho phép thông báo
-  When bấm "Thử cho đồng hồ" rồi khoá màn hình
+  When bấm "Thử cho đồng hồ", về màn hình chính rồi khoá máy
   Then sau khoảng 8 giây có lần lượt 8 thông báo "Thử đồng hồ 1/8 · tối giản" tới "8/8 · + nhóm, nút", cách nhau 6 giây
   And kiểu 1 chỉ có tiêu đề, nội dung; mỗi kiểu sau giữ mọi thành phần của kiểu trước và thêm một
   And bấm Gửi thử hai lần thì có hai thông báo thử riêng

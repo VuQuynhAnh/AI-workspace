@@ -65,3 +65,6 @@ User xác nhận lần thử đầu đã khoá màn hình. Nghi vấn còn lại
 
 - [x] `Notifier.watchTest`: 8 kiểu cộng dồn: tối giản, + màu, + ảnh lớn, + dòng phụ, + chữ mở rộng, + loại email và giờ, + ẩn màn khoá, + nhóm và nút (giống thư thật). Spec NTF-UC02 BR-7, SC12; ARCHITECTURE-GMAIL bẫy 11.
 - [ ] Thử trên máy: kiểu đầu tiên không tới Band 10 chỉ ra thành phần cần bỏ hoặc thay trong thông báo thư, tin Chat. Cả 8 đều tới thì xét lại cách thử lần đầu và hỏi thư thật có tới không.
+- [x] Kết quả (0.2.44): về màn hình chính rồi khoá máy thì Band 10 nhận cả 8 kiểu, kể cả kiểu 8 giống thư thật → cách dựng thông báo không có lỗi, không cần sửa. Vuốt app khỏi đa nhiệm thì không có thông báo thử nào: hẹn giờ thử nằm trong tiến trình app, ColorOS tắt tiến trình.
+- [x] Hướng dẫn thử: "về màn hình chính rồi khoá máy, đừng vuốt app khỏi đa nhiệm" (thông báo nhỏ, tab Hướng dẫn, README, spec BR-7, SC12, bẫy 11).
+- [ ] Thử trên máy: vuốt app khỏi đa nhiệm rồi tự gửi một thư, xem điện thoại có báo không (lịch kiểm có sống sau khi vuốt không). Không báo thì khoá thẻ đa nhiệm là bắt buộc (đã có ở bước 4 tab Hướng dẫn).
