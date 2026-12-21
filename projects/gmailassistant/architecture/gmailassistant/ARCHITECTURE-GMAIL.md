@@ -1,6 +1,6 @@
 # PersonalExtension — ARCHITECTURE: Gmail Assistant (chạy nền, thông báo)
 
-> Phần riêng của tiện ích Gmail, tách từ `ARCHITECTURE.md` khi file đó chạm ngân sách 15 KB. Đường dẫn tính từ gốc repo `repos/gmailassistant/`. Kiểm ở commit `85fdd00` (nhánh `main`, 2026-12-21).
+> Phần riêng của tiện ích Gmail, tách từ `ARCHITECTURE.md` khi file đó chạm ngân sách 15 KB. Đường dẫn tính từ gốc repo `repos/gmailassistant/`. Kiểm ở commit `26732b9` (nhánh `main`, 2026-12-21).
 > Luật chung (R-*) và bẫy chung vẫn ở `ARCHITECTURE.md`.
 
 ## Luồng một lần kiểm
