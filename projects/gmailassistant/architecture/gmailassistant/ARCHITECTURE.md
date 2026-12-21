@@ -1,6 +1,6 @@
 # PersonalExtension — ARCHITECTURE
 
-> Đường dẫn tính từ gốc repo `repos/gmailassistant/` (remote `VuQuynhAnh/PersonalExtension`). Kiểm ở commit `bc006ab` (nhánh `main`, 2026-12-21).
+> Đường dẫn tính từ gốc repo `repos/gmailassistant/` (remote `VuQuynhAnh/PersonalExtension`). Kiểm ở commit `8c9cea7` (nhánh `main`, 2026-12-21).
 > Chỉ ghi điều KHÔNG suy ra được nhanh từ code. Mỗi khẳng định có `file:line` thật.
 
 ## 1. Tổng quan
@@ -25,7 +25,7 @@ Danh sách tiện ích khai ở một chỗ: `app/src/main/java/com/personalexte
 | `pex_app` | app chủ: lần kiểm bản mới gần nhất (`app/src/main/java/com/personalextension/app/MainActivity.kt:188`) |
 | `gmail` | Gmail Assistant (`plugins/gmail/src/main/java/com/personalextension/gmail/Prefs.kt:149`) |
 | `lunar`, `lunar_widget` | Lịch âm: sáng/tối, cỡ ô ngày `day_tile_dp` (`plugins/lunarcalendar/src/main/java/com/personalextension/lunarcalendar/DayWidgetProvider.kt:42`); tháng đang xem của từng widget |
-| `navrelay` | Chỉ đường lên đồng hồ: bật chuyển, mũi tên, mốc báo (`plugins/navrelay/src/main/java/com/personalextension/navrelay/NavSettings.kt:6`); chỉ dẫn gần nhất chỉ trong bộ nhớ |
+| `navrelay` | Chỉ đường lên đồng hồ: bật chuyển, kiểu mũi tên, kiểu thanh tiến độ, mốc báo (`plugins/navrelay/src/main/java/com/personalextension/navrelay/NavSettings.kt:6`); chỉ dẫn gần nhất chỉ trong bộ nhớ |
 | `circlesearch` | Khoanh tìm: bật và cài thanh kích hoạt `zone_*`; khoá bản đầu `zone_right`, `zone_center` chuyển sang dạng mới lúc đọc (`plugins/circlesearch/src/main/java/com/personalextension/circlesearch/CircleSettings.kt:15`) |
 
 Ngoài SharedPreferences: app bị đóng vì lỗi thì stack trace nằm ở `filesDir/last-crash.txt`, chỉ hiện trong thẻ Lỗi gần nhất (`app/src/main/java/com/personalextension/app/CrashLog.kt:18`).
@@ -66,7 +66,7 @@ Ngoài SharedPreferences: app bị đóng vì lỗi thì stack trace nằm ở `
 9. **Màn lịch có task riêng** (`plugins/lunarcalendar/src/main/AndroidManifest.xml:17`): mở từ widget không nhảy vào màn Personal Extension đang mở.
 10. **Khoanh tìm** (thứ tự FGS chụp màn hình, `startForegroundService`, `ImageReader`, mở activity từ nền, cửa sổ nổi, ColorOS, nén ảnh gửi đi): xem `ARCHITECTURE-SEARCH.md`.
 11. **Gmail Assistant** (mở thẳng một thư, Buộc dừng, kênh thông báo tắt, mốc đồng bộ, giới hạn tần suất): xem `ARCHITECTURE-GMAIL.md`.
-12. **Đọc thông báo app khác** (Chỉ đường lên đồng hồ): app cài từ tệp APK trên Android 13+ bị "cài đặt bị hạn chế", nút cho phép đọc thông báo mờ cho tới khi người dùng mở Cài đặt app → ⋮ → Cho phép cài đặt bị hạn chế (hướng dẫn ngay trên màn: `plugins/navrelay/src/main/java/com/personalextension/navrelay/MainActivity.kt:200`). Hệ thống giữ kết nối với dịch vụ đọc thông báo nên tiến trình sống lâu hơn: không dựa vào đó cho Gmail; tắt chuyển chỉ dẫn thì `requestUnbind` (`plugins/navrelay/src/main/java/com/personalextension/navrelay/NavListenerService.kt:119`). Định dạng thông báo Maps không công bố: khoảng cách dò ở đầu mọi trường (`plugins/navrelay/src/main/java/com/personalextension/navrelay/NavParser.kt:39`).
+12. **Đọc thông báo app khác** (Chỉ đường lên đồng hồ): app cài từ tệp APK trên Android 13+ bị "cài đặt bị hạn chế", nút cho phép đọc thông báo mờ cho tới khi người dùng mở Cài đặt app → ⋮ → Cho phép cài đặt bị hạn chế (hướng dẫn ngay trên màn: `plugins/navrelay/src/main/java/com/personalextension/navrelay/MainActivity.kt:219`). Hệ thống giữ kết nối với dịch vụ đọc thông báo nên tiến trình sống lâu hơn: không dựa vào đó cho Gmail; tắt chuyển chỉ dẫn thì `requestUnbind` (`plugins/navrelay/src/main/java/com/personalextension/navrelay/NavListenerService.kt:119`). Định dạng thông báo Maps không công bố: khoảng cách dò ở đầu mọi trường (`plugins/navrelay/src/main/java/com/personalextension/navrelay/NavParser.kt:59`).
 
 ## 5. Test
 

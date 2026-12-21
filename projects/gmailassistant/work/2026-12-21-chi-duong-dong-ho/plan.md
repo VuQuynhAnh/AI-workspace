@@ -39,3 +39,11 @@ Band 11 không có Maps/Navigation và không cài được app đồng hồ ki�
 
 - Commit `bc006ab` (repo con) → CI xanh, bản 0.2.48 (`pex-v48`), CI ghi README `32c235d`.
 - Chưa thử trên máy: SC1, SC4, SC6, SC7 và các câu hỏi mở của NAV-UC01.
+
+## Vòng 2 (user 2026-12-21: muốn có bản đồ; Band 11 không có AppGallery → không làm được; chọn thêm mũi tên và thanh tiến độ)
+
+- [x] Kiểu mũi tên Mảnh / Đậm / Tắt (chuyển cài đặt bật/tắt của 0.2.48), thanh tiến độ 5 ô × 200 m, kiểu ■□ / ●○ / ▰▱ / Tắt (NAV-UC01/BR-3, BR-8), test.
+- [x] Thử cho đồng hồ gửi ba mẫu, mỗi mẫu một kiểu (BR-5).
+- [x] Spec, README, ARCHITECTURE; commit `8c9cea7`, push.
+- [x] CI xanh: bản 0.2.49 (README `4d46f10`).
+- [ ] User chọn kiểu hiện đúng trên Band 11.
