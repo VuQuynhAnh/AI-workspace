@@ -1,6 +1,6 @@
 # SWP-UC01 — Chặng đổi pin: biết trước khoảng nào trên đường phải đổi pin xe máy điện
 
-> Trạng thái: implemented (CI xanh, bản 0.2.53; chưa thử trên máy) · Việc: 2026-12-21-chang-doi-pin · Cập nhật: 2026-12-21 · Kiểm ở commit `4e9ebbc` (repo PersonalExtension, nhánh `main`, 2026-12-21)
+> Trạng thái: implemented (bản 0.2.53 đã dùng thử; giao diện vòng 2 chưa qua CI) · Việc: 2026-12-21-chang-doi-pin (vòng 2: giao diện lộ trình dọc) · Cập nhật: 2026-12-21 · Kiểm ở commit `4fbd46e` (repo PersonalExtension, nhánh `main`, 2026-12-21)
 
 ## Mục tiêu
 Chủ xe máy điện VinFast thuê pin thỉnh thoảng đi xa trên tuyến lạ. Họ không biết trước phải đổi pin ở đâu, mà dò từng tủ trên bản đồ của app VinFast E-Scooter thì mất thời gian. Trước chuyến, người dùng nhập điểm đi, điểm đến và tình trạng pin. Tiện ích lấy đường ngắn nhất cho xe máy, rồi chỉ ra **khoảng nào trên tuyến phải đổi pin**. Người dùng chỉ còn xem tủ còn pin quanh 2–3 chỗ đó trong E-Scooter (user chốt 2026-12-21).
@@ -20,13 +20,16 @@ Chủ xe máy điện VinFast thuê pin thỉnh thoảng đi xa trên tuyến l�
 - BR-1: **Điểm đi, điểm đến.**
   - Mỗi điểm nhập được theo hai cách: gõ tên hoặc địa chỉ, hoặc gõ toạ độ "vĩ độ, kinh độ" (vd `21.0245, 105.8412`).
   - Gõ tên rồi bấm **Tìm** thì hiện tối đa 5 kết quả trong Việt Nam để chọn.
-  - Riêng điểm đi có nút **Vị trí hiện tại**: xin quyền vị trí khi đang mở màn hình (không cần "Luôn cho phép").
+  - Riêng điểm đi có nút **Dùng vị trí hiện tại**: xin quyền vị trí khi đang mở màn hình (không cần "Luôn cho phép").
+  - Hai điểm xếp chồng như app bản đồ (chấm đặc là điểm đi, vòng đỏ là điểm đến). Nơi đã chọn hiện tên, nút **Đổi** để chọn lại.
+  - Nút **⇅** đảo điểm đi và điểm đến (cả chữ đang gõ và kết quả tìm), dùng cho chuyến về (user chọn giao diện 2026-12-21).
   - Chưa chọn đủ hai điểm thì nút Lập chặng mờ.
 - BR-2: **Thông số pin.**
-  - **Pin hiện tại**: 0–100 %, mặc định 100.
+  - **Pin hiện tại**: 0–100 %, mặc định 100, chỉnh bằng thanh trượt.
   - **Tầm đi khi pin đầy**: 10–300 km, mặc định 70. Người dùng đặt theo xe mình (một hay hai pin, chở nặng).
   - **Đổi khi còn**: 5–50 %, mặc định 20.
-  - Ngoài khoảng cho phép thì báo ngay dưới ô và không lập chặng.
+  - Tầm đi và ngưỡng đổi ít khi đổi nên chỉ hiện một dòng "Tầm đi 70 km · Đổi khi còn 20 %". Bấm **Sửa** thì mở ô nhập, bấm **Xong** để thu lại.
+  - Ngoài khoảng cho phép thì báo ngay dưới ô, không thu lại được và không lập chặng.
   - Tầm đi và ngưỡng đổi được nhớ cho lần sau.
 - BR-3: **Tuyến.**
   - Đường ngắn nhất cho xe máy, không đi đường cao tốc, theo dữ liệu OpenStreetMap.
@@ -40,8 +43,11 @@ Chủ xe máy điện VinFast thuê pin thỉnh thoảng đi xa trên tuyến l�
   - Điểm đổi lần n nằm ở km cộng dồn trên tuyến. Phần đường còn lại tới điểm đến không quá quãng đi được thì không cần đổi thêm.
   - Pin hiện tại không cao hơn ngưỡng đổi thì lần đổi đầu ở km 0 ("Đổi ngay gần điểm đi").
   - Kết quả ghi tổng quãng đường, số lần đổi và % pin ước còn khi tới nơi (làm tròn tới đơn vị).
-- BR-5: **Mỗi lần đổi.**
-  - Dòng chính: "Lần n: đổi trước km X". Khoảng nên tìm tủ là từ km X − 10 (không trước điểm đổi trước đó và không trước km 0) tới km X.
+  - Mỗi chặng (từ điểm đi hoặc lần đổi trước tới lần đổi kế hoặc điểm đến) có độ dài và pin ước đầu → cuối chặng. Chặng đầu bắt đầu ở pin hiện tại, các chặng sau ở 100 %. Đổi ngay ở km 0 thì không hiện chặng 0 km.
+- BR-5: **Lộ trình dọc và mỗi lần đổi.**
+  - Kết quả là lộ trình dọc từ điểm đi (kèm pin hiện tại) tới điểm đến (kèm pin ước còn). Giữa là các chặng, mỗi chặng một thanh pin: phần đậm là pin còn cuối chặng, phần nhạt là pin dùng trên chặng. Các lần đổi là mốc có dấu ⚡.
+  - Lập chặng xong thì màn hình tự cuộn tới lộ trình.
+  - Dòng chính của mốc: "Lần n · đổi trước km X". Khoảng nên tìm tủ là từ km X − 10 (không trước điểm đổi trước đó và không trước km 0) tới km X.
   - Kèm tên nơi gần điểm đó: xã hoặc phường, tỉnh hoặc thành phố. Không lấy được tên thì hiện toạ độ.
   - Nút **Bản đồ**: mở điểm đó trong app bản đồ của máy.
   - Nút **E-Scooter**: mở app VinFast E-Scooter. Chưa cài thì báo "Chưa cài VinFast E-Scooter".
@@ -68,6 +74,7 @@ Scenario: SWP-UC01-SC2 Chuyến xa cần đổi hai lần
   Given tầm đi khi pin đầy 70 km, đổi khi còn 20 %, pin hiện tại 80 %
   When tôi lập chặng cho tuyến dài 150 km
   Then có hai lần đổi: lần 1 trước km 42 (tìm tủ từ km 32), lần 2 trước km 98 (tìm tủ từ km 88)
+  And lộ trình có ba chặng: 42 km pin 80 % → 20 %, 56 km pin 100 % → 20 %, 52 km pin 100 % → 26 %
   And pin ước còn khi tới nơi 26 %
   And mỗi lần đổi có tên nơi gần đó, nút Bản đồ và nút E-Scooter
 
@@ -89,27 +96,32 @@ Scenario: SWP-UC01-SC5 Mất mạng
   And chuyến gần nhất đã lập trước đó vẫn hiện
 
 Scenario: SWP-UC01-SC6 Thông số ngoài khoảng
-  When tôi nhập tầm đi khi pin đầy 5 km
-  Then dưới ô báo "Từ 10 đến 300 km" và nút Lập chặng mờ
+  When tôi bấm Sửa và nhập tầm đi khi pin đầy 5 km
+  Then dưới ô báo "Từ 10 đến 300 km", nút Xong và nút Lập chặng mờ
 
 Scenario: SWP-UC01-SC7 Chưa cài E-Scooter
   Given máy chưa cài VinFast E-Scooter
   When tôi bấm nút E-Scooter ở một lần đổi
   Then app báo "Chưa cài VinFast E-Scooter"
+
+Scenario: SWP-UC01-SC8 Đảo điểm cho chuyến về
+  Given điểm đi là Hà Nội, điểm đến là Phủ Lý
+  When tôi bấm ⇅
+  Then điểm đi là Phủ Lý, điểm đến là Hà Nội
 ```
 
 ## Cài đặt
-Kiểm trên máy thật: chưa. Unit test pass ở CI (bản 0.2.53).
+Kiểm trên máy thật: bản 0.2.53 user đã dùng thử (chạy được, giao diện chưa trực quan → vòng 2). Unit test chạy ở CI.
 
 | Quy tắc | Code | Test |
 |---|---|---|
-| BR-1 điểm đi, điểm đến | `plugins/swapplan/src/main/java/com/personalextension/swapplan/MainActivity.kt:133` (tìm hoặc nhận toạ độ), `plugins/swapplan/src/main/java/com/personalextension/swapplan/MainActivity.kt:156`, `plugins/swapplan/src/main/java/com/personalextension/swapplan/CurrentLocation.kt:39` (vị trí hiện tại), `plugins/swapplan/src/main/java/com/personalextension/swapplan/OsmJson.kt:31`, `plugins/swapplan/src/main/java/com/personalextension/swapplan/OsmJson.kt:43` | `OsmJsonTest` (SC4, đọc toạ độ) |
-| BR-2 thông số pin | `plugins/swapplan/src/main/java/com/personalextension/swapplan/SwapPlanner.kt:36`, `plugins/swapplan/src/main/java/com/personalextension/swapplan/MainActivity.kt:183`, nhớ ở `plugins/swapplan/src/main/java/com/personalextension/swapplan/SwapSettings.kt:10` | `SwapPlannerTest` (SC6) |
-| BR-3 tuyến xe máy ngắn nhất | `plugins/swapplan/src/main/java/com/personalextension/swapplan/OsmJson.kt:78`, `plugins/swapplan/src/main/java/com/personalextension/swapplan/OsmJson.kt:93`, `plugins/swapplan/src/main/java/com/personalextension/swapplan/RouteLine.kt:63`; nguồn OSM `plugins/swapplan/src/main/java/com/personalextension/swapplan/MainActivity.kt:337` | `OsmJsonTest`, `RouteLineTest` |
-| BR-4 chia chặng | `plugins/swapplan/src/main/java/com/personalextension/swapplan/SwapPlanner.kt:49` | `SwapPlannerTest` (SC1, SC2, SC3) |
-| BR-5 mỗi lần đổi | khoảng tìm `plugins/swapplan/src/main/java/com/personalextension/swapplan/SwapPlanner.kt:30`; điểm trên tuyến `plugins/swapplan/src/main/java/com/personalextension/swapplan/RouteLine.kt:27`; tên nơi `plugins/swapplan/src/main/java/com/personalextension/swapplan/OsmJson.kt:60`; hiện `plugins/swapplan/src/main/java/com/personalextension/swapplan/MainActivity.kt:395`; nút `plugins/swapplan/src/main/java/com/personalextension/swapplan/MainActivity.kt:249`, `plugins/swapplan/src/main/java/com/personalextension/swapplan/MainActivity.kt:260` | `SwapPlannerTest` (SC2), `RouteLineTest`, `OsmJsonTest` (SC7 thử trên máy) |
+| BR-1 điểm đi, điểm đến | nhập `plugins/swapplan/src/main/java/com/personalextension/swapplan/SwapScreen.kt:110`; tìm hoặc nhận toạ độ `plugins/swapplan/src/main/java/com/personalextension/swapplan/MainActivity.kt:128`; vị trí hiện tại `plugins/swapplan/src/main/java/com/personalextension/swapplan/MainActivity.kt:151`, `plugins/swapplan/src/main/java/com/personalextension/swapplan/CurrentLocation.kt:39`; đảo ⇅ `plugins/swapplan/src/main/java/com/personalextension/swapplan/MainActivity.kt:115`; đọc `plugins/swapplan/src/main/java/com/personalextension/swapplan/OsmJson.kt:31`, `plugins/swapplan/src/main/java/com/personalextension/swapplan/OsmJson.kt:43` | `OsmJsonTest` (SC4, đọc toạ độ); SC8 thử trên máy |
+| BR-2 thông số pin | thanh trượt, dòng tóm tắt, Sửa `plugins/swapplan/src/main/java/com/personalextension/swapplan/SwapScreen.kt:201`; kiểm `plugins/swapplan/src/main/java/com/personalextension/swapplan/SwapPlanner.kt:41`; ghi `plugins/swapplan/src/main/java/com/personalextension/swapplan/MainActivity.kt:178`, `plugins/swapplan/src/main/java/com/personalextension/swapplan/SwapSettings.kt:10` | `SwapPlannerTest` (SC6) |
+| BR-3 tuyến xe máy ngắn nhất | `plugins/swapplan/src/main/java/com/personalextension/swapplan/OsmJson.kt:78`, `plugins/swapplan/src/main/java/com/personalextension/swapplan/OsmJson.kt:93`, `plugins/swapplan/src/main/java/com/personalextension/swapplan/RouteLine.kt:63`; nguồn OSM `plugins/swapplan/src/main/java/com/personalextension/swapplan/SwapScreen.kt:104` | `OsmJsonTest`, `RouteLineTest` |
+| BR-4 chia chặng, pin từng chặng | `plugins/swapplan/src/main/java/com/personalextension/swapplan/SwapPlanner.kt:54`, `plugins/swapplan/src/main/java/com/personalextension/swapplan/SwapPlanner.kt:81` | `SwapPlannerTest` (SC1, SC2, SC3) |
+| BR-5 lộ trình dọc, mỗi lần đổi | lộ trình `plugins/swapplan/src/main/java/com/personalextension/swapplan/SwapScreen.kt:256`, chặng `plugins/swapplan/src/main/java/com/personalextension/swapplan/SwapScreen.kt:307`, mốc đổi `plugins/swapplan/src/main/java/com/personalextension/swapplan/SwapScreen.kt:323`, tự cuộn `plugins/swapplan/src/main/java/com/personalextension/swapplan/SwapScreen.kt:72`; khoảng tìm `plugins/swapplan/src/main/java/com/personalextension/swapplan/SwapPlanner.kt:35`; điểm trên tuyến `plugins/swapplan/src/main/java/com/personalextension/swapplan/RouteLine.kt:27`; tên nơi `plugins/swapplan/src/main/java/com/personalextension/swapplan/OsmJson.kt:60`; nút `plugins/swapplan/src/main/java/com/personalextension/swapplan/MainActivity.kt:243`, `plugins/swapplan/src/main/java/com/personalextension/swapplan/MainActivity.kt:254` | `SwapPlannerTest` (SC2), `RouteLineTest`, `OsmJsonTest`; SC7 thử trên máy |
 | BR-6 chuyến gần nhất | `plugins/swapplan/src/main/java/com/personalextension/swapplan/Trip.kt:18`, `plugins/swapplan/src/main/java/com/personalextension/swapplan/Trip.kt:42`, `plugins/swapplan/src/main/java/com/personalextension/swapplan/SwapSettings.kt:20` | `OsmJsonTest` (lưu và đọc lại) |
-| BR-7 lỗi, giới hạn máy chủ | cách nhau 1 giây `plugins/swapplan/src/main/java/com/personalextension/swapplan/OsmClient.kt:50`; câu báo `plugins/swapplan/src/main/java/com/personalextension/swapplan/MainActivity.kt:277`, `plugins/swapplan/src/main/java/com/personalextension/swapplan/MainActivity.kt:282`; tên app `plugins/swapplan/src/main/java/com/personalextension/swapplan/MainActivity.kt:94` | (SC5 thử trên máy) |
+| BR-7 lỗi, giới hạn máy chủ | cách nhau 1 giây `plugins/swapplan/src/main/java/com/personalextension/swapplan/OsmClient.kt:50`; câu báo `plugins/swapplan/src/main/java/com/personalextension/swapplan/MainActivity.kt:271`, `plugins/swapplan/src/main/java/com/personalextension/swapplan/MainActivity.kt:276`; tên app `plugins/swapplan/src/main/java/com/personalextension/swapplan/MainActivity.kt:76` | SC5 thử trên máy |
 | BR-8 tắt tiện ích | `plugins/swapplan/src/main/java/com/personalextension/swapplan/SwapPlanPlugin.kt:18` | — |
 
 ## Câu hỏi mở

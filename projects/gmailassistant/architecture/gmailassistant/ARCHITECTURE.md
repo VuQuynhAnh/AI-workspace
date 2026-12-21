@@ -1,6 +1,6 @@
 # PersonalExtension — ARCHITECTURE
 
-> Đường dẫn tính từ gốc repo `repos/gmailassistant/` (remote `VuQuynhAnh/PersonalExtension`). Kiểm ở commit `4e9ebbc` (nhánh `main`, 2026-12-21).
+> Đường dẫn tính từ gốc repo `repos/gmailassistant/` (remote `VuQuynhAnh/PersonalExtension`). Kiểm ở commit `4fbd46e` (nhánh `main`, 2026-12-21).
 > Chỉ ghi điều KHÔNG suy ra được nhanh từ code. Mỗi khẳng định có `file:line` thật.
 
 ## 1. Tổng quan

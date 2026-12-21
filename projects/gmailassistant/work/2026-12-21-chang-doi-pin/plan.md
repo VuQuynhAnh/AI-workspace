@@ -51,3 +51,11 @@
 - Commit `4e9ebbc` (repo con), push `main`. CI xanh (unit test pass, build APK): bản 0.2.53.
 - `node tools/check-docs.mjs`: 1062 tham chiếu, 0 lỗi, 0 cảnh báo.
 - Chưa thử trên máy: SC4, SC5, SC7 và các câu hỏi mở của SWP-UC01 (tên gói E-Scooter, pin ở tủ có đầy không, tuyến xe máy thật).
+
+## Vòng 2: giao diện (user 2026-12-21: "giao diện hơi xấu, không trực quan"; chọn lộ trình dọc, không bản đồ)
+
+- [x] `SwapPlanner.legs`: chặng kèm pin đầu → cuối (BR-4), test SC2 và chặng 0 km.
+- [x] `SwapScreen.kt`: điểm đi/đến kiểu app bản đồ, nút ⇅ (BR-1, SC8), pin hiện tại bằng thanh trượt, tầm đi/ngưỡng đổi một dòng + Sửa (BR-2), lộ trình dọc có thanh pin từng chặng, mốc ⚡, tự cuộn tới kết quả (BR-5).
+- [x] Spec SWP-UC01 (BR-1, BR-2, BR-4, BR-5, SC2, SC6, SC8, bảng Cài đặt), README, SECURITY dòng trích.
+- [ ] Commit `feat(swapplan)`, push `main`, CI xanh; cập nhật mốc commit trong tài liệu.
+- [ ] User thử giao diện mới trên máy.
