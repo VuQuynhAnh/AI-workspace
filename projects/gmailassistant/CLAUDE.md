@@ -1,8 +1,8 @@
 # Personal Extension (PEX)
 
-App Android cá nhân, một APK `com.personalextension.app`, gom các **tiện ích**: Gmail Assistant (tự kiểm Gmail/Chat, phát thông báo), Lịch âm (chuyển từ MyLunarCalendar, 2026-12-09), Khoanh tìm (thay Circle to Search). Máy đích OPPO Find X8 ColorOS 15 CN, thử trước trên Find X5 Pro quốc tế. Không máy chủ, không phí, không root. Tài liệu, comment, giao diện viết **tiếng Việt**. Thư mục vẫn tên `gmailassistant` (cũ).
+App Android cá nhân, một APK `com.personalextension.app`, gom các **tiện ích**: Gmail Assistant (tự kiểm Gmail/Chat, phát thông báo), Lịch âm, Khoanh tìm (thay Circle to Search), Chỉ đường lên đồng hồ. Máy đích OPPO Find X8 ColorOS 15 CN, thử trước trên Find X5 Pro quốc tế. Không máy chủ, không phí, không root. Tài liệu, comment, giao diện viết **tiếng Việt**. Thư mục vẫn tên `gmailassistant` (cũ).
 
-**Giai đoạn:** siêu app đã chạy CI (2026-12-09), chưa thử trên máy. Gmail vẫn là PoC chạy nền. Khoanh tìm phương án A đã qua CI, chờ thử máy (B, C: `work/2026-12-09-personal-assistant-kien-truc/notes.md`).
+**Giai đoạn:** Gmail là PoC chạy nền; Khoanh tìm chạy trên Find X5 Pro; Chỉ đường qua CI (0.2.48), chờ thử với Band 11.
 
 ## Repo
 
@@ -30,6 +30,7 @@ Push `main` (trừ chỉ `.md`) → test → build → bản `pex-v<n>` → CI g
 | `specs/notify/` | `NTF` | Gmail Assistant: tài khoản, lịch kiểm, lọc, thông báo, widget trạng thái |
 | `specs/calendar/` | `CAL` | Lịch âm, đổi ngày, widget tháng, ô ngày 1x1, sáng/tối |
 | `specs/search/` | `CTS` | Khoanh tìm: chụp, khoanh, gửi Lens/Gemini; vùng kích hoạt |
+| `specs/navigation/` | `NAV` | Chỉ đường: thông báo Google Maps → đồng hồ |
 
 ## Quy ước riêng
 

@@ -156,3 +156,18 @@
   meaning: Bản ghi lỗi cuối cùng làm app bị Android đóng (giờ, phiên bản, luồng, stack trace tối đa 8.000 ký tự), lưu trong bộ nhớ riêng của app để chủ máy chép gửi người sửa.
   code_name: CrashLog
   ui_label: Lỗi gần nhất, Chép, Xoá
+
+- term: chỉ dẫn rẽ
+  meaning: Một bước dẫn đường Google Maps đang hiện (câu chỉ dẫn + khoảng cách tới chỗ rẽ), đọc từ thông báo dẫn đường của Maps rồi phát lại cho đồng hồ.
+  ui_label: Chỉ dẫn rẽ
+  code: NavStep
+
+- term: chuyển chỉ dẫn
+  meaning: Việc tiện ích Chỉ đường lên đồng hồ đọc thông báo dẫn đường của Google Maps và phát lại thành thông báo thường để app đồng hồ (Huawei Health…) chuyển sang đồng hồ.
+  ui_label: Chuyển chỉ dẫn lên đồng hồ
+  code: NavListenerService
+
+- term: mốc báo
+  meaning: Khoảng cách tới chỗ rẽ (1 km, 500 m, 200 m, 50 m) mà khi xuống tới thì báo thêm một lần cho cùng chỉ dẫn rẽ.
+  ui_label: Báo thêm khi còn cách chỗ rẽ
+  code: RelayRules.MARK_OPTIONS
