@@ -1,6 +1,6 @@
 # PersonalExtension — ARCHITECTURE
 
-> Đường dẫn tính từ gốc repo `repos/gmailassistant/` (remote `VuQuynhAnh/PersonalExtension`). Kiểm ở commit `8c9cea7` (nhánh `main`, 2026-12-21).
+> Đường dẫn tính từ gốc repo `repos/gmailassistant/` (remote `VuQuynhAnh/PersonalExtension`). Kiểm ở commit `dc2742f` (nhánh `main`, 2026-12-21).
 > Chỉ ghi điều KHÔNG suy ra được nhanh từ code. Mỗi khẳng định có `file:line` thật.
 
 ## 1. Tổng quan
@@ -23,7 +23,7 @@ Danh sách tiện ích khai ở một chỗ: `app/src/main/java/com/personalexte
 |---|---|
 | `pex_plugins` | trạng thái bật/tắt tiện ích (`core/api/src/main/java/com/personalextension/core/PluginSwitch.kt:10`) |
 | `pex_app` | app chủ: lần kiểm bản mới gần nhất (`app/src/main/java/com/personalextension/app/MainActivity.kt:188`) |
-| `gmail` | Gmail Assistant (`plugins/gmail/src/main/java/com/personalextension/gmail/Prefs.kt:149`) |
+| `gmail` | Gmail Assistant (`plugins/gmail/src/main/java/com/personalextension/gmail/Prefs.kt:173`) |
 | `lunar`, `lunar_widget` | Lịch âm: sáng/tối, cỡ ô ngày `day_tile_dp` (`plugins/lunarcalendar/src/main/java/com/personalextension/lunarcalendar/DayWidgetProvider.kt:42`); tháng đang xem của từng widget |
 | `navrelay` | Chỉ đường lên đồng hồ: bật chuyển, kiểu mũi tên, kiểu thanh tiến độ, mốc báo (`plugins/navrelay/src/main/java/com/personalextension/navrelay/NavSettings.kt:6`); chỉ dẫn gần nhất chỉ trong bộ nhớ |
 | `circlesearch` | Khoanh tìm: bật và cài thanh kích hoạt `zone_*`; khoá bản đầu `zone_right`, `zone_center` chuyển sang dạng mới lúc đọc (`plugins/circlesearch/src/main/java/com/personalextension/circlesearch/CircleSettings.kt:15`) |
