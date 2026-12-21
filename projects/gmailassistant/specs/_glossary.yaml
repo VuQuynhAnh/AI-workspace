@@ -171,3 +171,23 @@
   meaning: Khoảng cách tới chỗ rẽ (1 km, 500 m, 200 m, 50 m) mà khi xuống tới thì báo thêm một lần cho cùng chỉ dẫn rẽ.
   ui_label: Báo thêm khi còn cách chỗ rẽ
   code: RelayRules.MARK_OPTIONS
+
+- term: chặng đổi pin
+  meaning: Đoạn tuyến giữa hai lần đổi pin xe máy điện (hoặc từ điểm đi tới lần đổi đầu), dài bằng quãng đi được ước theo tầm đi và ngưỡng đổi.
+  ui_label: Chặng đổi pin, Lập chặng
+  code: SwapPlanner
+
+- term: điểm đổi pin
+  meaning: Km trên tuyến mà pin ước xuống tới ngưỡng đổi, nên phải đổi pin trước đó; kèm khoảng tìm tủ 10 km trước điểm này.
+  ui_label: Lần n, đổi trước km X; Tìm tủ từ km … tới km …
+  code: SwapStop
+
+- term: tầm đi khi pin đầy
+  meaning: Số km xe đi được từ pin đầy tới cạn, người dùng tự đặt theo xe (một hay hai pin, chở nặng).
+  ui_label: Tầm đi khi pin đầy (km)
+  code: SwapParams.fullRangeKm
+
+- term: ngưỡng đổi
+  meaning: Mức pin (%) mà người dùng muốn đổi pin khi xuống tới, để còn dư cho sai số của ước tính.
+  ui_label: Đổi khi còn (%)
+  code: SwapParams.swapAtPercent
