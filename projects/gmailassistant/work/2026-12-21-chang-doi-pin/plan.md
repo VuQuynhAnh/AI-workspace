@@ -35,8 +35,8 @@
 - [x] Module: `build.gradle.kts`, manifest (INTERNET, vị trí thường, `<queries>` gói E-Scooter và intent `geo`), strings, icon. Đăng ký ở `settings.gradle.kts`, `app/build.gradle.kts`, `PluginRegistry`, bảng `names` của CI (`swapplan: "Chặng đổi pin"`).
 - [x] Tài liệu: README (bảng tiện ích, cách dùng, mã nguồn chính), ARCHITECTURE (module, kho, bẫy: OSRM chỉ có ô tô, chính sách FOSSGIS/Nominatim, lỗi chứng chỉ khi gọi từ máy dev), ARCHITECTURE-SECURITY (dữ liệu gửi ra ngoài: chữ tìm kiếm, toạ độ điểm đi/đến tới FOSSGIS/Nominatim), spec sang `implemented` kèm `file:line`.
 - [x] Commit `feat(swapplan)` viết theo câu người dùng đọc (R-UPD-01), push `main`. Chạy `check-docs` cho sạch.
-- [ ] CI xanh.
-- [ ] Workspace commit con trỏ (chỉ khi user bảo commit).
+- [x] CI xanh: bản 0.2.53 (`pex-v53`), CI ghi README `b3efb3b`.
+- [x] Workspace commit con trỏ (`ccae388`, user bảo 2026-12-21).
 
 ## Rủi ro
 
@@ -48,6 +48,6 @@
 
 ## Kết quả
 
-- Commit `4e9ebbc` (repo con), push `main`. CI: đang chờ.
+- Commit `4e9ebbc` (repo con), push `main`. CI xanh (unit test pass, build APK): bản 0.2.53.
 - `node tools/check-docs.mjs`: 1062 tham chiếu, 0 lỗi, 0 cảnh báo.
 - Chưa thử trên máy: SC4, SC5, SC7 và các câu hỏi mở của SWP-UC01 (tên gói E-Scooter, pin ở tủ có đầy không, tuyến xe máy thật).

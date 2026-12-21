@@ -1,6 +1,6 @@
 # SWP-UC01 — Chặng đổi pin: biết trước khoảng nào trên đường phải đổi pin xe máy điện
 
-> Trạng thái: implemented (chưa qua CI, chưa thử trên máy) · Việc: 2026-12-21-chang-doi-pin · Cập nhật: 2026-12-21 · Kiểm ở commit `4e9ebbc` (repo PersonalExtension, nhánh `main`, 2026-12-21)
+> Trạng thái: implemented (CI xanh, bản 0.2.53; chưa thử trên máy) · Việc: 2026-12-21-chang-doi-pin · Cập nhật: 2026-12-21 · Kiểm ở commit `4e9ebbc` (repo PersonalExtension, nhánh `main`, 2026-12-21)
 
 ## Mục tiêu
 Chủ xe máy điện VinFast thuê pin thỉnh thoảng đi xa trên tuyến lạ. Họ không biết trước phải đổi pin ở đâu, mà dò từng tủ trên bản đồ của app VinFast E-Scooter thì mất thời gian. Trước chuyến, người dùng nhập điểm đi, điểm đến và tình trạng pin. Tiện ích lấy đường ngắn nhất cho xe máy, rồi chỉ ra **khoảng nào trên tuyến phải đổi pin**. Người dùng chỉ còn xem tủ còn pin quanh 2–3 chỗ đó trong E-Scooter (user chốt 2026-12-21).
@@ -99,7 +99,7 @@ Scenario: SWP-UC01-SC7 Chưa cài E-Scooter
 ```
 
 ## Cài đặt
-Kiểm trên máy thật: chưa. Unit test chạy ở CI.
+Kiểm trên máy thật: chưa. Unit test pass ở CI (bản 0.2.53).
 
 | Quy tắc | Code | Test |
 |---|---|---|
