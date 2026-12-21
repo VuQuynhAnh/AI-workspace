@@ -1,6 +1,6 @@
 # PersonalExtension — ARCHITECTURE
 
-> Đường dẫn tính từ gốc repo `repos/gmailassistant/` (remote `VuQuynhAnh/PersonalExtension`). Kiểm ở commit `dc2742f` (nhánh `main`, 2026-12-21).
+> Đường dẫn tính từ gốc repo `repos/gmailassistant/` (remote `VuQuynhAnh/PersonalExtension`). Kiểm ở commit `85fdd00` (nhánh `main`, 2026-12-21).
 > Chỉ ghi điều KHÔNG suy ra được nhanh từ code. Mỗi khẳng định có `file:line` thật.
 
 ## 1. Tổng quan
@@ -15,7 +15,7 @@ Một APK Android (`com.personalextension.app`, Kotlin, minSdk 26, targetSdk 35)
 | `:plugins:gmail` | Gmail Assistant (NTF-UC01, NTF-UC02): Compose, OkHttp, Google Identity, WorkManager | `core` |
 | `:plugins:lunarcalendar` | Lịch âm (CAL-UC01..03): **chỉ SDK chuẩn**, View dựng trong code | `:core:api` |
 | `:plugins:circlesearch` | Khoanh tìm (CTS-UC01, CTS-UC02): vùng kích hoạt nổi, chụp MediaProjection, khoanh, gửi Lens/Gemini. Màn cài đặt Compose, màn khoanh và vùng nổi là View tự vẽ | `core` |
-| `:plugins:navrelay` | Chỉ đường lên đồng hồ (NAV-UC01): đọc thông báo dẫn đường của Google Maps (`NotificationListenerService`), phát lại cho app đồng hồ. Compose | `core` |
+| `:plugins:navrelay` | Chỉ đường lên đồng hồ (NAV-UC01): đọc thông báo dẫn đường của Google Maps (`NotificationListenerService`), phát lại cho app đồng hồ; cảnh báo quá tốc độ bằng GPS khi đang dẫn đường. Compose | `core` |
 
 Danh sách tiện ích khai ở một chỗ: `app/src/main/java/com/personalextension/app/PluginRegistry.kt:14`. Build, test, phát hành chỉ ở GitHub Actions (`.github/workflows/android.yml`); máy dev không có JDK/SDK.
 
@@ -25,7 +25,7 @@ Danh sách tiện ích khai ở một chỗ: `app/src/main/java/com/personalexte
 | `pex_app` | app chủ: lần kiểm bản mới gần nhất (`app/src/main/java/com/personalextension/app/MainActivity.kt:188`) |
 | `gmail` | Gmail Assistant (`plugins/gmail/src/main/java/com/personalextension/gmail/Prefs.kt:173`) |
 | `lunar`, `lunar_widget` | Lịch âm: sáng/tối, cỡ ô ngày `day_tile_dp` (`plugins/lunarcalendar/src/main/java/com/personalextension/lunarcalendar/DayWidgetProvider.kt:42`); tháng đang xem của từng widget |
-| `navrelay` | Chỉ đường lên đồng hồ: bật chuyển, kiểu mũi tên, kiểu thanh tiến độ, mốc báo (`plugins/navrelay/src/main/java/com/personalextension/navrelay/NavSettings.kt:6`); chỉ dẫn gần nhất chỉ trong bộ nhớ |
+| `navrelay` | Chỉ đường lên đồng hồ: bật chuyển, kiểu mũi tên, kiểu thanh tiến độ, mốc báo, ngưỡng tốc độ (`plugins/navrelay/src/main/java/com/personalextension/navrelay/NavSettings.kt:6`); chỉ dẫn, tốc độ gần nhất chỉ trong bộ nhớ, vị trí không lưu |
 | `circlesearch` | Khoanh tìm: bật và cài thanh kích hoạt `zone_*`; khoá bản đầu `zone_right`, `zone_center` chuyển sang dạng mới lúc đọc (`plugins/circlesearch/src/main/java/com/personalextension/circlesearch/CircleSettings.kt:15`) |
 
 Ngoài SharedPreferences: app bị đóng vì lỗi thì stack trace nằm ở `filesDir/last-crash.txt`, chỉ hiện trong thẻ Lỗi gần nhất (`app/src/main/java/com/personalextension/app/CrashLog.kt:18`).
@@ -66,11 +66,12 @@ Ngoài SharedPreferences: app bị đóng vì lỗi thì stack trace nằm ở `
 9. **Màn lịch có task riêng** (`plugins/lunarcalendar/src/main/AndroidManifest.xml:17`): mở từ widget không nhảy vào màn Personal Extension đang mở.
 10. **Khoanh tìm** (thứ tự FGS chụp màn hình, `startForegroundService`, `ImageReader`, mở activity từ nền, cửa sổ nổi, ColorOS, nén ảnh gửi đi): xem `ARCHITECTURE-SEARCH.md`.
 11. **Gmail Assistant** (mở thẳng một thư, Buộc dừng, kênh thông báo tắt, mốc đồng bộ, giới hạn tần suất): xem `ARCHITECTURE-GMAIL.md`.
-12. **Đọc thông báo app khác** (Chỉ đường lên đồng hồ): app cài từ tệp APK trên Android 13+ bị "cài đặt bị hạn chế", nút cho phép đọc thông báo mờ cho tới khi người dùng mở Cài đặt app → ⋮ → Cho phép cài đặt bị hạn chế (hướng dẫn ngay trên màn: `plugins/navrelay/src/main/java/com/personalextension/navrelay/MainActivity.kt:219`). Hệ thống giữ kết nối với dịch vụ đọc thông báo nên tiến trình sống lâu hơn: không dựa vào đó cho Gmail; tắt chuyển chỉ dẫn thì `requestUnbind` (`plugins/navrelay/src/main/java/com/personalextension/navrelay/NavListenerService.kt:119`). Định dạng thông báo Maps không công bố: khoảng cách dò ở đầu mọi trường (`plugins/navrelay/src/main/java/com/personalextension/navrelay/NavParser.kt:59`).
+12. **Đọc thông báo app khác** (Chỉ đường lên đồng hồ): app cài từ tệp APK trên Android 13+ bị "cài đặt bị hạn chế", nút cho phép đọc thông báo mờ cho tới khi người dùng mở Cài đặt app → ⋮ → Cho phép cài đặt bị hạn chế (hướng dẫn ngay trên màn: `plugins/navrelay/src/main/java/com/personalextension/navrelay/MainActivity.kt:266`). Hệ thống giữ kết nối với dịch vụ đọc thông báo nên tiến trình sống lâu hơn: không dựa vào đó cho Gmail; tắt chuyển chỉ dẫn thì `requestUnbind` (`plugins/navrelay/src/main/java/com/personalextension/navrelay/NavListenerService.kt:122`). Định dạng thông báo Maps không công bố: khoảng cách dò ở đầu mọi trường (`plugins/navrelay/src/main/java/com/personalextension/navrelay/NavParser.kt:59`).
+13. **GPS khi app không mở màn hình** (cảnh báo tốc độ): Android 10+ cần quyền vị trí "Luôn cho phép", và phải xin sau quyền vị trí thường (Android 11+ chuyển sang trang cài đặt, `plugins/navrelay/src/main/java/com/personalextension/navrelay/MainActivity.kt:119`). App đọc GPS ngay trong dịch vụ đọc thông báo, chỉ giữa lúc Maps dẫn đường và lúc kết thúc, tự thôi khi 5 phút không có chỉ dẫn (`plugins/navrelay/src/main/java/com/personalextension/navrelay/SpeedWatch.kt:94`); chưa thử ColorOS có bóp GPS nền không. `LocationListener` phải viết đủ `onStatusChanged`, `onProviderEnabled/Disabled`, máy Android 10 trở xuống gọi chúng (`plugins/navrelay/src/main/java/com/personalextension/navrelay/SpeedWatch.kt:54`).
 
 ## 5. Test
 
-- JUnit 4 ở `src/test/` của từng module, CI chạy `gradle testReleaseUnitTest`: `UpdateVersionTest`, `CrashLogTest` (app chủ); `AuthErrorTest`, `MailFilterTest`, `NotifyScheduleTest`, `SyncRulesTest`… (Gmail); `LunarCalendarTest`, `DayTextTest` (Lịch âm, `org.json` thật chỉ ở test); `ZoneGeometryTest`, `CropMathTest`, `ShareRouteTest` (Khoanh tìm); `NavParserTest`, `RelayRulesTest` (Chỉ đường).
+- JUnit 4 ở `src/test/` của từng module, CI chạy `gradle testReleaseUnitTest`: `UpdateVersionTest`, `CrashLogTest` (app chủ); `AuthErrorTest`, `MailFilterTest`, `NotifyScheduleTest`, `SyncRulesTest`… (Gmail); `LunarCalendarTest`, `DayTextTest` (Lịch âm, `org.json` thật chỉ ở test); `ZoneGeometryTest`, `CropMathTest`, `ShareRouteTest` (Khoanh tìm); `NavParserTest`, `RelayRulesTest`, `SpeedRulesTest` (Chỉ đường).
 - Giao diện, widget, bật/tắt tiện ích, chạy nền: thử trên máy thật.
 
 ## 6. Checklist thêm tiện ích
