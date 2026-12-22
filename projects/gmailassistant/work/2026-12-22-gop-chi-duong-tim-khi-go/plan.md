@@ -2,7 +2,7 @@
 
 > Nguồn: user yêu cầu 2026-12-22: "gộp chỉ đường vào chặng đổi pin. Chặng đổi pin, phần tìm điểm đến mong muốn là khi search sau 1s không nhập nữa sẽ phải filter luôn".
 > Spec: `specs/swap/SWP-UC01.md`, `specs/navigation/NAV-UC01.md`, `specs/plugin/PLG-UC01.md`. Repo: `repos/gmailassistant/` (PersonalExtension).
-> Trạng thái: user duyệt 2026-12-22 (Photon; hai tab + nút Dẫn đường). Code và tài liệu xong, chờ commit/push để CI chạy test, build.
+> Trạng thái: user duyệt 2026-12-22 (Photon; hai tab + nút Dẫn đường). Xong: CI xanh, bản 0.2.56; chờ user thử trên máy.
 
 ## Bối cảnh đã kiểm (2026-12-22)
 
@@ -33,7 +33,7 @@
 - [x] `OsmClient.search` → Photon; `MainActivity`: hẹn tìm 1 giây bằng coroutine `Job` huỷ được; `SwapScreen`: vòng xoay trong ô.
 - [x] Chuyển code navrelay (gói `nav`, tài nguyên, manifest, test), hai tab, xoá module navrelay, sửa registry, Gradle, CI.
 - [x] Tài liệu: README (bảng tiện ích, cách dùng, cấp lại quyền đọc thông báo), ARCHITECTURE (module, R-PREF-01, R-COMP-01, bẫy 13/14: Nominatim cấm tự tìm, dùng Photon), ARCHITECTURE-SECURITY (chữ đang gõ gửi Photon), `file:line` mới trong spec. Bẫy của Chặng đổi pin tách sang `ARCHITECTURE-SWAP.md` (ARCHITECTURE chạm 15 KB). `node tools/check-docs.mjs` sạch.
-- [ ] Commit `feat(swapplan)` (R-UPD-01), push `main`, CI xanh; workspace commit con trỏ khi user bảo.
+- [x] Commit `feat(swapplan)` `02783d4` (R-UPD-01), push `main`. CI lần đầu đỏ ở Unit test: tên test có `:` và `;` (bẫy 8), sửa ở `dcce461`; CI xanh, bản 0.2.56. Workspace `81c0c20` (user bảo push).
 
 ## Rủi ro
 
@@ -45,6 +45,7 @@
 ## Kết quả
 
 - Repo con: chuyển 7 file + 3 test navrelay sang `plugins/swapplan/.../nav/`, `MainActivity` cũ thành `NavTab.kt`; xoá module `:plugins:navrelay`; `SwapPlanPlugin.components` = dịch vụ đọc thông báo; dịch vụ tự kiểm `PluginSwitch` khi nối (tiện ích đang tắt từ trước). Kênh thông báo giữ id `navrelay_*`. Bảng `names` của CI giữ `navrelay` để đọc commit cũ.
-- Test mới (`OsmJsonTest`): SC4 Photon gộp nơi chốn trước, nhãn Photon và lọc VN, gộp tối đa 5, SC9 khi nào tự tìm. Chưa chạy: máy dev không có JDK, test chỉ chạy ở CI.
+- Test mới (`OsmJsonTest`): SC4 Photon gộp nơi chốn trước, nhãn Photon và lọc VN, gộp tối đa 5, SC9 khi nào tự tìm. Chạy ở CI (máy dev không có JDK).
 - `node tools/check-docs.mjs`: 0 lỗi; 2 cảnh báo mốc commit trong ARCHITECTURE-SECURITY, hết khi thay `<chờ>` bằng mã commit.
-- Còn lại: commit `feat(swapplan)` + push `main` (chờ user bảo), CI xanh, thay `<chờ>` trong spec/ARCHITECTURE; user thử trên máy: cấp lại quyền đọc thông báo, SC4/SC9/SC10, Photon với tên quen.
+- CI xanh ở `dcce461`: unit test pass, build APK bản 0.2.56. `check-docs` sạch.
+- Còn lại: user thử trên máy: cấp lại quyền đọc thông báo, SC4/SC9/SC10, Photon với tên quen.
