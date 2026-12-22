@@ -1,8 +1,8 @@
 # Personal Extension (PEX)
 
-App Android cá nhân, một APK `com.personalextension.app`, gom các **tiện ích**: Gmail Assistant (kiểm Gmail/Chat, báo), Lịch âm, Khoanh tìm (thay Circle to Search), Chỉ đường lên đồng hồ, Chặng đổi pin. Máy đích OPPO Find X8 ColorOS 15 CN, thử trước trên Find X5 Pro quốc tế. Không máy chủ, không phí, không root. Tài liệu, comment, giao diện viết **tiếng Việt**. Thư mục tên cũ `gmailassistant`.
+App Android cá nhân, một APK `com.personalextension.app`, gom các **tiện ích**: Gmail Assistant (kiểm Gmail/Chat, báo), Lịch âm, Khoanh tìm (thay Circle to Search), Chặng đổi pin (kèm tab Chỉ đường). Máy đích OPPO Find X8 ColorOS 15 CN, thử trước trên Find X5 Pro quốc tế. Không máy chủ, không phí, không root. Tài liệu, comment, giao diện viết **tiếng Việt**. Thư mục tên cũ `gmailassistant`.
 
-**Giai đoạn:** Gmail PoC chạy nền; Khoanh tìm chạy trên Find X5 Pro; Chỉ đường, Chặng đổi pin chờ thử máy thật.
+**Giai đoạn:** Gmail PoC chạy nền; Khoanh tìm chạy trên Find X5 Pro; Chặng đổi pin (cả Chỉ đường) chờ thử máy thật.
 
 ## Repo
 
@@ -30,7 +30,7 @@ Push `main` (trừ chỉ `.md`) → test → build → bản `pex-v<n>` → CI g
 | `specs/notify/` | `NTF` | Gmail Assistant: tài khoản, lịch kiểm, lọc, thông báo, widget |
 | `specs/calendar/` | `CAL` | Lịch âm, đổi ngày, widget tháng, ô ngày 1x1 |
 | `specs/search/` | `CTS` | Khoanh tìm: chụp, khoanh, gửi Lens/Gemini |
-| `specs/navigation/` | `NAV` | Chỉ đường: thông báo Google Maps → đồng hồ |
+| `specs/navigation/` | `NAV` | Chỉ đường (tab Chặng đổi pin): Maps → đồng hồ |
 | `specs/swap/` | `SWP` | Chặng đổi pin xe máy điện |
 
 ## Quy ước riêng

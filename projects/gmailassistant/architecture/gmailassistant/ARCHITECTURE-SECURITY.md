@@ -1,6 +1,6 @@
 # Kiến trúc — Bảo mật (Personal Extension)
 
-> Phần bảo mật chống tấn công từ bên ngoài (app độc hại trên máy, nghe lén mạng, bản cập nhật giả), tách từ `ARCHITECTURE.md` vì ngân sách 15 KB. Không có khoá app với người dùng (user chốt 2026-12-10: chỉ chống hacker). Đường dẫn tính từ gốc repo `repos/gmailassistant/`. Kiểm ở commit `4fbd46e` (nhánh `main`, 2026-12-21).
+> Phần bảo mật chống tấn công từ bên ngoài (app độc hại trên máy, nghe lén mạng, bản cập nhật giả), tách từ `ARCHITECTURE.md` vì ngân sách 15 KB. Không có khoá app với người dùng (user chốt 2026-12-10: chỉ chống hacker). Đường dẫn tính từ gốc repo `repos/gmailassistant/`. Kiểm ở commit `02783d4` (nhánh `main`, 2026-12-22).
 
 ## Luật
 
@@ -12,8 +12,8 @@
 
 ## Bề mặt tấn công đã soát (2026-12-10)
 
-- Lộ ra ngoài chỉ có: màn chính (launcher), widget Gmail (launcher cần gửi `APPWIDGET_UPDATE`; nhận vào chỉ vẽ lại), ô Cài đặt nhanh (cần quyền hệ thống `BIND_QUICK_SETTINGS_TILE`), dịch vụ đọc thông báo của Chỉ đường lên đồng hồ (cần quyền hệ thống `BIND_NOTIFICATION_LISTENER_SERVICE` và người dùng cho phép: `plugins/navrelay/src/main/AndroidManifest.xml:29`; chỉ xét thông báo Google Maps, không lưu, không log; vị trí GPS cho cảnh báo tốc độ chỉ trong bộ nhớ, chỉ khi Maps dẫn đường, không gửi đi). Mọi receiver, service, provider khác `exported="false"`.
-- Dữ liệu gửi ra ngoài của Chặng đổi pin: chữ người dùng gõ để tìm nơi, toạ độ điểm đi, điểm đến và các điểm đổi pin, chỉ tới Nominatim và Valhalla của OpenStreetMap/FOSSGIS qua HTTPS, kèm User-Agent tên app (không email, không đường dẫn repo: `plugins/swapplan/src/main/java/com/personalextension/swapplan/MainActivity.kt:76`). Vị trí hiện tại chỉ đọc khi bấm nút, quyền lúc đang dùng app. Chuyến gần nhất lưu trong kho riêng của app, không sao lưu (R-SEC-01).
+- Lộ ra ngoài chỉ có: màn chính (launcher), widget Gmail (launcher cần gửi `APPWIDGET_UPDATE`; nhận vào chỉ vẽ lại), ô Cài đặt nhanh (cần quyền hệ thống `BIND_QUICK_SETTINGS_TILE`), dịch vụ đọc thông báo của tab Chỉ đường (Chặng đổi pin; cần quyền hệ thống `BIND_NOTIFICATION_LISTENER_SERVICE` và người dùng cho phép: `plugins/swapplan/src/main/AndroidManifest.xml:37`; chỉ xét thông báo Google Maps, không lưu, không log; vị trí GPS cho cảnh báo tốc độ chỉ trong bộ nhớ, chỉ khi Maps dẫn đường, không gửi đi). Mọi receiver, service, provider khác `exported="false"`.
+- Dữ liệu gửi ra ngoài của Chặng đổi pin: chữ người dùng gõ để tìm nơi (tới Photon của komoot, tự gửi sau 1 giây ngừng gõ, từ 2 ký tự), toạ độ điểm đi, điểm đến và các điểm đổi pin (tới Nominatim và Valhalla của OpenStreetMap/FOSSGIS), chỉ qua HTTPS, kèm User-Agent tên app (không email, không đường dẫn repo: `plugins/swapplan/src/main/java/com/personalextension/swapplan/MainActivity.kt:94`). Nút Dẫn đường chỉ chuyển toạ độ điểm cho Google Maps trên máy. Vị trí hiện tại chỉ đọc khi bấm nút, quyền lúc đang dùng app. Chuyến gần nhất lưu trong kho riêng của app, không sao lưu (R-SEC-01).
 - FileProvider của Khoanh tìm chỉ mở `cache/capture/`, cấp quyền đọc tạm từng lần (`plugins/circlesearch/src/main/res/xml/circle_file_paths.xml`).
 - Tệp cập nhật nằm trong bộ nhớ đệm riêng của app (app khác không tráo được), kiểm package, số bản, khoá ký, kích thước, mã băm trước khi cài (`app/src/main/java/com/personalextension/app/update/Updater.kt:169`).
 

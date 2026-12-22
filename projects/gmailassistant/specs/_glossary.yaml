@@ -163,7 +163,7 @@
   code: NavStep
 
 - term: chuyển chỉ dẫn
-  meaning: Việc tiện ích Chỉ đường lên đồng hồ đọc thông báo dẫn đường của Google Maps và phát lại thành thông báo thường để app đồng hồ (Huawei Health…) chuyển sang đồng hồ.
+  meaning: Việc phần Chỉ đường lên đồng hồ (tab Chỉ đường của Chặng đổi pin) đọc thông báo dẫn đường của Google Maps và phát lại thành thông báo thường để app đồng hồ (Huawei Health…) chuyển sang đồng hồ.
   ui_label: Chuyển chỉ dẫn lên đồng hồ
   code: NavListenerService
 

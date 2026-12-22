@@ -57,5 +57,5 @@
 - [x] `SwapPlanner.legs`: chặng kèm pin đầu → cuối (BR-4), test SC2 và chặng 0 km.
 - [x] `SwapScreen.kt`: điểm đi/đến kiểu app bản đồ, nút ⇅ (BR-1, SC8), pin hiện tại bằng thanh trượt, tầm đi/ngưỡng đổi một dòng + Sửa (BR-2), lộ trình dọc có thanh pin từng chặng, mốc ⚡, tự cuộn tới kết quả (BR-5).
 - [x] Spec SWP-UC01 (BR-1, BR-2, BR-4, BR-5, SC2, SC6, SC8, bảng Cài đặt), README, SECURITY dòng trích.
-- [ ] Commit `feat(swapplan)`, push `main`, CI xanh; cập nhật mốc commit trong tài liệu.
+- [x] Commit `feat(swapplan)` `4fbd46e`, push `main`, CI xanh: bản 0.2.54; mốc commit trong tài liệu; workspace `e7c89af`.
 - [ ] User thử giao diện mới trên máy.

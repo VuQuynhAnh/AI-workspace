@@ -1,9 +1,9 @@
 # PLG-UC01 — Màn Tiện ích: mở và bật/tắt từng tiện ích
 
-> Trạng thái: implemented (CI xanh, chưa thử trên máy) · Việc: 2026-12-09-pex-sieu-app, 2026-12-21-chang-doi-pin (tiện ích thứ năm) · Cập nhật: 2026-12-09 · Kiểm ở commit `4e9ebbc` (nhánh `main`, 2026-12-21)
+> Trạng thái: implemented (CI xanh, chưa thử trên máy) · Việc: 2026-12-09-pex-sieu-app, 2026-12-21-chang-doi-pin (tiện ích thứ năm), 2026-12-22-gop-chi-duong-tim-khi-go (Chỉ đường gộp vào Chặng đổi pin, còn bốn tiện ích) · Cập nhật: 2026-12-22 · Kiểm ở commit `02783d4` (nhánh `main`, 2026-12-22)
 
 ## Mục tiêu
-Một app Personal Extension (PEX) gom các tiện ích cá nhân (Gmail Assistant, Lịch âm, Khoanh tìm, Chỉ đường lên đồng hồ, Chặng đổi pin, sau này thêm nữa) vào một APK, một icon. Chủ máy mở tiện ích từ một màn chung và tắt hẳn tiện ích không dùng mà không phải gỡ app (user chốt 2026-12-09).
+Một app Personal Extension (PEX) gom các tiện ích cá nhân (Gmail Assistant, Lịch âm, Khoanh tìm, Chặng đổi pin kèm Chỉ đường lên đồng hồ, sau này thêm nữa) vào một APK, một icon. Chủ máy mở tiện ích từ một màn chung và tắt hẳn tiện ích không dùng mà không phải gỡ app (user chốt 2026-12-09).
 
 ## Phạm vi
 - Màn chính của app chủ, hai tab ở thanh dưới: **Tiện ích** (danh sách tiện ích) và **Cài đặt** (phiên bản, cập nhật app: APP-UC01; giới thiệu).
@@ -13,8 +13,8 @@ Một app Personal Extension (PEX) gom các tiện ích cá nhân (Gmail Assista
 - BR-1: **Thẻ tiện ích:** mỗi tiện ích một thẻ gồm biểu tượng, tên, mô tả một dòng và công tắc bật/tắt. Bấm thẻ thì mở màn của tiện ích; tiện ích đang tắt thì báo "Bật … để mở", không mở.
 - BR-2: **Mới cài thì mọi tiện ích đều bật.** Trạng thái bật/tắt nhớ trên máy, giữ qua cập nhật app.
 - BR-3: **Tắt phải hỏi lại** (bật thì làm ngay): hộp thoại nói tiện ích sẽ ngừng mọi việc chạy nền và widget của nó bị gỡ khỏi màn hình chính; cài đặt và dữ liệu vẫn giữ, bật lại là dùng tiếp.
-- BR-4: **Tắt là tắt hẳn:** tiện ích dừng việc nền của nó trước (Gmail: huỷ lịch kiểm, dừng dịch vụ ban ngày, huỷ watchdog; Khoanh tìm: gỡ vùng kích hoạt, xoá ảnh tạm; Chỉ đường: ngắt đọc thông báo, gỡ chỉ dẫn đang hiện; Chặng đổi pin không có việc nền), rồi app chủ tắt các thành phần của tiện ích trong hệ thống (receiver, widget, dịch vụ), nên widget biến khỏi màn hình chính và không còn báo thức nào đánh thức tiện ích. Lựa chọn bên trong tiện ích giữ nguyên (vd Gmail vẫn nhớ "Theo dõi" đang bật).
-- BR-5: **Bật lại:** app chủ bật lại các thành phần như khai trong manifest, rồi tiện ích tự chạy lại việc của mình (Gmail: hẹn lại lịch kiểm nếu "Theo dõi" đang bật; Lịch âm: hẹn vẽ lại widget lúc 0 giờ; Khoanh tìm: hiện lại vùng kích hoạt nếu đang bật; Chỉ đường: đọc lại thông báo Maps nếu công tắc chuyển đang bật). Widget đã bị gỡ thì phải thêm lại.
+- BR-4: **Tắt là tắt hẳn:** tiện ích dừng việc nền của nó trước (Gmail: huỷ lịch kiểm, dừng dịch vụ ban ngày, huỷ watchdog; Khoanh tìm: gỡ vùng kích hoạt, xoá ảnh tạm; Chặng đổi pin: ngắt đọc thông báo của phần Chỉ đường, gỡ chỉ dẫn đang hiện), rồi app chủ tắt các thành phần của tiện ích trong hệ thống (receiver, widget, dịch vụ), nên widget biến khỏi màn hình chính và không còn báo thức nào đánh thức tiện ích. Lựa chọn bên trong tiện ích giữ nguyên (vd Gmail vẫn nhớ "Theo dõi" đang bật).
+- BR-5: **Bật lại:** app chủ bật lại các thành phần như khai trong manifest, rồi tiện ích tự chạy lại việc của mình (Gmail: hẹn lại lịch kiểm nếu "Theo dõi" đang bật; Lịch âm: hẹn vẽ lại widget lúc 0 giờ; Khoanh tìm: hiện lại vùng kích hoạt nếu đang bật; Chặng đổi pin: đọc lại thông báo Maps nếu công tắc chuyển chỉ dẫn đang bật). Widget đã bị gỡ thì phải thêm lại.
 - BR-6: **Khởi động lại process** (máy khởi động lại, Android đóng app): chỉ tiện ích đang bật được khởi động lại.
 
 ## Scenario
@@ -22,7 +22,7 @@ Một app Personal Extension (PEX) gom các tiện ích cá nhân (Gmail Assista
 Scenario: PLG-UC01-SC1 Mở tiện ích
   Given mới cài Personal Extension
   When tôi mở app
-  Then tab Tiện ích có thẻ Gmail Assistant, Lịch âm, Khoanh tìm, Chỉ đường lên đồng hồ và Chặng đổi pin, cả năm đang bật
+  Then tab Tiện ích có thẻ Gmail Assistant, Lịch âm, Khoanh tìm và Chặng đổi pin, cả bốn đang bật
   When tôi bấm thẻ Lịch âm
   Then màn lịch mở ở hôm nay
 
