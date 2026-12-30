@@ -1,6 +1,6 @@
 # PRICE-UC03 — Chat hỏi AI về giá và tài sản
 
-> Trạng thái: implemented · Việc: 2026-11-05-ai-chat · Cập nhật: 2026-11-05 · Kiểm ở commit `95d2ca1` (nhánh `main`, 2026-12-30)
+> Trạng thái: implemented · Việc: 2026-11-05-ai-chat · Cập nhật: 2026-11-05 · Kiểm ở commit `923b38f` (nhánh `main`, 2026-12-30)
 
 ## Mục tiêu
 Người dùng hỏi bằng lời thường ("vàng của tôi đang lỗ vì sao?", "bạc tháng này thế nào?") và nhận câu trả lời ngắn dựa trên chính danh mục và giá thật trong GoldFolio. Chỉ để tham khảo, không phải lời khuyên đầu tư.

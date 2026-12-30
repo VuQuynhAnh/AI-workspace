@@ -21,6 +21,8 @@ Không dùng GitHub Actions: lịch hay chạy trễ, và tự tắt sau 60 ngà
 - [x] README mục Deploy (cách tạo lịch cron-job.org), bảng API; ARCHITECTURE (§6.12 và endpoint mới; file sát 15 KB nên phải gọn), ARCHITECTURE-WIDGET; spec phần Cài đặt; glossary nếu cần
 - [x] `npm test`, `npm run lint`, `node tools/check-docs.mjs`
 - [x] Push GoldFolio lên `main`
+- [x] App: lịch nền mỗi giờ, dòng "Tự cập nhật", nút "Cho phép chạy nền" (HOLD-UC02/BR-9; user báo widget chỉ đổi khi bấm tay)
+- [ ] User: cập nhật app lên 1.0.7, kiểm dòng "Tự cập nhật" sau 1–2 tiếng không bấm
 - [ ] User: kiểm bản deploy trên Render (`/api/health`), cho GoldFolio chạy nền trên điện thoại; tuỳ chọn: tạo lịch cron-job.org
 
 ## Rủi ro

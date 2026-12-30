@@ -1,6 +1,6 @@
 # goldfolio — ARCHITECTURE
 
-> Đường dẫn tính từ gốc repo. Kiểm ở commit `95d2ca1` (nhánh `main`, 2026-12-30).
+> Đường dẫn tính từ gốc repo. Kiểm ở commit `923b38f` (nhánh `main`, 2026-12-30).
 > Chỉ ghi điều KHÔNG suy ra được nhanh từ code. Mỗi khẳng định có `file:line` thật.
 
 ## 1. Tổng quan
