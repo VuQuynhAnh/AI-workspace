@@ -482,7 +482,7 @@ Scenario: HOLD-UC01-SC30 Danh sách không phân trang
 ```
 
 ## Cài đặt
-> Kiểm ở commit `7957b32` (nhánh `main`, 2026-11-17). Test: `server/test/api.test.ts` (API), `shared/test/*.test.ts` (công thức), `server/test/price-service.test.ts` (giá).
+> Kiểm ở commit `95d2ca1` (nhánh `main`, 2026-12-30). Test: `server/test/api.test.ts` (API), `shared/test/*.test.ts` (công thức), `server/test/price-service.test.ts` (giá).
 
 | Mục | Code | Test |
 |---|---|---|
@@ -491,7 +491,7 @@ Scenario: HOLD-UC01-SC30 Danh sách không phân trang
 | BR-3 khối lượng, đơn vị | `shared/src/units.ts:54`, `shared/src/format.ts:35` | `units.test.ts`, `format.test.ts`, `api.test.ts` (SC4, SC5, SC25, SC33) |
 | BR-4 ngày giờ không ở tương lai (giờ VN) | `server/src/purchases/validate.ts:77-86` | `api.test.ts` (SC6, SC7) |
 | BR-5 đơn giá ↔ tổng tiền, nhớ cách nhập | `shared/src/money.ts:21-26`, `server/src/purchases/validate.ts:107-108` | `money.test.ts`, `api.test.ts` (SC2, SC3, SC8, SC20, SC24, SC33) |
-| BR-6 gợi ý giá, không ghi đè giá sửa tay (kể cả khi gõ trong lúc chờ gợi ý) | `server/src/routes.ts:42`, `server/src/prices/service.ts:154`, `web/src/components/PurchaseLine.tsx:92`; "Đang lấy giá…" và quy đổi khi đổi đơn vị `web/src/components/PurchaseLine.tsx:68`, `web/src/components/PurchaseLine.tsx:141` | `price-service.test.ts`, `api.test.ts` (SC10, SC11, SC12, SC32), `purchase-form.test.tsx` (SC13 + ca race R-UI-02), `assets.test.tsx` (SC48) |
+| BR-6 gợi ý giá, không ghi đè giá sửa tay (kể cả khi gõ trong lúc chờ gợi ý) | `server/src/routes.ts:42`, `server/src/prices/service.ts:198`, `web/src/components/PurchaseLine.tsx:92`; "Đang lấy giá…" và quy đổi khi đổi đơn vị `web/src/components/PurchaseLine.tsx:68`, `web/src/components/PurchaseLine.tsx:141` | `price-service.test.ts`, `api.test.ts` (SC10, SC11, SC12, SC32), `purchase-form.test.tsx` (SC13 + ca race R-UI-02), `assets.test.tsx` (SC48) |
 | BR-7 sửa: giữ giá đã lưu, đổi sản phẩm/ngày/giờ thì gợi ý lại | `server/src/purchases/routes.ts:129`, `web/src/pages/PurchaseFormPage.tsx:68`, `web/src/components/PurchaseLine.tsx:71`, `web/src/components/PurchaseLine.tsx:80` | `api.test.ts` (SC20, SC24), `assets.test.tsx` (SC50, SC51) |
 | BR-8 xoá có xác nhận | `server/src/purchases/routes.ts:146`, `web/src/components/ConfirmSheet.tsx:2` | `api.test.ts` (SC21) |
 | BR-9 lãi/lỗ theo giá mua vào, loại lần mua chưa có giá | `shared/src/pnl.ts:8`, `server/src/portfolio/service.ts:67` | `pnl.test.ts`, `api.test.ts` (SC14, SC15, SC17) |
@@ -508,7 +508,7 @@ Scenario: HOLD-UC01-SC30 Danh sách không phân trang
 | BR-3 (2026-11-05) bước 0,1 chỉ, ô khối lượng chọn/gõ, sản phẩm mặc định | `shared/src/units.ts:42`, `shared/src/units.ts:54`, `web/src/components/WeightCombo.tsx:13`, `server/src/catalog.ts:134` | `units.test.ts`, `api.test.ts` (SC1, SC5, SC39), `assets.test.tsx` (SC38) |
 | BR-16 tự lấy giá khi để trống | `server/src/purchases/validate.ts:130`, `server/src/prices/suggest.ts:11`, `server/src/db.ts:88`, `web/src/pages/PurchaseFormPage.tsx:77`, `web/src/pages/PurchasesPage.tsx:70` (Chi tiết: đơn giá, chỉ giá người dùng nhập có nhãn); so giá lúc lưu `server/src/purchases/validate.ts:143`; dữ liệu cũ `server/src/db.ts:114`; trang sửa điền sẵn giá và ghi nguồn giá đã lưu `web/src/pages/PurchaseFormPage.tsx:86`, `web/src/components/PurchaseLine.tsx:31` | `api.test.ts` (SC8, SC34, SC35, SC36, SC37, SC53, SC55), `db.test.ts` (SC54), `auto-price.test.tsx` (SC34, SC37), `assets.test.tsx` (SC53, SC56) |
 | BR-21 thẻ kim loại sang Chi tiết, giá tham chiếu | `web/src/pages/OverviewPage.tsx:67`, `web/src/pages/PurchasesPage.tsx:26` | `chat.test.tsx` (SC57, SC58) |
-| BR-15 sản phẩm biến mất khỏi bảng giá | `server/src/prices/service.ts:129`, `server/src/purchases/validate.ts:64` | `price-service.test.ts`, `api.test.ts` (SC29) |
+| BR-15 sản phẩm biến mất khỏi bảng giá | `server/src/prices/service.ts:173`, `server/src/purchases/validate.ts:64` | `price-service.test.ts`, `api.test.ts` (SC29) |
 
 Test web (vitest + Testing Library): `web/test/purchase-form.test.tsx` (SC1, SC9, SC13, race R-UI-02, SC20, SC24, SC21), `web/test/shell.test.tsx` (SC17, SC19, 3 tab, nút +), `web/test/auto-price.test.tsx` (nhãn giá tự lấy, form để trống giá), `web/test/states.test.tsx` (biểu đồ quay về sản phẩm mặc định sau SC21, lỗi/thử lại, SC22 phía web: trang sửa báo không tìm thấy).
 

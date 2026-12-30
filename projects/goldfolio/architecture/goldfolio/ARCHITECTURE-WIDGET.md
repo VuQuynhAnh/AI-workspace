@@ -1,6 +1,6 @@
 # goldfolio — ARCHITECTURE-WIDGET (widget Android)
 
-> Tách riêng vì `ARCHITECTURE.md` sát 15 KB. Kiểm ở commit `7957b32` (nhánh `main`, 2026-11-17). Nghiệp vụ: `specs/holding/HOLD-UC02.md`.
+> Tách riêng vì `ARCHITECTURE.md` sát 15 KB. Kiểm ở commit `95d2ca1` (nhánh `main`, 2026-12-30). Nghiệp vụ: `specs/holding/HOLD-UC02.md`.
 
 ## Thành phần
 
@@ -15,7 +15,7 @@
 
 | ID | Luật |
 |---|---|
-| R-WIDGET-01 | Mã widget là quyền **chỉ đọc** một API: chỉ `GET /api/widget` đọc header `Authorization: Bearer`. Không cho `requireUser` nhận mã widget, không dùng mã cho API ghi. Router gắn ngoài `auth` chung, từng route quản lý mã tự gắn `requireUser` (`server/src/widget/routes.ts:13`, `server/src/app.ts:44`). |
+| R-WIDGET-01 | Mã widget là quyền **chỉ đọc** một API: chỉ `GET /api/widget` đọc header `Authorization: Bearer`. Không cho `requireUser` nhận mã widget, không dùng mã cho API ghi. Router gắn ngoài `auth` chung, từng route quản lý mã tự gắn `requireUser` (`server/src/widget/routes.ts:16`, `server/src/app.ts:62`). |
 | R-WIDGET-02 | Chỉ lưu SHA-256 của mã (`server/src/widget/service.ts:32`); mã gốc chỉ trả trong response `POST /api/widget/token`. Mã có tiền tố `gfw_` để từ chối sớm chuỗi lạ (`server/src/widget/service.ts:47`). |
 | R-WIDGET-03 | Widget không tự định dạng tiền: server trả sẵn `valueText`, `pnlText`, `price.text`, `priceTimeText` bằng `shared/src/format.ts`, để widget và web hiện cùng một kiểu số. Thêm số mới cho widget thì thêm cả chuỗi đã định dạng. |
 | R-WIDGET-04 | Gọi mạng của widget chạy trong `JobService` (`android/app/src/main/java/app/goldfolio/widget/RefreshJob.kt:48`), không chạy trong `AppWidgetProvider`: receiver chỉ có vài giây, server Render đang ngủ cần tới cả phút. Lỗi thì giữ bản số liệu cũ. |

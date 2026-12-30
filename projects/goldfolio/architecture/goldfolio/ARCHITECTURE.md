@@ -1,6 +1,6 @@
 # goldfolio — ARCHITECTURE
 
-> Đường dẫn tính từ gốc repo. Kiểm ở commit `7957b32` (nhánh `main`, 2026-11-17).
+> Đường dẫn tính từ gốc repo. Kiểm ở commit `95d2ca1` (nhánh `main`, 2026-12-30).
 > Chỉ ghi điều KHÔNG suy ra được nhanh từ code. Mỗi khẳng định có `file:line` thật.
 
 ## 1. Tổng quan
@@ -10,7 +10,7 @@ npm workspaces, TypeScript, Node 22 (`.nvmrc`):
 | Workspace | Vai trò |
 |---|---|
 | `shared/` | Quy đổi khối lượng, tiền, lãi/lỗ, định dạng, ngày giờ VN. Server và web import thẳng mã nguồn TS (`shared/package.json` trỏ `main` vào `src/index.ts`) |
-| `server/` | Express 4, PostgreSQL qua `pg` (Pool), cheerio đọc HTML nguồn giá. Chạy bằng `tsx`, không build. AI nhận định xu hướng: `server/src/ai/`, `server/src/trends/` (xem `ARCHITECTURE-PRICES.md`). Có `web/dist` thì trả luôn giao diện (`server/src/app.ts:51`, `server/src/index.ts:48`); `/api` lạ trả 404 JSON (`server/src/app.ts:46`). Deploy Render: README. Widget Android: `server/src/widget/`, `android/` (xem `ARCHITECTURE-WIDGET.md`) |
+| `server/` | Express 4, PostgreSQL qua `pg` (Pool), cheerio đọc HTML nguồn giá. Chạy bằng `tsx`, không build. AI nhận định xu hướng: `server/src/ai/`, `server/src/trends/` (xem `ARCHITECTURE-PRICES.md`). Có `web/dist` thì trả luôn giao diện (`server/src/app.ts:69`, `server/src/index.ts:50`); `/api` lạ trả 404 JSON (`server/src/app.ts:64`). Deploy Render: README. Widget Android: `server/src/widget/`, `android/` (xem `ARCHITECTURE-WIDGET.md`) |
 | `web/` | Vite 6 + React 18 + Tailwind 4 + Recharts, **mobile-first**. Dev proxy `/api` → `:4000` (`web/vite.config.ts:14`). Route ở `web/src/App.tsx:30`: 3 tab trong `AppShell` (`/`, `/bieu-do`, `/chi-tiet`, `/widget` mở từ header; đường dẫn cũ `/lich-su`, `/lan-mua` chuyển hướng) + trang form toàn màn hình (`/them`, `/sua/:id`). Dữ liệu dùng chung qua `PortfolioProvider` (`web/src/portfolio-context.tsx:20`) |
 
 | Kho | Dùng cho | Bắt buộc |
@@ -22,8 +22,8 @@ Tách dữ liệu theo **tài khoản**: mọi bảng của người dùng có `
 
 ## 2. Khởi động và lắp ráp
 
-- `server/src/index.ts:26` đồng bộ danh mục (`seedCatalog`) mỗi lần khởi động; `server/src/index.ts:32` bật lịch lấy giá.
-- `server/src/app.ts:30` `createApp({ db, prices, now })`: không listen, test dùng chung. Đăng ký router ở `server/src/app.ts:35-44`, error handler cuối cùng `server/src/app.ts:58`.
+- `server/src/index.ts:26` đồng bộ danh mục (`seedCatalog`) mỗi lần khởi động; `server/src/index.ts:34` bật lịch lấy giá.
+- `server/src/app.ts:32` `createApp({ db, prices, now })`: không listen, test dùng chung. Đăng ký router ở `server/src/app.ts:53-62`, error handler cuối cùng `server/src/app.ts:76`.
 - `server/src/db.ts:33` `poolDb`: Pool `pg`, SSL bằng CA của nhà cung cấp khi có `DB_SSL_CA`. Lớp `Db` (`query`/`one`/`exec`/`tx`) dùng chung cho app và test. `initSchema` (`server/src/db.ts:79`) chạy `schema.sql` rồi `migrate()` (`server/src/db.ts:88`) mỗi lần khởi động.
 - Danh mục thương hiệu/sản phẩm: `server/src/catalog.ts:30`.
 
@@ -53,7 +53,7 @@ Thêm tài sản nhiều sản phẩm (BR-18): `POST /api/purchases/batch` (`ser
 
 Tự lấy giá khi để trống (HOLD-UC01/BR-16): `validatePurchase` đánh dấu `priceSource = auto` → `resolvePrice` (`server/src/purchases/validate.ts:130`) gọi `sellPriceAt` (`server/src/prices/suggest.ts:11`, dùng chung với `/api/prices/suggest`) → lưu `price_source`, `price_note`. Không có giá thì 400 `fields.price`.
 
-Luồng giá: `startPriceScheduler` (`server/src/prices/scheduler.ts:11`) → `PriceService.refreshLive` (`server/src/prices/service.ts:102`) → `PhuQuySource.fetchLive` (`server/src/prices/phuquy/adapter.ts:19`) → `parseGoldLive` / `parseSilverLive` (`server/src/prices/phuquy/parse.ts:52`, `server/src/prices/phuquy/parse.ts:65`) → `matchRows` (`server/src/prices/match.ts:32`) → lưu `price_snapshots` + `price_points`.
+Luồng giá: `startPriceScheduler` (`server/src/prices/scheduler.ts:11`) → `PriceService.refreshLive` (`server/src/prices/service.ts:107`) → `PhuQuySource.fetchLive` (`server/src/prices/phuquy/adapter.ts:19`) → `parseGoldLive` / `parseSilverLive` (`server/src/prices/phuquy/parse.ts:52`, `server/src/prices/phuquy/parse.ts:65`) → `matchRows` (`server/src/prices/match.ts:32`) → lưu `price_snapshots` + `price_points`.
 
 ## 5. Luật bắt buộc
 
@@ -68,7 +68,7 @@ Luồng giá: `startPriceScheduler` (`server/src/prices/scheduler.ts:11`) → `P
 | R-OWN-01 | Mọi truy vấn lần mua có `user_id = currentUserId(res)`; không thấy thì 404 "Không tìm thấy lần mua", kể cả khi là của người khác (`server/src/purchases/routes.ts:57`, `server/src/purchases/routes.ts:151`). |
 | R-API-01 | Lỗi người dùng ném `HttpError(status, thông báo tiếng Việt, fields?)` (`server/src/http.ts:4`); handler async bọc `asyncHandler` (`server/src/http.ts:18`). Form hiện `fields[tên ô]` dưới ô. |
 | R-SRC-01 | Nguồn giá đi qua adapter `PriceSource` (`server/src/prices/types.ts:30`). Đọc HTML lỗi hoặc giá ≤ 0 thì ném lỗi, bỏ cả bảng, không ghi giá 0 (`server/src/prices/phuquy/parse.ts:10`). Mỗi bộ đọc có test bằng HTML thật trong `server/test/fixtures/`. |
-| R-SRC-02 | Gọi nguồn với User-Agent của app, không giả trình duyệt, không lách chặn bot. Giá theo ngày chỉ hỏi khi cần, mỗi ngày một lần (`server/src/prices/service.ts:195`, `server/src/prices/service.ts:206`). |
+| R-SRC-02 | Gọi nguồn với User-Agent của app, không giả trình duyệt, không lách chặn bot. Giá theo ngày chỉ hỏi khi cần, mỗi ngày một lần (`server/src/prices/service.ts:239`, `server/src/prices/service.ts:250`). |
 | R-UI-02 | Kết quả async (gợi ý, tải lại) không ghi đè ô người dùng đang sửa: so với giá trị **hiện tại** qua `ref`, không so với closure lúc gửi yêu cầu (`web/src/components/PurchaseLine.tsx:77`, `web/src/components/PurchaseLine.tsx:92`). |
 | R-UI-03 | Mobile-first: thiết kế cho 360–430px, màn rộng căn giữa `max-w-md`. Vùng bấm ≥ 44px; ô nhập cao 48px, chữ 16px (`web/src/components/ui.tsx:6`). Thao tác chính ở đáy (thanh tab, nút +, nút Lưu dính đáy, bảng xác nhận trượt từ đáy). Chừa vùng an toàn bằng `.safe-bottom`/`.safe-top` (`web/src/index.css:49`); chiều cao dùng `dvh`, không dùng `vh`. Form là route riêng để nút back của điện thoại hoạt động đúng. |
 | R-UI-04 | Mọi màn hình nạp dữ liệu có đủ 3 trạng thái: đang tải, lỗi kèm "Thử lại" (`LoadError`, `web/src/components/ui.tsx:22`), và rỗng/không tìm thấy. Không để "Đang tải…" là trạng thái cuối khi lỗi. Đã có dữ liệu mà nạp lại lỗi thì giữ dữ liệu, chỉ hiện dải lỗi. Form sửa khoá (`<fieldset disabled>`) tới khi nạp xong; 404 thì hiện "Không tìm thấy", không hiện form. |
@@ -83,7 +83,7 @@ Luồng giá: `startPriceScheduler` (`server/src/prices/scheduler.ts:11`) → `P
 8. **Vitest nhiều tiến trình tràn RAM** trên máy dev ít bộ nhớ: server chạy test một luồng (`server/vitest.config.ts:8`).
 10. **Cột mới không tự có trên DB cũ** (`server/src/db.ts:88`): `schema.sql` chỉ `CREATE TABLE IF NOT EXISTS`. Quên `ensureColumn` thì máy dev (DB mới) chạy đúng nhưng máy có dữ liệu cũ lỗi "no such column" ngay khi ghi.
 11. **BIGINT và DATE của pg:** `pg` trả `BIGINT` dạng chuỗi nếu không có `setTypeParser(20)` (cộng tiền thành nối chuỗi); kiểu `DATE`/`TIMESTAMP` bị đổi sang `Date` theo múi giờ máy chạy → lệch ngày. Vì vậy cấu hình parser ở `server/src/db.ts:21` và lưu ngày dạng `TEXT`.
-12. **Kết nối rảnh bị ngắt** (`server/src/db.ts:45`): Supabase/pooler đóng kết nối nhàn rỗi; thiếu `pool.on("error")` thì cả server sập. Gói Free tạm dừng project sau 7 ngày không truy cập → server báo không kết nối được cho tới khi bấm Restore.
+12. **Kết nối rảnh bị ngắt** (`server/src/db.ts:45`): Supabase/pooler đóng kết nối nhàn rỗi; thiếu `pool.on("error")` thì cả server sập. Gói Free tạm dừng project sau 7 ngày không truy cập → server báo không kết nối được tới khi bấm Restore; `/api/health` lo việc này (`ARCHITECTURE-PRICES.md`).
 13. **`NODE_ENV=production` lúc build:** `npm ci` bỏ qua devDependencies → thiếu vite, build web hỏng. Build Command phải có `--include=dev`; `tsx` để ở dependencies vì lệnh start cần.
 
 ## 7. Test

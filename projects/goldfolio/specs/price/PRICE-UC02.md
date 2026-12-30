@@ -1,6 +1,6 @@
 # PRICE-UC02 — AI nhận định xu hướng giá vàng, bạc
 
-> Trạng thái: implemented · Việc: 2026-11-05-ai-xu-huong · Cập nhật: 2026-11-05 · Kiểm ở commit `7957b32` (nhánh `main`, 2026-11-17)
+> Trạng thái: implemented · Việc: 2026-11-05-ai-xu-huong · Cập nhật: 2026-11-05 · Kiểm ở commit `95d2ca1` (nhánh `main`, 2026-12-30)
 
 ## Mục tiêu
 Người dùng mở khung chat "Hỏi AI" và đọc được ngay ở đầu khung, bằng lời dễ hiểu, giá vàng (hoặc bạc) 30 ngày qua đang tăng, giảm hay đi ngang, và giá mua vào hiện tại đang ở đâu so với giá vốn của mình. Đây là nhận định tham khảo, không phải lời khuyên đầu tư.
@@ -115,9 +115,9 @@ Scenario: PRICE-UC02-SC8 Đang phân tích lại
 
 | Quy tắc | Code | Test |
 |---|---|---|
-| BR-1 tải bù 30 ngày, chuỗi giá theo ngày | `server/src/prices/service.ts:219`, `server/src/prices/service.ts:274`, `server/src/prices/scheduler.ts:21` | `trends.test.ts` (SC1) |
+| BR-1 tải bù 30 ngày, chuỗi giá theo ngày | `server/src/prices/service.ts:263`, `server/src/prices/service.ts:318`, `server/src/prices/scheduler.ts:21` | `trends.test.ts` (SC1) |
 | BR-2 chọn sản phẩm | `server/src/trends/service.ts:51` | `trends.test.ts` (SC2, SC4) |
-| BR-3, BR-4 đủ dữ liệu (thiếu thì tự tải bù), số liệu do server tính | `server/src/trends/service.ts:70`, `server/src/trends/service.ts:124`, `server/src/prices/service.ts:239`, `web/src/components/TrendCard.tsx:35` | `trends.test.ts` (SC2, SC5), `trend.test.tsx` (SC9) |
+| BR-3, BR-4 đủ dữ liệu (thiếu thì tự tải bù), số liệu do server tính | `server/src/trends/service.ts:70`, `server/src/trends/service.ts:124`, `server/src/prices/service.ts:283`, `web/src/components/TrendCard.tsx:35` | `trends.test.ts` (SC2, SC5), `trend.test.tsx` (SC9) |
 | BR-5, BR-6 dữ liệu gửi AI, kiểm JSON | `server/src/ai/trend.ts:75`, `server/src/ai/trend.ts:98`, `server/src/ai/gemini.ts:18` | `trend-parse.test.ts`, `trends.test.ts` (SC2) |
 | BR-7, BR-8 mỗi ngày một bản, phân tích lại 3 lần | `server/src/trends/service.ts:115`, `server/src/trends/routes.ts:14` | `trends.test.ts` (SC2, SC3) |
 | BR-9a model dự phòng | `server/src/ai/gemini.ts:37` | `gemini.test.ts` (SC10) |
@@ -125,7 +125,7 @@ Scenario: PRICE-UC02-SC8 Đang phân tích lại
 | BR-10 hiển thị | `web/src/components/TrendCard.tsx:35`, `web/src/hooks/useTrend.ts:13` | `trend.test.tsx` (SC7, SC8) |
 | BR-11 bong bóng ở Tổng quan | `web/src/components/TrendPopover.tsx:12`, `web/src/pages/OverviewPage.tsx:116` | `chat.test.tsx` (PRICE-UC03-SC5) |
 
-Bảng `trend_insights`: `server/src/schema.sql:80`. Bật AI khi có `GEMINI_API_KEY`: `server/src/index.ts:42`.
+Bảng `trend_insights`: `server/src/schema.sql:80`. Bật AI khi có `GEMINI_API_KEY`: `server/src/index.ts:44`.
 
 Chưa kiểm: gọi Gemini thật (test dùng model giả, không gọi mạng); chất lượng nhận định tiếng Việt và hạn mức thật của gói miễn phí cần kiểm khi đã có API key.
 
